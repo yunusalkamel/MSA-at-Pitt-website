@@ -247,7 +247,7 @@ const Events = () => {
       <TextField id="Events_6"><TextField id="Events_16">{ComingUpBlock}</TextField></TextField>
 
       {/* ── Closing — Hadith on gathering for remembrance ── */}
-      <section className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden">
+      <section className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden" data-review-label="Closing verse">
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '200px' }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">

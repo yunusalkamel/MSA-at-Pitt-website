@@ -1,7 +1,7 @@
 /* Branch-only review styles. No content, image or editor field is removed. */
 .design-preview-section { scroll-margin-top: calc(var(--nav-offset) + var(--space-5)); }
-[data-preview-background] { background: #f7f3e9 !important; }
-.dark [data-preview-background] { background: #12212d !important; }
+[data-preview-background] { --review-page-surface: #f7f3e9; background: #f7f3e9 !important; }
+.dark [data-preview-background] { --review-page-surface: #12212d; background: #12212d !important; }
 [data-preview-navigation] .nav-pill { box-shadow: 0 3px 18px #101e2810; }
 .dark [data-preview-navigation] .nav-pill { box-shadow: 0 3px 18px #050c1633; }
 
@@ -25,7 +25,6 @@
 }
 [data-preview-balanced] :is(h1, h2, h3).font-display.italic { font-style: normal; }
 [data-preview-balanced] > section > :is(.texture-dots, .texture-cross, .steps-surface, [class*="gradient-mesh"]),
-[data-preview-balanced] > section > .absolute:has(> [class*="blur-"]),
 [data-preview-balanced] > section > [class*="blur-"] { opacity: 0 !important; pointer-events: none; }
 [data-preview-balanced] > .section-divider { height: 1px; margin-inline: var(--gutter); background: hsl(var(--border) / .6); }
 [data-preview-balanced] > .section-divider > div { display: none; }
@@ -201,7 +200,7 @@
 [data-preview-further] .agenda-upcoming-group { order: 1; }
 [data-preview-further] .agenda-past-controls { order: 2; align-items: flex-start; padding-top: var(--space-5); border-top: 1px solid hsl(var(--border)); }
 [data-preview-further] .agenda-past-group { order: 3; }
-[data-preview-further] .agenda-sticky { background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--border)); padding-block: var(--space-3); }
+[data-preview-further] .agenda-sticky { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border)); padding-block: var(--space-3); }
 [data-preview-further] .agenda-sticky .eyebrow { color: hsl(var(--secondary)); font-size: .9rem; font-weight: 650; }
 .dark [data-preview-further] .agenda-sticky .eyebrow { color: #9ac8b5; }
 [data-preview-further] .agenda-row {
@@ -229,7 +228,7 @@
 [data-preview-further] .agenda-preview-details { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--gold-text); font-size: .8rem; font-weight: 600; }
 .dark [data-preview-further] .agenda-preview-details { color: var(--gold-muted); }
 [data-preview-further] .agenda-row [title="AI-assisted tag"] { display: none; }
-[data-preview-further] .events-switcher { background: hsl(var(--background) / .96); border-bottom: 1px solid hsl(var(--border) / .7); padding-block: var(--space-3); }
+[data-preview-further] .events-switcher { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border) / .7); padding-block: var(--space-3); }
 @media (width < 768px) {
   [data-preview-further] .agenda-row { grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding-block: var(--space-5); }
   [data-preview-further] .agenda-date { grid-row: span 3; }
