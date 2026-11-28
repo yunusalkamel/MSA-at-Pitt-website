@@ -36,7 +36,7 @@ export default function VisualSections({ children, names = [] }: { children: Rea
     if (isValidElement(node) && node.type === SectionDivider && nodes.length) {
       nodes[nodes.length - 1].dividers.push(node);
     } else {
-      const label = sectionName(nodes.length, names[nodes.length]);
+      const label = isValidElement<{ "data-review-label"?: string }>(node) && node.props["data-review-label"] || sectionName(nodes.length, names[nodes.length]);
       const id = names[nodes.length]?.toLowerCase().replace(/[^a-z0-9]+/g, "-") || `built-in-${nodes.length}`;
       nodes.push({ id, label, node, dividers: [] });
     }
@@ -67,6 +67,7 @@ export default function VisualSections({ children, names = [] }: { children: Rea
         data-preview-section={review.enabled ? section.id : undefined}
         data-preview-label={review.enabled ? label : undefined}
         data-preview-balanced={review.enabled && review.on(pathname, section.id) || undefined}
+        data-preview-further={review.enabled && review.further && review.on(pathname, section.id) || undefined}
         {...presentationProps(section.presentation)}
         data-visual-section={editing ? section.id : undefined}
         data-visual-source={editing ? section.source : undefined}

@@ -27,15 +27,19 @@ export default function BalancedPreview({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [choices, setChoices] = useState(() => {
-    try { return readReviewChoices(localStorage.getItem(REVIEW_STORAGE)); } catch { return {}; }
+    let saved = {};
+    try { saved = readReviewChoices(localStorage.getItem(REVIEW_STORAGE)); } catch { /* Optional storage. */ }
+    return new URLSearchParams(location.search).get("design") === "next" ? { ...saved, "*::further": true } : saved;
   });
   const [open, setOpen] = useState(() => !matchMedia("(width < 768px)").matches);
   const [sections, setSections] = useState<Section[]>([]);
   const [expanded, setExpanded] = useState<string>();
   const [copied, setCopied] = useState(false);
   const on = useCallback((path: string, section: string) => reviewOn(choices, path, section), [choices]);
-  const value = useMemo(() => ({ enabled: true, on }), [on]);
+  const further = choices["*::further"] === true;
+  const value = useMemo(() => ({ enabled: true, further, on }), [on, further]);
   useEffect(() => {
+    setCopied(false);
     try { localStorage.setItem(REVIEW_STORAGE, JSON.stringify(choices)); } catch { /* Optional storage. */ }
   }, [choices]);
   useEffect(() => {
@@ -102,8 +106,8 @@ export default function BalancedPreview({ children }: { children: ReactNode }) {
       <div className="review-page"><label htmlFor="review-page">Review a page</label><select id="review-page" value={Object.prototype.hasOwnProperty.call(builtInPages, pathname) ? pathname : "/gallery"} onChange={event => navigate(event.target.value)}>
         {Object.entries(builtInPages).map(([url, title]) => <option key={url} value={url}>{title}</option>)}
       </select></div>
-      <div className="review-presets"><button onClick={() => setChoices({ "*::default": false })}>Original everywhere</button><button onClick={() => setChoices({})}>Balanced everywhere</button></div>
-      <p className="review-help">On = simpler treatment. Off = original.<br/>Click a section name to jump to it.</p>
+      <div className="review-presets"><button aria-pressed={choices["*::default"] === false && !further} onClick={() => setChoices({ "*::default": false })}>Original everywhere</button><button aria-pressed={choices["*::default"] !== false && !further} onClick={() => setChoices({})}>Balanced everywhere</button><button aria-pressed={further} onClick={() => setChoices({ "*::further": true })}>Next step</button></div>
+      <p className="review-help">On = {further ? "next step" : "simpler treatment"}. Off = original.<br/>Click a section name to jump to it.</p>
       <div className="review-controls">
         <h2>Shared across pages</h2>
         {control("navigation", "Navigation", "Keep frosted glass and all menu items. Soften the shadow and compact the accents.", true)}
@@ -115,7 +119,7 @@ export default function BalancedPreview({ children }: { children: ReactNode }) {
         {control("footer", "Footer", "Keep all link groups and the logo. Reduce decorative overlays and simplify the top rule.", true)}
       </div>
       <div className="review-bottom"><button onClick={async () => {
-        const settings = { "Default treatment": choices["*::default"] === false ? "Original" : "Balanced", ...choices };
+        const settings = { "Default treatment": further ? "Next step" : choices["*::default"] === false ? "Original" : "Balanced", ...choices };
         try { await navigator.clipboard.writeText(JSON.stringify(settings, null, 2)); setCopied(true); } catch { setCopied(false); }
       }}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? "Selections copied" : "Copy my selections"}</button><p>Choices stay in this browser. No CMS writes.</p><Link to="/">Back to home</Link></div>
     </aside>}

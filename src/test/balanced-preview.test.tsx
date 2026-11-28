@@ -55,4 +55,16 @@ describe("isolated design review", () => {
     expect(screen.getByRole("heading", { name: "Balanced hero" })).toBeInTheDocument();
     expect(document.querySelector('[data-preview-section="our-story"]')).not.toHaveAttribute("data-preview-balanced");
   });
+  it("offers a further step while keeping each section independently reversible", async () => {
+    mount();
+    await screen.findByRole("switch", { name: "Simpler hero" });
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    expect(document.querySelector('[data-preview-section="hero"]')).toHaveAttribute("data-preview-further", "true");
+    fireEvent.click(screen.getByRole("switch", { name: "Simpler hero" }));
+    expect(document.querySelector('[data-preview-section="hero"]')).not.toHaveAttribute("data-preview-further");
+    expect(screen.getByRole("heading", { name: "Original hero" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Balanced everywhere" }));
+    expect(document.querySelector('[data-preview-section="our-story"]')).not.toHaveAttribute("data-preview-further");
+    expect(screen.getByText("All original content stays present.")).toBeInTheDocument();
+  });
 });

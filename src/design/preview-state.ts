@@ -19,8 +19,9 @@ export function readReviewChoices(raw: string | null): ReviewChoices {
   } catch { return {}; }
 }
 
-export const DesignReview = createContext<{ enabled: boolean; on: (path: string, section: string) => boolean }>({
+export const DesignReview = createContext<{ enabled: boolean; further: boolean; on: (path: string, section: string) => boolean }>({
   enabled: false,
+  further: false,
   on: (_path: string, _section: string) => false,
 });
 export const useDesignReview = () => useContext(DesignReview);
@@ -28,4 +29,9 @@ export function useSectionReview(section: string) {
   const review = useDesignReview();
   const { pathname } = useLocation();
   return review.enabled && review.on(pathname, section);
+}
+export function useFurtherReview(section: string) {
+  const review = useDesignReview();
+  const { pathname } = useLocation();
+  return review.enabled && review.further && review.on(pathname, section);
 }

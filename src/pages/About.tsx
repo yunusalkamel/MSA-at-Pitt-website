@@ -1,4 +1,5 @@
 import CardOrder from "@/editor/CardOrder";
+import { useFurtherReview } from "@/design/preview-state";
 import { useContext } from "react";
 import { PageHero } from "@/components/PageHero";
 import { Content, Picture, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
@@ -25,6 +26,7 @@ const imanCards = [
 
 import { communityPhoto, pillarPhotos } from "@/data/communityPhotos";
 const About = () => {
+  const directIntro = useFurtherReview("page-introduction");
   const { editing } = useContext(Content);
   usePageMeta({
     title: "About — MSA at Pitt",
@@ -58,7 +60,7 @@ const About = () => {
             transition={{ delay: 0.18, duration: 0.6 }}
             className="font-display text-5xl font-bold text-accent-foreground mb-4 md:text-7xl tracking-tight"
           ><TextField id="About_3">
-            We're the MSA </TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="About_4">at Pitt.</TextField></span>
+            {directIntro ? "About MSA " : "We're the MSA "}</TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="About_4">{directIntro ? "at Pitt" : "at Pitt."}</TextField></span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -66,7 +68,7 @@ const About = () => {
             transition={{ delay: 0.38 }}
             className="text-lg md:text-xl text-accent-foreground/65 font-light"
           ><TextField id="About_5">
-            A community rooted in faith, built on belonging, and open to all.
+            {directIntro ? "Prayer, community, service, and student life at the University of Pittsburgh." : "A community rooted in faith, built on belonging, and open to all."}
           </TextField></motion.p>
           <motion.p
             initial={{ opacity: 0 }}

@@ -25,6 +25,7 @@ import {
 import { LINKS } from "@/config/links";
 import { useCalendarEvents } from "@/hooks/useCalendarEvents";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useDesignReview } from "@/design/preview-state";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 type View = "agenda" | "calendar";
@@ -45,8 +46,10 @@ const Events = () => {
     description: "Halaqas, iftars, socials, and more. Subscribe once, never miss a moment.",
   });
   const prefersReduced = useReducedMotion();
+  const review = useDesignReview();
   const isMobile = useIsMobile();
-  const [view, setView] = useState<View>(() => isMobile ? "agenda" : "calendar");
+  const [view, setView] = useState<View>(() => isMobile || review.further ? "agenda" : "calendar");
+  useEffect(() => { if (review.further) setView("agenda"); }, [review.further]);
   const [selectedTags, setSelectedTags] = useState<string[]>(["All"]);
   const { events: remoteEvents, loading, error, lastSyncedAt, refresh } = useCalendarEvents();
 
@@ -130,7 +133,7 @@ const Events = () => {
       <div className="glass-divider-thick" />
 
       {/* Main events section */}
-      <section className="section-padding warm-surface relative">
+      <section className="section-padding warm-surface relative" data-review-label="Calendar and agenda">
         <div className="absolute inset-0 gradient-mesh-warm" />
         <div className="absolute inset-0 texture-cross opacity-50" />
 
