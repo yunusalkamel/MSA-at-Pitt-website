@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
 import type { MSAEvent } from "@/data/events";
@@ -112,7 +113,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             </DialogPrimitive.Description>
 
             {attendance === "open" && <p className="text-sm text-muted-foreground mb-4">No RSVP needed</p>}
-            {attendance === "pending" && <p className="text-sm text-muted-foreground mb-4"><a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Linktree ↗</a></p>}
+            {attendance === "pending" && <p className="text-sm text-muted-foreground mb-4"><a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Linktree <ExternalLinkMark /></a></p>}
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-2">

@@ -1,5 +1,6 @@
 import { SITE_NAME } from "../../shared/brand.js";
 import { useDesign } from "@/design/useDesign";
+import { useSectionReview } from "@/design/preview-state";
 import { campusPrayerPhoto, communityPhoto, pillarPhotos } from "@/data/communityPhotos";
 import { nextGathering } from "@/lib/nextGathering";
 import { HeroPhotos, Moments } from "@/design/CommunityPhotos";
@@ -90,6 +91,8 @@ const Index = () => {
     description: "Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome.",
   });
   const design = useDesign();
+  const simplerStory = useSectionReview("our-story");
+  const simplerEvents = useSectionReview("upcoming-events");
   const prefersReduced = useReducedMotion();
   const yearsActive = new Date().getFullYear() - 1997;
   const { data: cms } = useSanityData<any>(QUERIES.homePage);
@@ -126,13 +129,13 @@ const Index = () => {
             </motion.div>
             <motion.div initial={prefersReduced ? false : { opacity: 0, x: 24 }} whileInView={prefersReduced ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
               <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Our Story</TextField></p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{d.communityHeadline}</TextField></h2>
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{simplerStory && !cms?.communityHeadline ? "About MSA at Pitt" : d.communityHeadline}</TextField></h2>
               {d.communityBody ? (
                 <ContentScope id="Index_21"><PortableTextRenderer value={d.communityBody} className="mb-6" /></ContentScope>
               ) : (
                 <>
-                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">MSA at Pitt is one of the largest and most vibrant student organizations at the University of Pittsburgh. We're a community rooted in Islamic values, cultivating a transformative space for Muslim students — and open to absolutely everyone.</TextField></p>
-                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-6"><TextField id="Index_23">Whether you've been Muslim your whole life, just took your shahada, or you're simply curious — knowledge precedes action, and every journey starts somewhere.</TextField></p>
+                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">{simplerStory ? "MSA at Pitt brings Muslim students together for prayer, halaqas, iftars, sports, and social events throughout the year." : "MSA at Pitt is one of the largest and most vibrant student organizations at the University of Pittsburgh. We're a community rooted in Islamic values, cultivating a transformative space for Muslim students — and open to absolutely everyone."}</TextField></p>
+                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-6"><TextField id="Index_23">{simplerStory ? "Whether you've been Muslim your whole life, just took your shahada, or are simply curious, you're welcome to attend." : "Whether you've been Muslim your whole life, just took your shahada, or you're simply curious — knowledge precedes action, and every journey starts somewhere."}</TextField></p>
                 </>
               )}
               <div className="pull-quote-gold mb-7">
@@ -149,7 +152,7 @@ const Index = () => {
         <div className="absolute inset-0 gradient-mesh-gold" />
         <div className="absolute inset-0 texture-dots" />
         <div className="site-container relative z-10">
-          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Stay connected and never miss a moment." /></ContentScope>
+          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle={simplerEvents ? "Halaqas, socials, sports, speakers, and more." : "Stay connected and never miss a moment."} /></ContentScope>
           <NextEvent event={featuredOnPhone} />
           {eventsError && sourceEvents.length === 0 && (
             <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Index_27">

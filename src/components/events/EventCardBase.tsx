@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import {Picture,TextField,LinkField} from "@/editor/content";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarPlus, Camera, Clock, MapPin, Star } from "lucide-react";
@@ -151,7 +152,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
                 {renderAction()}
               {action.kind === "signup" && <Link to={detailsUrl} className="inline-flex items-center text-sm underline underline-offset-4">Details →</Link>}
               {attendance === "open" && <span className="inline-flex items-center text-xs text-muted-foreground">No RSVP needed</span>}
-              {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree ↗</a>}
+              {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree <ExternalLinkMark /></a>}
                 {event.addToCalendarUrl && (
                   <a
                     href={event.addToCalendarUrl}
@@ -231,7 +232,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {renderAction()}
               {action.kind === "signup" && <Link to={detailsUrl} className="inline-flex items-center text-sm underline underline-offset-4">Details →</Link>}
               {attendance === "open" && <span className="inline-flex items-center text-xs text-muted-foreground">No RSVP needed</span>}
-              {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree ↗</a>}
+              {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree <ExternalLinkMark /></a>}
               {!isPast && event.addToCalendarUrl && (
                 <a
                   href={event.addToCalendarUrl}

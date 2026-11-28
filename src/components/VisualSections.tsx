@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { Content, ContentScope } from "@/editor/content";
 import { getVisualPage, isScheduled, type Presentation, type VisualSection } from "@/editor/visual-model";
 import { useDesign } from "@/design/useDesign";
+import { useDesignReview } from "@/design/preview-state";
 import SectionDivider from "./SectionDivider";
 
 const VisualBlock = lazy(() => import("./VisualBlock"));
@@ -25,9 +26,10 @@ export default function VisualSections({ children, names = [] }: { children: Rea
   const { fields, editing } = useContext(Content);
   const { pathname } = useLocation();
   const design = useDesign();
+  const review = useDesignReview();
   const page = getVisualPage(fields, pathname);
   const reorderHome = pathname === "/" && ["events", "story"].includes(design.order);
-  if (!editing && !page && !reorderHome) return <>{children}</>;
+  if (!editing && !page && !reorderHome && !review.enabled) return <>{children}</>;
 
   const nodes: { id: string; label: string; node: ReactNode; dividers: ReactNode[] }[] = [];
   for (const node of Children.toArray(children)) {
@@ -59,16 +61,20 @@ export default function VisualSections({ children, names = [] }: { children: Rea
     const content = original
       ? section.source ? <ContentScope id={`section-copy-${section.id}`}>{original.node}</ContentScope> : original.node
       : <Suspense fallback={null}><VisualBlock block={block} /></Suspense>;
-    const wrapper = editing || section.presentation;
+    const wrapper = editing || section.presentation || review.enabled;
     return <Fragment key={section.id}>
-      {wrapper ? <div className={section.presentation ? "visual-section-style" : "visual-section-marker"}
+      {wrapper ? <div className={review.enabled ? "design-preview-section" : section.presentation ? "visual-section-style" : "visual-section-marker"}
+        data-preview-section={review.enabled ? section.id : undefined}
+        data-preview-label={review.enabled ? label : undefined}
+        data-preview-balanced={review.enabled && review.on(pathname, section.id) || undefined}
         {...presentationProps(section.presentation)}
         data-visual-section={editing ? section.id : undefined}
         data-visual-source={editing ? section.source : undefined}
         data-visual-label={editing ? label : undefined}>
         {hidden ? <p className="msa-hidden-section">{label} · Hidden</p> : content}
+        {review.enabled && !hidden && original?.dividers}
       </div> : content}
-      {!hidden && original?.dividers}
+      {!review.enabled && !hidden && original?.dividers}
     </Fragment>;
   })}</>;
 }
