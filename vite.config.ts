@@ -11,8 +11,6 @@ const siteOrigin = getSiteOrigin(process.env.SITE_ORIGIN, process.env.VERCEL_PRO
 
 export default defineConfig({
   define: {
-    __BALANCED_PREVIEW__: JSON.stringify(process.env.DESIGN_REVIEW === "1" ||
-      (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_GIT_COMMIT_REF === "codex/balanced-design-preview")),
     __SITE_ORIGIN__: JSON.stringify(siteOrigin),
     __VERCEL_PRODUCTION_HOST__: JSON.stringify(process.env.VERCEL_PROJECT_PRODUCTION_URL || ""),
     __SITE_DATASET__: JSON.stringify(

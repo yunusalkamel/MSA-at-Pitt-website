@@ -2,7 +2,6 @@ import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it } from "vitest";
 import AgendaView from "@/components/events/AgendaView";
-import { DesignReview } from "@/design/preview-state";
 import { linkifyText } from "@/lib/linkify";
 import type { MSAEvent } from "@/data/events";
 
@@ -14,9 +13,9 @@ const event = {
   calendarFallbackUrl: "https://calendar.google.com/calendar",
 } as MSAEvent;
 it("retains full event information and opens details with a calendar action", () => {
-  render(<MemoryRouter><DesignReview.Provider value={{ enabled: true, further: true, on: () => true }}>
+  render(<MemoryRouter>
     <AgendaView events={[event]} />
-  </DesignReview.Provider></MemoryRouter>);
+  </MemoryRouter>);
   expect(screen.getByText("Halaqa, a longer title that needs room")).toBeInTheDocument();
   expect(screen.getByText(event.location)).toBeInTheDocument();
   expect(screen.getByText("No RSVP needed")).toBeInTheDocument();

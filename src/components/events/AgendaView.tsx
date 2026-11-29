@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
 import { Clock, MapPin, ChevronDown, ChevronUp } from "lucide-react";
-import { useDesignReview } from "@/design/preview-state";
 import { attendanceInfo, resolveEventAction } from "./resolveEventAction";
 import { cleanPunctuation } from "@/lib/linkify";
 import type { MSAEvent } from "@/data/events";
@@ -78,10 +77,9 @@ const PAST_WINDOW_LABELS: { days: PastWindowOption; label: string }[] = [
 const AUDIENCE_TAGS = new Set(["Brothers", "Sisters", "General"]);
 
 function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolean; onClick: () => void }) {
-  const review = useDesignReview();
-  const newAgenda = review.further || review.agenda;
-  const attendance = newAgenda ? attendanceInfo(event) : undefined;
-  const registration = newAgenda && resolveEventAction(event).kind === "signup";
+  const attendance = attendanceInfo(event);
+  const registration = resolveEventAction(event).kind === "signup";
+  const attendanceLabel = registration ? "Registration available" : attendance === "open" ? "No RSVP needed" : attendance === "pending" ? "Registration link pending" : undefined;
   const d = new Date(event.startDate + "T12:00:00");
   const dayLabel = d.toLocaleString("en-US", { weekday: "short" });
   const isSignature = event.isSignature || event.featured;
@@ -126,7 +124,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
             <span className="truncate">{cleanPunctuation(event.location)}</span>
           </span>
         </div>
-        {newAgenda && !isPast && <span className="agenda-preview-attendance">{registration ? "Registration available" : attendance === "open" ? "No RSVP needed" : attendance === "pending" ? "Registration link pending" : ""}</span>}
+        {!isPast && attendanceLabel && <span className="agenda-attendance">{attendanceLabel}</span>}
       </div>
       <div className="agenda-tags flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">
         {audienceTag && (
@@ -143,7 +141,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
           </span>
         ))}
       </div>
-      {newAgenda && <span className="agenda-preview-details">Details <span aria-hidden="true">→</span></span>}
+      <span className="agenda-details">Details <span aria-hidden="true">→</span></span>
     </button>
   );
 }
@@ -167,7 +165,21 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
   return (
     <>
       <div className="agenda-root space-y-6">
-        {/* Past events controls at the top */}
+        {/* Upcoming events */}
+        {upcomingGroups.map((group) => (
+          <div key={group.label} className="agenda-group agenda-upcoming-group">
+            <div className="sticky agenda-sticky z-20 py-2 mb-2">
+              <span className="eyebrow text-jannah-mid dark:text-msa-gold/70">{group.label}</span>
+            </div>
+            <div className="space-y-2">
+              {group.events.map((event) => (
+                <EventRow key={event.id} event={event} onClick={() => setSelected(event)} />
+              ))}
+            </div>
+          </div>
+        ))}
+
+        {/* Past event controls */}
         <div className="agenda-past-controls flex flex-col items-center gap-3">
           {/* Only show the toggle button when not auto-managed */}
           {!autoShowPast && (
@@ -199,7 +211,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
           )}
         </div>
 
-        {/* Past events — shown above upcoming when toggled/auto */}
+        {/* Past events */}
         {showPast && pastGroups.map((group) => (
           <div key={group.label} className="agenda-group agenda-past-group">
             <div className="sticky agenda-sticky z-20 py-2 mb-2">
@@ -216,20 +228,6 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
         {showPast && pastGroups.length === 0 && (
           <p className="text-center text-xs text-muted-foreground/50 pb-2">No past events in this window.</p>
         )}
-
-        {/* Upcoming events */}
-        {upcomingGroups.map((group) => (
-          <div key={group.label} className="agenda-group agenda-upcoming-group">
-            <div className="sticky agenda-sticky z-20 py-2 mb-2">
-              <span className="eyebrow text-jannah-mid dark:text-msa-gold/70">{group.label}</span>
-            </div>
-            <div className="space-y-2">
-              {group.events.map((event) => (
-                <EventRow key={event.id} event={event} onClick={() => setSelected(event)} />
-              ))}
-            </div>
-          </div>
-        ))}
 
         {upcomingGroups.length === 0 && (!showPast || pastGroups.length === 0) && (
           <div className="glass-card p-10 text-center">

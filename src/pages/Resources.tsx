@@ -1,6 +1,5 @@
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
-import { useSectionReview } from "@/design/preview-state";
 import { SITE_NAME } from "../../shared/brand.js";
 import CardOrder from "@/editor/CardOrder";
 import { useChaplainDetails } from "@/hooks/useChaplainDetails";
@@ -81,7 +80,6 @@ function resourceCard(resource: typeof resources[number], index: number) {
 }
 
 const Resources = () => {
-  const simpleIntro = useSectionReview("page-introduction");
   usePageMeta({title: `Resources | ${SITE_NAME}`});
   const { email, officeHours } = useChaplainDetails();
   const mobile=useIsMobile();
@@ -102,10 +100,10 @@ const Resources = () => {
             <span className="text-base">🤲</span>
           </motion.div>
           <motion.h1 initial={false} className="font-display text-5xl md:text-7xl font-bold text-foreground mb-4"><TextField id="Resources_18">
-            {simpleIntro ? "Resources" : "We've got "}</TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="Resources_19">{simpleIntro ? "" : "you."}</TextField></span>
+            Resources</TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="Resources_19">{""}</TextField></span>
           </motion.h1>
           <motion.p initial={false} className="font-satoshi text-base md:text-xl text-muted-foreground max-w-2xl mx-auto"><TextField id="Resources_20">
-            {simpleIntro ? "Prayer, student guides, wellness support, and ways to get in touch." : "From navigating college to navigating your faith — here are resources to support you."}
+            Prayer, student guides, wellness support, and ways to get in touch.
           </TextField></motion.p>
         </div>
       </PageHero>

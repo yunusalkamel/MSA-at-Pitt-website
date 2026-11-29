@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { SEO_PAGES, canonicalUrl, escapeXml, searchGraph } from "../shared/seo.js";
 import { SITE_NAME } from "../shared/brand.js";
+import { getSharePhoto } from "../shared/share-photos.js";
 
 export function pageHtml(html,path,origin,preview=false) {
   const page=SEO_PAGES[path];
@@ -10,6 +11,14 @@ export function pageHtml(html,path,origin,preview=false) {
   if (page) result=result.replace(/<title>[\s\S]*?<\/title>/i,`<title>${escapeXml(page.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/i,`<meta name="description" content="${escapeXml(page.description)}" />`);
   const tags=[`<meta name="robots" content="${preview ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />`];
+  const photo = getSharePhoto(origin, path);
+  result = result.replace(/<meta\b[^>]*(?:property|name)=["'](?:og|twitter):image(?::alt)?["'][^>]*>\s*/gi, "");
+  tags.push(
+    `<meta property="og:image" content="${escapeXml(photo.url)}" />`,
+    `<meta property="og:image:alt" content="${escapeXml(photo.alt)}" />`,
+    `<meta name="twitter:image" content="${escapeXml(photo.url)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeXml(photo.alt)}" />`,
+  );
   if(page) tags.push(`<link rel="canonical" href="${escapeXml(canonicalUrl(origin,path))}" />`, `<script type="application/ld+json">${JSON.stringify(searchGraph(origin,path)).replace(/</g,"\\u003c")}</script>`);
   const links=Object.entries(SEO_PAGES).map(([url,metadata])=>`<a href="${url}">${escapeXml(metadata.label)}</a>`).join(" · ");
   // A useful fallback for visitors without JavaScript, not a bot-specific response.

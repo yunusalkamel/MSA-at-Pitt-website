@@ -1,5 +1,4 @@
 import { PageHero } from "@/components/PageHero";
-import { useFurtherReview } from "@/design/preview-state";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
 import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar } from "lucide-react";
@@ -86,7 +85,6 @@ const ImamCard = () => {
 };
 
 const Contact = () => {
-  const directIntro = useFurtherReview("built-in-0");
   usePageMeta({
     title: "Contact — MSA at Pitt",
     description: "Reach out to MSA at Pitt leadership, our chaplain, or leave anonymous feedback. We read every message.",
@@ -118,8 +116,8 @@ const Contact = () => {
             transition={{ delay: 0.15 }}
             className="font-display text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight px-2"
           ><TextField id="Contact_11">
-            {directIntro ? "Contact" : "We read every message,"}</TextField>{" "}
-            <span className="text-gradient-gold italic inline-block pb-2"><TextField id="Contact_12">{directIntro ? "MSA" : "insha'Allah."}</TextField></span>
+            We read every message,</TextField>{" "}
+            <span className="text-gradient-gold italic inline-block pb-2"><TextField id="Contact_12">insha'Allah.</TextField></span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -127,7 +125,7 @@ const Contact = () => {
             transition={{ delay: 0.35 }}
             className="font-dm-sans text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed"
           ><TextField id="Contact_13">
-            {directIntro ? "Questions, suggestions, or a request for support? Get in touch with the board or University Chaplain." : "Whether you have a question, need support, or just want to say salam — we're here."}
+            Whether you have a question, need support, or just want to say salam — we're here.
           </TextField></motion.p>
         </div>
       </PageHero>

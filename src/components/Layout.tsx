@@ -4,7 +4,6 @@ import Footer from "./Footer";
 import BackToTop from "./BackToTop";
 import { useDesign } from "@/design/useDesign";
 import VisualSections from "./VisualSections";
-import { useDesignReview } from "@/design/preview-state";
 
 // Note: AnnouncementBar is rendered inside Navbar so it always
 // appears above the floating pill and never behind it.
@@ -12,10 +11,8 @@ import { useDesignReview } from "@/design/preview-state";
 import { EditorialCopy } from "@/editor/content";
 const Layout = ({ children, names }: { children: ReactNode; names?: string[] }) => {
   const design = useDesign();
-  const review = useDesignReview();
   return (
-    <EditorialCopy.Provider value><div data-continuous={design.background !== "original" || undefined}
-      data-preview-background={review.enabled && review.on("*", "background") || undefined}
+    <EditorialCopy.Provider value><div data-continuous={design.background !== "original" || undefined} data-saved-background
       data-design-transition={design.transitions} data-design-highlights={design.highlights} className="site-layout min-h-screen flex flex-col relative">
       <a
         href="#main-content"
@@ -24,9 +21,9 @@ const Layout = ({ children, names }: { children: ReactNode; names?: string[] }) 
         Skip to content
       </a>
 
-      {review.enabled ? <div data-preview-navigation={review.on("*", "navigation") || undefined}><Navbar /></div> : <Navbar />}
+      <div data-saved-navigation><Navbar /></div>
       <main id="main-content" role="main" className="flex-1 relative z-10"><VisualSections names={names}>{children}</VisualSections></main>
-      {review.enabled ? <div data-preview-footer={review.on("*", "footer") || undefined}><Footer /></div> : <Footer />}
+      <div data-saved-footer><Footer /></div>
       <BackToTop />
     </div></EditorialCopy.Provider>
   );
