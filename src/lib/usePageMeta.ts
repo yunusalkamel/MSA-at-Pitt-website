@@ -1,6 +1,7 @@
 import { SEO_PAGES, canonicalPath, canonicalUrl, scheduled } from "../../shared/seo.js";
 import { SITE_ORIGIN } from "@/config/site";
 import { SITE_NAME } from "../../shared/brand.js";
+import { getSharePhoto } from "../../shared/share-photos.js";
 import { useContext, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Content } from "@/editor/content";
@@ -16,7 +17,6 @@ interface PageMeta {
 
 const defaults = typeof document === "undefined" ? {} : {
   description: document.querySelector('meta[name="description"]')?.getAttribute("content"),
-  share: document.querySelector('meta[property="og:image"]')?.getAttribute("content"),
 };
 
 export function usePageMeta({ title: fallbackTitle, description: fallbackDescription, noindex = false }: PageMeta) {
@@ -26,7 +26,7 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
   const search = SEO_PAGES[canonicalPath(pathname)];
   const title = page?.seoTitle || search?.title || fallbackTitle;
   const description = page?.description || search?.description || fallbackDescription || defaults.description;
-  const share = page?.share ? new URL(page.share, location.origin).href : defaults.share;
+  const { url: share, alt: shareAlt } = getSharePhoto(SITE_ORIGIN, pathname, page?.share);
   const privatePage = /^\/(?:admin|owner|auth)(?:\/|$)/.test(window.location.pathname);
   const preview = typeof __SITE_DATASET__ !== "undefined" && __SITE_DATASET__ === "preview";
   const unpublished = page && ((page.visibility && page.visibility !== "published") || !scheduled(page));
@@ -55,13 +55,13 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
       setMeta("og:description", SITE_NAME, "property");
       setMeta("twitter:description", SITE_NAME);
     }
-    if (share) {
-      setMeta("og:image", share, "property");
-      setMeta("twitter:image", share);
-    }
+    setMeta("og:image", share, "property");
+    setMeta("og:image:alt", shareAlt, "property");
+    setMeta("twitter:image", share);
+    setMeta("twitter:image:alt", shareAlt);
     setMeta("og:title", SITE_NAME, "property");
     setMeta("og:site_name", SITE_NAME, "property");
     setMeta("twitter:title", SITE_NAME);
     return () => { document.title = SITE_NAME; };
-  }, [title, description, share, pathname, exclude]);
+  }, [title, description, share, shareAlt, pathname, exclude]);
 }
