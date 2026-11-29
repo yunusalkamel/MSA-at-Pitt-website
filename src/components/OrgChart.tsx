@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePartners } from "./PartnerLogos";
 import { Content,LinkField,Picture,TextField, ContentScope, itemIdentity } from "@/editor/content";
 import { useContext, useEffect, useRef } from "react";
@@ -71,7 +72,7 @@ function MosquePartners({ phone = false }: { phone?: boolean }) {
           <ContentScope id={(phone ? "OrgChart_38-" : "OrgChart_19-") + itemIdentity(partner.shortName, partner.shortName)}>
             <TextField id={phone ? "OrgChart_39" : "OrgChart_20"}>{partner.shortName}</TextField>
           </ContentScope>
-          {" ↗"}
+          <ExternalLinkMark />
         </LinkField>
       ))}
     </div>

@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { TextField, usePlainTextField } from "@/editor/content";
@@ -424,7 +425,7 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
                 <button className="app-btn" id="app-dl"><TextField id="Prayer_17" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_19"]}>⬇ Download Athan+</TextField></button>
                 <a id="src-link" href={"https://masjidal.com/widget/monthly/v2/?masjid_id="+(west?"zKz8QzAO":"QKMnW1LB")} target="_blank" rel="noopener noreferrer"
                   style={{fontSize:".7rem",color:"hsl(var(--muted-foreground))",textDecoration:"none",display:"flex",alignItems:"center",gap:"3px",fontFamily:"var(--font-body)",transition:"color .14s"}}><TextField id="Prayer_18" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_20"]}>
-                  View mosque timetable via Masjidal ↗
+                  View mosque timetable via Masjidal <ExternalLinkMark />
                 </TextField></a>
               </div>
             </div>

@@ -25,6 +25,7 @@ import {
 import { LINKS } from "@/config/links";
 import { useCalendarEvents } from "@/hooks/useCalendarEvents";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useDesignReview } from "@/design/preview-state";
 import { usePageMeta } from "@/lib/usePageMeta";
 
 type View = "agenda" | "calendar";
@@ -45,8 +46,10 @@ const Events = () => {
     description: "Halaqas, iftars, socials, and more. Subscribe once, never miss a moment.",
   });
   const prefersReduced = useReducedMotion();
+  const review = useDesignReview();
   const isMobile = useIsMobile();
-  const [view, setView] = useState<View>(() => isMobile ? "agenda" : "calendar");
+  const [view, setView] = useState<View>(() => isMobile || review.agenda ? "agenda" : "calendar");
+  useEffect(() => { if (review.agenda) setView("agenda"); }, [review.agenda]);
   const [selectedTags, setSelectedTags] = useState<string[]>(["All"]);
   const { events: remoteEvents, loading, error, lastSyncedAt, refresh } = useCalendarEvents();
 
@@ -130,7 +133,8 @@ const Events = () => {
       <div className="glass-divider-thick" />
 
       {/* Main events section */}
-      <section className="section-padding warm-surface relative">
+      <section className="section-padding warm-surface relative" data-review-label="Calendar and agenda"
+        data-preview-agenda={review.agenda && !review.further || undefined}>
         <div className="absolute inset-0 gradient-mesh-warm" />
         <div className="absolute inset-0 texture-cross opacity-50" />
 
@@ -244,7 +248,7 @@ const Events = () => {
       <TextField id="Events_6"><TextField id="Events_16">{ComingUpBlock}</TextField></TextField>
 
       {/* ── Closing — Hadith on gathering for remembrance ── */}
-      <section className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden">
+      <section className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden" data-review-label="Closing verse">
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '200px' }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">

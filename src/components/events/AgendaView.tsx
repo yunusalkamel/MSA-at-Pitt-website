@@ -1,5 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { Clock, MapPin, ChevronDown, ChevronUp } from "lucide-react";
+import { useDesignReview } from "@/design/preview-state";
+import { attendanceInfo, resolveEventAction } from "./resolveEventAction";
+import { cleanPunctuation } from "@/lib/linkify";
 import type { MSAEvent } from "@/data/events";
 import EventDetailSheet from "./EventDetailSheet";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
@@ -75,6 +78,10 @@ const PAST_WINDOW_LABELS: { days: PastWindowOption; label: string }[] = [
 const AUDIENCE_TAGS = new Set(["Brothers", "Sisters", "General"]);
 
 function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolean; onClick: () => void }) {
+  const review = useDesignReview();
+  const newAgenda = review.further || review.agenda;
+  const attendance = newAgenda ? attendanceInfo(event) : undefined;
+  const registration = newAgenda && resolveEventAction(event).kind === "signup";
   const d = new Date(event.startDate + "T12:00:00");
   const dayLabel = d.toLocaleString("en-US", { weekday: "short" });
   const isSignature = event.isSignature || event.featured;
@@ -89,7 +96,8 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left rounded-2xl px-4 py-3.5 flex items-center gap-4 group transition-all duration-200
+      data-signature={liveSignature || undefined}
+      className={`agenda-row w-full text-left rounded-2xl px-4 py-3.5 flex items-center gap-4 group transition-all duration-200
         ${liveSignature
           ? "gold-gradient border border-primary/40 shadow-md hover:opacity-95"
           : pastSignature
@@ -99,27 +107,28 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
           : "liquid-glass-hover"
         }`}
     >
-      <div className="flex-shrink-0 w-16 text-center">
+      <div className="agenda-date flex-shrink-0 w-16 text-center">
         <p className={`font-body text-[10px] font-semibold uppercase tracking-wider ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{dayLabel}</p>
         <p className={`font-display text-lg font-bold leading-none ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/60" : "text-foreground"}`}>{d.getDate()}</p>
         <p className={`font-body text-[10px] uppercase ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{d.toLocaleString("en-US", { month: "short" })}</p>
       </div>
-      <div className="flex-1 min-w-0">
-        <p className={`font-display font-bold text-base leading-tight line-clamp-1 transition-colors
+      <div className="agenda-copy flex-1 min-w-0">
+        <p className={`agenda-title font-display font-bold text-base leading-tight line-clamp-1 transition-colors
           ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/60" : "text-foreground group-hover:text-primary"}`}>
-          {event.title}
+          {cleanPunctuation(event.title)}
         </p>
-        <div className="flex items-center gap-3 mt-0.5">
+        <div className="agenda-meta flex items-center gap-3 mt-0.5">
           <span className={`font-satoshi text-xs flex items-center gap-1 ${liveSignature ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-            <Clock size={10} className={liveSignature ? "text-primary-foreground/60" : "text-primary/60"} />{event.timeLabel}
+            <Clock size={10} className={liveSignature ? "text-primary-foreground/60" : "text-primary/60"} />{cleanPunctuation(event.timeLabel)}
           </span>
           <span className={`font-satoshi text-xs flex items-center gap-1 truncate ${liveSignature ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
             <MapPin size={10} className={`flex-shrink-0 ${liveSignature ? "text-primary-foreground/60" : "text-secondary/60"}`} />
-            <span className="truncate">{event.location}</span>
+            <span className="truncate">{cleanPunctuation(event.location)}</span>
           </span>
         </div>
+        {newAgenda && !isPast && <span className="agenda-preview-attendance">{registration ? "Registration available" : attendance === "open" ? "No RSVP needed" : attendance === "pending" ? "Registration link pending" : ""}</span>}
       </div>
-      <div className="flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">
+      <div className="agenda-tags flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">
         {audienceTag && (
           <span className={`text-[10px] font-semibold uppercase tracking-wide ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground/50"}`}>
             {audienceTag}
@@ -134,6 +143,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
           </span>
         ))}
       </div>
+      {newAgenda && <span className="agenda-preview-details">Details <span aria-hidden="true">→</span></span>}
     </button>
   );
 }
@@ -156,9 +166,9 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
 
   return (
     <>
-      <div className="space-y-6">
+      <div className="agenda-root space-y-6">
         {/* Past events controls at the top */}
-        <div className="flex flex-col items-center gap-3">
+        <div className="agenda-past-controls flex flex-col items-center gap-3">
           {/* Only show the toggle button when not auto-managed */}
           {!autoShowPast && (
             <button
@@ -191,7 +201,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
 
         {/* Past events — shown above upcoming when toggled/auto */}
         {showPast && pastGroups.map((group) => (
-          <div key={group.label}>
+          <div key={group.label} className="agenda-group agenda-past-group">
             <div className="sticky agenda-sticky z-20 py-2 mb-2">
               <span className="eyebrow text-jannah-mid/50 dark:text-msa-gold/40">{group.label}</span>
             </div>
@@ -209,7 +219,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
 
         {/* Upcoming events */}
         {upcomingGroups.map((group) => (
-          <div key={group.label}>
+          <div key={group.label} className="agenda-group agenda-upcoming-group">
             <div className="sticky agenda-sticky z-20 py-2 mb-2">
               <span className="eyebrow text-jannah-mid dark:text-msa-gold/70">{group.label}</span>
             </div>

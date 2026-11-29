@@ -21,6 +21,10 @@ const Prayer = lazy(() => import("./pages/Prayer.tsx"));
 const Chaplain = lazy(() => import("./pages/Chaplain.tsx"));
 const OrgChart = lazy(() => import("./pages/OrgChart.tsx"));
 const VisualPage = lazy(() => import("./pages/VisualPage.tsx"));
+const BalancedPreview = __BALANCED_PREVIEW__ ? lazy(() => import("./design/BalancedPreview")) : undefined;
+const PreviewShell = ({ children }: { children: React.ReactNode }) => BalancedPreview
+  ? <Suspense fallback={<AppLoader />}><BalancedPreview>{children}</BalancedPreview></Suspense>
+  : children;
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -34,6 +38,7 @@ const App = () => (
   <BrowserRouter basename={adminPath ? "/admin" : "/"}>
           <SiteContent>
           <ThemeProvider>
+          <PreviewShell>
           <ScrollToTop />
           <Suspense fallback={<AppLoader />}>
             <Routes>
@@ -58,6 +63,7 @@ const App = () => (
             </Routes>
           </Suspense>
           <AnalyticsGate/>
+          </PreviewShell>
           </ThemeProvider>
           </SiteContent>
   </BrowserRouter>

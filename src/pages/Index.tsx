@@ -1,5 +1,6 @@
 import { SITE_NAME } from "../../shared/brand.js";
 import { useDesign } from "@/design/useDesign";
+import { useFurtherReview, useSectionReview } from "@/design/preview-state";
 import { campusPrayerPhoto, communityPhoto, pillarPhotos } from "@/data/communityPhotos";
 import { nextGathering } from "@/lib/nextGathering";
 import { HeroPhotos, Moments } from "@/design/CommunityPhotos";
@@ -90,6 +91,16 @@ const Index = () => {
     description: "Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome.",
   });
   const design = useDesign();
+  const simplerStory = useSectionReview("our-story");
+  const simplerEvents = useSectionReview("upcoming-events");
+  const directClosing = useFurtherReview("get-involved");
+  const directPillars = useFurtherReview("what-drives-us");
+  const pillarDescriptions: Record<string, string> = {
+    "Brotherhood & Sisterhood": "Dedicated brothers' and sisters' programs, alongside events for the whole MSA.",
+    "Community": "Iftars, socials, sports, and time together on campus.",
+    "Faith": "Weekly Jummah, halaqas, and Ramadan programs.",
+    "Service & Da'wah": "Volunteer projects, outreach, and partnerships with Pittsburgh organizations.",
+  };
   const prefersReduced = useReducedMotion();
   const yearsActive = new Date().getFullYear() - 1997;
   const { data: cms } = useSanityData<any>(QUERIES.homePage);
@@ -126,13 +137,13 @@ const Index = () => {
             </motion.div>
             <motion.div initial={prefersReduced ? false : { opacity: 0, x: 24 }} whileInView={prefersReduced ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
               <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Our Story</TextField></p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{d.communityHeadline}</TextField></h2>
+              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{simplerStory && !cms?.communityHeadline ? "About MSA at Pitt" : d.communityHeadline}</TextField></h2>
               {d.communityBody ? (
                 <ContentScope id="Index_21"><PortableTextRenderer value={d.communityBody} className="mb-6" /></ContentScope>
               ) : (
                 <>
-                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">MSA at Pitt is one of the largest and most vibrant student organizations at the University of Pittsburgh. We're a community rooted in Islamic values, cultivating a transformative space for Muslim students — and open to absolutely everyone.</TextField></p>
-                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-6"><TextField id="Index_23">Whether you've been Muslim your whole life, just took your shahada, or you're simply curious — knowledge precedes action, and every journey starts somewhere.</TextField></p>
+                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">{simplerStory ? "MSA at Pitt brings Muslim students together for prayer, halaqas, iftars, sports, and social events throughout the year." : "MSA at Pitt is one of the largest and most vibrant student organizations at the University of Pittsburgh. We're a community rooted in Islamic values, cultivating a transformative space for Muslim students — and open to absolutely everyone."}</TextField></p>
+                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-6"><TextField id="Index_23">{simplerStory ? "Whether you've been Muslim your whole life, just took your shahada, or are simply curious, you're welcome to attend." : "Whether you've been Muslim your whole life, just took your shahada, or you're simply curious — knowledge precedes action, and every journey starts somewhere."}</TextField></p>
                 </>
               )}
               <div className="pull-quote-gold mb-7">
@@ -149,7 +160,7 @@ const Index = () => {
         <div className="absolute inset-0 gradient-mesh-gold" />
         <div className="absolute inset-0 texture-dots" />
         <div className="site-container relative z-10">
-          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Stay connected and never miss a moment." /></ContentScope>
+          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle={simplerEvents ? "Halaqas, socials, sports, speakers, and more." : "Stay connected and never miss a moment."} /></ContentScope>
           <NextEvent event={featuredOnPhone} />
           {eventsError && sourceEvents.length === 0 && (
             <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Index_27">
@@ -359,7 +370,7 @@ const Index = () => {
                           <Icon className="text-primary-foreground" size={20} />
                         </div>
                         <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Index_72">{pillar.title}</TextField></h3>
-                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Index_73">{pillar.description}</TextField></p>
+                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Index_73">{directPillars && !(pillars === d.imanPillars ? cms?.imanPillars : cms?.communityPillars) ? pillarDescriptions[pillar.title] ?? pillar.description : pillar.description}</TextField></p>
                       </motion.div></CardCopies>
                     );
                   })}
@@ -387,13 +398,13 @@ const Index = () => {
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_74">Get Involved</TextField></p>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight"><TextField id="Index_75">Ready to find</TextField></h2>
+            <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight"><TextField id="Index_75">{directClosing ? "Join MSA" : "Ready to find"}</TextField></h2>
             <div className="my-1 py-4 px-6 -mx-8 overflow-visible">
-              <span className="font-script text-gradient-gold inline-block" style={{ fontSize: "clamp(3.2rem, 9vw, 6rem)", lineHeight: 1.3, paddingLeft: "0.3em", paddingRight: "0.4em", paddingBottom: "0.15em" }}><TextField id="Index_76">your people?</TextField></span>
+              <span className="font-script text-gradient-gold inline-block" style={{ fontSize: "clamp(3.2rem, 9vw, 6rem)", lineHeight: 1.3, paddingLeft: "0.3em", paddingRight: "0.4em", paddingBottom: "0.15em" }}><TextField id="Index_76">{directClosing ? "at Pitt." : "your people?"}</TextField></span>
             </div>
-            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Join hundreds of students cultivating community and igniting iman at Pitt. Whatever stage of the journey you're on — there's a place for you here.</TextField></p>
+            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">{directClosing ? "Come to an event, follow the announcements, or become a member." : "Join hundreds of students cultivating community and igniting iman at Pitt. Whatever stage of the journey you're on — there's a place for you here."}</TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-              <Link to="/join" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Get Started </TextField><ArrowRight size={16} /></Link>
+              <Link to="/join" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">{directClosing ? "Become a member " : "Get Started "}</TextField><ArrowRight size={16} /></Link>
               <LinkField fieldId="Index_destination_8" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">
                 <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>

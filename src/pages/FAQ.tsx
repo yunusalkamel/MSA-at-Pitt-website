@@ -1,3 +1,4 @@
+import { useFurtherReview } from "@/design/preview-state";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import CardOrder from "@/editor/CardOrder";
@@ -121,6 +122,7 @@ const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
 };
 
 const FAQ = () => {
+  const directIntro = useFurtherReview("page-introduction");
   usePageMeta({title: `Frequently asked questions | ${SITE_NAME}`});
   const { data: sanityFAQs } = useSanityData<{ question: string; answer: string }[]>(
     QUERIES.faqItems
@@ -153,7 +155,7 @@ const FAQ = () => {
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-5xl md:text-7xl font-bold text-foreground mb-4"
           ><TextField id="FAQ_13">
-            Got </TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="FAQ_14">questions?</TextField></span>
+            {directIntro ? "Frequently asked " : "Got "}</TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="FAQ_14">{directIntro ? "questions" : "questions?"}</TextField></span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -161,7 +163,7 @@ const FAQ = () => {
             transition={{ delay: 0.2 }}
             className="font-satoshi text-xl text-muted-foreground"
           ><TextField id="FAQ_15">
-            We've tried to answer everything. If you don't see your question here, reach out.
+            {directIntro ? "Membership, events, prayer, and campus life. If your question isn't covered, contact us." : "We've tried to answer everything. If you don't see your question here, reach out."}
           </TextField></motion.p>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link to="/resources" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
