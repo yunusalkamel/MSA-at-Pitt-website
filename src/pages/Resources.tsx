@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import CardOrder from "@/editor/CardOrder";
@@ -58,7 +59,7 @@ const resources = [
 const FlipCard = ({ resource, index }: { resource: typeof resources[0]; index: number }) => {
   const mobile = useIsMobile();
   const actions=resource.ctas.filter(cta=>!cta.href.startsWith("#")).map(cta=><ContentScope key={cta.label} id={(cta.internal?(mobile?"Resources_4-":"Resources_14-"):(mobile?"Resources_6-":"Resources_16-"))+itemIdentity(cta,cta.label)}>
-          {cta.internal?<Link to={cta.href}><TextField id={mobile?"Resources_5":"Resources_15"}>{cta.label}</TextField> →</Link>:<LinkField fieldId={mobile?"Resources_destination_1":"Resources_destination_2"} href={cta.href} target="_blank" rel="noopener noreferrer"><TextField id={mobile?"Resources_7":"Resources_17"}>{cta.label}</TextField> ↗</LinkField>}
+          {cta.internal?<Link to={cta.href}><TextField id={mobile?"Resources_5":"Resources_15"}>{cta.label}</TextField> →</Link>:<LinkField fieldId={mobile?"Resources_destination_1":"Resources_destination_2"} href={cta.href} target="_blank" rel="noopener noreferrer"><TextField id={mobile?"Resources_7":"Resources_17"}>{cta.label}</TextField> <ExternalLinkMark /></LinkField>}
         </ContentScope>);
     return <ResourceTile label={resource.title} hasOwnPage={resource.ctas[0].internal}
       title={<TextField id={mobile?"Resources_1":"Resources_8"}>{resource.title}</TextField>}
@@ -99,10 +100,10 @@ const Resources = () => {
             <span className="text-base">🤲</span>
           </motion.div>
           <motion.h1 initial={false} className="font-display text-5xl md:text-7xl font-bold text-foreground mb-4"><TextField id="Resources_18">
-            We've got </TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="Resources_19">you.</TextField></span>
+            Resources</TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="Resources_19">{""}</TextField></span>
           </motion.h1>
           <motion.p initial={false} className="font-satoshi text-base md:text-xl text-muted-foreground max-w-2xl mx-auto"><TextField id="Resources_20">
-            From navigating college to navigating your faith — here are resources to support you.
+            Prayer, student guides, wellness support, and ways to get in touch.
           </TextField></motion.p>
         </div>
       </PageHero>
@@ -120,7 +121,7 @@ const Resources = () => {
             <CardOrder id="resources" items={[
               {title:resources[0].title, card:resourceCard(resources[0], 0)},
               {title:"Prayer", card:<CardCopies id="resource-prayer"><ResourceTile label="Prayer" hasOwnPage title={<TextField id={mobile?"Resources_23":"Resources_26"}>Prayer</TextField>} body={<TextField id={mobile?"Resources_24":"Resources_27"}>Daily times, Jummah and places to pray on campus.</TextField>} photo="/photos/prayer/jummah-ballroom.webp" tone="pine" primary={<Link to="/resources/prayer"><TextField id={mobile?"Resources_25":"Resources_28"}>Open prayer guide</TextField> →</Link>} /></CardCopies>},
-              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" hasOwnPage title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> ↗</LinkField>}/></CardCopies>},
+              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" hasOwnPage title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
               {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" hasOwnPage title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
               ...resources.slice(1).map((resource,index)=>({title:resource.title,card:resourceCard(resource,index+1)})),
             ]} identity={item=>item.title} label={item=>item.title}>{item=>item.card}</CardOrder>

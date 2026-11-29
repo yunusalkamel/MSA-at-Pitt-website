@@ -1,7 +1,8 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
 import type { MSAEvent } from "@/data/events";
-import { linkifyText } from "@/lib/linkify";
+import { cleanPunctuation, linkifyText } from "@/lib/linkify";
 import { LINKS } from "@/config/links";
 import { resolveEventAction, attendanceInfo } from "./resolveEventAction";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
@@ -83,14 +84,14 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
 
             {/* Title */}
             <DialogPrimitive.Title asChild><h2 className="font-display text-2xl font-bold text-foreground mb-4 leading-tight pr-4">
-              {event.title}
+              {cleanPunctuation(event.title)}
             </h2></DialogPrimitive.Title>
 
             {/* Time + Location */}
             <div className="space-y-2.5 mb-4">
               <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
                 <Clock size={14} className="text-primary flex-shrink-0" />
-                <span className="font-satoshi">{event.timeLabel}</span>
+                <span className="font-satoshi">{cleanPunctuation(event.timeLabel)}</span>
               </div>
               <a
                 href={mapsUrl}
@@ -99,7 +100,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
                 className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors group"
               >
                 <MapPin size={14} className="text-secondary flex-shrink-0" />
-                <span className="font-satoshi group-hover:underline">{event.location}</span>
+                <span className="font-satoshi group-hover:underline">{cleanPunctuation(event.location)}</span>
                 <span className="text-[10px] text-primary/60 font-semibold flex-shrink-0">(open in maps)</span>
               </a>
             </div>
@@ -112,7 +113,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             </DialogPrimitive.Description>
 
             {attendance === "open" && <p className="text-sm text-muted-foreground mb-4">No RSVP needed</p>}
-            {attendance === "pending" && <p className="text-sm text-muted-foreground mb-4"><a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Linktree ↗</a></p>}
+            {attendance === "pending" && <p className="text-sm text-muted-foreground mb-4"><a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Linktree <ExternalLinkMark /></a></p>}
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-2">

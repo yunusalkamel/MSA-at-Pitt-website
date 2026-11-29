@@ -12,7 +12,7 @@ import { EditorialCopy } from "@/editor/content";
 const Layout = ({ children, names }: { children: ReactNode; names?: string[] }) => {
   const design = useDesign();
   return (
-    <EditorialCopy.Provider value><div data-continuous={design.background !== "original" || undefined}
+    <EditorialCopy.Provider value><div data-continuous={design.background !== "original" || undefined} data-saved-background
       data-design-transition={design.transitions} data-design-highlights={design.highlights} className="site-layout min-h-screen flex flex-col relative">
       <a
         href="#main-content"
@@ -21,9 +21,9 @@ const Layout = ({ children, names }: { children: ReactNode; names?: string[] }) 
         Skip to content
       </a>
 
-      <Navbar />
+      <div data-saved-navigation><Navbar /></div>
       <main id="main-content" role="main" className="flex-1 relative z-10"><VisualSections names={names}>{children}</VisualSections></main>
-      <Footer />
+      <div data-saved-footer><Footer /></div>
       <BackToTop />
     </div></EditorialCopy.Provider>
   );

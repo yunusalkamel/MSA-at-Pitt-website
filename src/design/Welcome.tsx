@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { resolveEventAction, attendanceInfo } from "@/components/events/resolveEventAction";
 import { Link } from "react-router-dom";
 import { LinkField, TextField } from "@/editor/content";
@@ -26,7 +27,7 @@ export function WelcomePath() {
             fieldId="WelcomeWhatsApp"
             href={LINKS.whatsappAnnouncements}
           >
-            Join announcements ↗
+            Join announcements <ExternalLinkMark />
           </LinkField>
           <Link to="/join">Become a member →</Link>
         </article>
@@ -57,7 +58,7 @@ export function NextEvent({ event }: { event?: MSAEvent }) {
             .join(" · ")}
         </p>
         {attendance === "open" && <p className="text-xs text-muted-foreground">No RSVP needed</p>}
-        {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="text-xs underline">Linktree ↗</a>}
+        {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="text-xs underline">Linktree <ExternalLinkMark /></a>}
       </div>
       {signup ? (
         <LinkField
@@ -68,7 +69,7 @@ export function NextEvent({ event }: { event?: MSAEvent }) {
           target={action.external ? "_blank" : undefined}
           rel={action.external ? "noopener noreferrer" : undefined}
         >
-          RSVP {signup.startsWith("/") ? "→" : "↗"}
+          RSVP {signup.startsWith("/") ? "→" : <ExternalLinkMark />}
         </LinkField>
       ) : (
         <Link to={"/events?event=" + encodeURIComponent(event.id)}>Details →</Link>

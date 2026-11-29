@@ -16,7 +16,7 @@ const SectionHeading = ({ label, title, subtitle, center = true, className = "" 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45 }}
-      className={`mb-10 md:mb-12 ${center ? "text-center" : ""} ${className}`}
+      className={`section-heading mb-10 md:mb-12 ${center ? "text-center" : ""} ${className}`}
     >
       {label && (
         // Eyebrow: Jakarta Sans 800, 11px, 0.13em tracking — per Bridge v2 spec
