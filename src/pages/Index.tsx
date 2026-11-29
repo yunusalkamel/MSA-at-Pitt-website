@@ -283,9 +283,9 @@ const Index = () => {
         </div>}
       </section>
 
-      {/* Stats sit directly on the page background. */}
+      {/* Stats overlap the foot of the hero on wider screens. */}
       <section data-design-stats={design.stats} className="home-stats relative z-20">
-        <motion.div className="mx-auto grid grid-cols-3 items-stretch">
+        <motion.div className="glass mx-auto grid grid-cols-3 items-stretch overflow-hidden rounded-3xl">
           <ContentScope id="Index_15"><StatItem numericValue={d.statEventsPerSemester} suffix="+" label="Events per Semester" sub="halaqas, socials, speakers & more" bordered /></ContentScope>
           <ContentScope id="Index_16"><StatItem value={String(d.statFoundedYear)} label="Founded at Pitt" sub="community since day one" bordered /></ContentScope>
           <ContentScope id="Index_17"><StatItem numericValue={d.statMemberCount} suffix="+" label="Community Members" sub="and growing every year" /></ContentScope>

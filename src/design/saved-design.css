@@ -44,9 +44,14 @@
 /* Home, in its existing reading order. */
 [data-saved-section="hero"][data-saved-treatment] .hero-words .eyebrow { letter-spacing: .025em; font-size: 11px; }
 [data-saved-section="hero"][data-saved-treatment] .hero-words .hero-intro { font-size: 15px; line-height: 1.7; }
-[data-saved-section="stats"][data-saved-treatment] .home-stats { margin-top: 0; padding-block: var(--space-5); }
-[data-saved-section="stats"][data-saved-treatment] .home-stats > div {
-  padding: var(--space-2) 0; max-width: 64rem;
+[data-saved-section="stats"][data-saved-treatment] .home-stats { padding-block-end: var(--space-5); }
+[data-saved-section="stats"][data-saved-treatment] .home-stats > .glass {
+  max-width: 48rem;
+  padding: var(--space-2);
+  background-color: hsl(var(--card) / .35);
+}
+@media (width >= 768px) {
+  [data-saved-section="stats"][data-saved-treatment] .home-stats > .glass { padding: var(--space-4); }
 }
 [data-saved-section="stats"][data-saved-treatment] .font-mono { font-size: clamp(1.4rem, 2.5vw, 2rem); color: hsl(var(--foreground)); }
 [data-saved-section="stats"][data-saved-treatment] .eyebrow { font-size: 12px; }
