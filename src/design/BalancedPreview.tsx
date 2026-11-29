@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Check, ChevronDown, ChevronUp, Copy, PanelRightClose, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, PanelRightClose, SlidersHorizontal } from "lucide-react";
 import { builtInPages } from "@/editor/visual-model";
 import { DesignReview, readReviewChoices, reviewKey, reviewOn, REVIEW_STORAGE } from "./preview-state";
+import { campusPreview, savedMix } from "./review-presets";
 import "./balanced-preview.css";
 
 type Section = { id: string; label: string };
@@ -13,10 +14,10 @@ const explanations: Record<string, string> = {
   "our-story": "Keep the photos, text and verse. Remove the extra frames and glow.",
   "life-with-msa": "Keep the story bubbles and viewer, with a simpler heading.",
   "calendar-subscription": "Keep both subscriptions. Use a compact, left-aligned invitation.",
-  "prayer-at-pitt": "Keep the photo, live times and countdown. Reduce nested surfaces.",
+  "prayer-at-pitt": "Keep the photo, live times and countdown. Campus first adds a navy background to the schedule.",
   "what-drives-us": "Keep all four topics and photos. Let the content sit without glass boxes.",
   partners: "Keep every partner and link, with less surrounding decoration.",
-  "new-to-msa": "Keep both paths and every link. Use open columns and simple headings.",
+  "new-to-msa": "Keep both paths and every link. Campus first gives the guide its own band of color.",
   "get-involved": "Keep the invitation and actions, with a smaller, calmer ending.",
   "page-introduction": "Keep the original identity, with a clear title and less decorative emphasis.",
   "resource-cards": "Keep the photo cards, flip behavior and links. Quiet the framing around them.",
@@ -24,12 +25,16 @@ const explanations: Record<string, string> = {
 };
 
 export default function BalancedPreview({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   const [choices, setChoices] = useState(() => {
     let saved = {};
     try { saved = readReviewChoices(localStorage.getItem(REVIEW_STORAGE)); } catch { /* Optional storage. */ }
-    return new URLSearchParams(location.search).get("design") === "next" ? { ...saved, "*::further": true } : saved;
+    const design = new URLSearchParams(search).get("design");
+    if (design === "campus") return campusPreview;
+    if (design === "saved") return savedMix;
+    if (design === "next") return { ...saved, "*::further": true, "*::campus": false, "*::saved": false };
+    return saved;
   });
   const [open, setOpen] = useState(() => !matchMedia("(width < 768px)").matches);
   const [sections, setSections] = useState<Section[]>([]);
@@ -37,7 +42,18 @@ export default function BalancedPreview({ children }: { children: ReactNode }) {
   const [copied, setCopied] = useState(false);
   const on = useCallback((path: string, section: string) => reviewOn(choices, path, section), [choices]);
   const further = choices["*::further"] === true;
-  const value = useMemo(() => ({ enabled: true, further, on }), [on, further]);
+  const campus = choices["*::campus"] === true;
+  const saved = choices["*::saved"] === true;
+  const agenda = further || (saved && on("/events", "agenda-layout"));
+  const value = useMemo(() => ({ enabled: true, further, campus, agenda, on }), [on, further, campus, agenda]);
+  const preset = campus ? "Campus first" : saved ? "My saved mix" : further ? "Next step" : choices["*::default"] === false ? "Original everywhere" : "Balanced everywhere";
+  function selectPreset(next: typeof choices) {
+    setChoices(next);
+    const query = new URLSearchParams(search);
+    if (!query.has("design")) return;
+    query.delete("design");
+    navigate({ pathname, search: query.toString(), hash }, { replace: true });
+  }
   useEffect(() => {
     setCopied(false);
     try { localStorage.setItem(REVIEW_STORAGE, JSON.stringify(choices)); } catch { /* Optional storage. */ }
@@ -106,20 +122,30 @@ export default function BalancedPreview({ children }: { children: ReactNode }) {
       <div className="review-page"><label htmlFor="review-page">Review a page</label><select id="review-page" value={Object.prototype.hasOwnProperty.call(builtInPages, pathname) ? pathname : "/gallery"} onChange={event => navigate(event.target.value)}>
         {Object.entries(builtInPages).map(([url, title]) => <option key={url} value={url}>{title}</option>)}
       </select></div>
-      <div className="review-presets"><button aria-pressed={choices["*::default"] === false && !further} onClick={() => setChoices({ "*::default": false })}>Original everywhere</button><button aria-pressed={choices["*::default"] !== false && !further} onClick={() => setChoices({})}>Balanced everywhere</button><button aria-pressed={further} onClick={() => setChoices({ "*::further": true })}>Next step</button></div>
-      <p className="review-help">On = {further ? "next step" : "simpler treatment"}. Off = original.<br/>Click a section name to jump to it.</p>
+      <div className="review-presets">
+        {([
+          ["Original everywhere", { "*::default": false }],
+          ["Balanced everywhere", {}],
+          ["Next step", { "*::further": true }],
+          ["My saved mix", savedMix],
+          ["Campus first", campusPreview],
+        ] as const).map(([label, settings]) => <button key={label} aria-pressed={preset === label} onClick={() => selectPreset(settings)}>{label}</button>)}
+      </div>
+      <p className="review-help">Choose a preset or toggle sections below.<br/>Click a section name to jump to it.</p>
       <div className="review-controls">
         <h2>Shared across pages</h2>
         {control("navigation", "Navigation", "Keep frosted glass and all menu items. Soften the shadow and compact the accents.", true)}
         {control("background", "Page background", "Keep the warm cream / navy palette, with a quieter continuous background.", true)}
+        {campus && pathname === "/" && control("home-order", "Prayer and student guide first", "Move prayer and the first-visit guide directly below the hero.")}
         <h2>Down this page</h2>
+        {saved && pathname === "/events" && control("agenda-layout", "New agenda", "Use schedule rows with full titles, locations and registration notes.")}
         {sections.map((section, i) => control(section.id, section.label,
           explanations[section.id] || "Keep the content, images and actions. Simplify repeated gold emphasis, frames and headings.", false, i + 1))}
         <h2>At the bottom</h2>
         {control("footer", "Footer", "Keep all link groups and the logo. Reduce decorative overlays and simplify the top rule.", true)}
       </div>
       <div className="review-bottom"><button onClick={async () => {
-        const settings = { "Default treatment": further ? "Next step" : choices["*::default"] === false ? "Original" : "Balanced", ...choices };
+        const settings = { "Default treatment": preset.replace(" everywhere", ""), ...choices };
         try { await navigator.clipboard.writeText(JSON.stringify(settings, null, 2)); setCopied(true); } catch { setCopied(false); }
       }}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? "Selections copied" : "Copy my selections"}</button><p>Choices stay in this browser. No CMS writes.</p><Link to="/">Back to home</Link></div>
     </aside>}

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, cleanup } from "@testing-library/re
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import BalancedPreview from "@/design/BalancedPreview";
-import { useSectionReview, readReviewChoices, reviewOn, reviewKey, REVIEW_STORAGE } from "@/design/preview-state";
+import { useDesignReview, useSectionReview, readReviewChoices, reviewOn, reviewKey, REVIEW_STORAGE } from "@/design/preview-state";
 import VisualSections from "@/components/VisualSections";
 import SectionDivider from "@/components/SectionDivider";
 
@@ -20,6 +20,25 @@ function Example() {
 const mount = () => render(<MemoryRouter><BalancedPreview><Example /></BalancedPreview></MemoryRouter>);
 
 describe("isolated design review", () => {
+  it("keeps the saved mix and new agenda when comparing campus-first section order", async () => {
+    function Home() {
+      const { agenda } = useDesignReview();
+      return <main><VisualSections names={["Hero", "Stats", "Upcoming Events", "Prayer at Pitt", "New to MSA"]}>
+        <section>Hero</section><section>Stats</section><section>Events</section>
+        <section>Prayer times</section><section>Student guide</section>
+      </VisualSections><output>{agenda ? "New agenda on" : "New agenda off"}</output></main>;
+    }
+    render(<MemoryRouter initialEntries={["/?design=campus"]}><BalancedPreview><Home /></BalancedPreview></MemoryRouter>);
+    const order = () => [...document.querySelectorAll<HTMLElement>("[data-preview-section]")].map(node => node.dataset.previewSection);
+    expect(order()).toEqual(["hero", "prayer-at-pitt", "new-to-msa", "upcoming-events", "stats"]);
+    expect(screen.getByText("New agenda on")).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("switch", { name: "Simpler prayer and student guide first" }));
+    expect(order()).toEqual(["hero", "stats", "upcoming-events", "prayer-at-pitt", "new-to-msa"]);
+    fireEvent.click(screen.getByRole("button", { name: "My saved mix" }));
+    expect(screen.getByText("New agenda on")).toBeInTheDocument();
+    expect(document.querySelector('[data-preview-section="hero"]')).toHaveAttribute("data-preview-balanced");
+    expect(document.querySelector('[data-preview-section="hero"]')).not.toHaveAttribute("data-preview-campus");
+  });
   it("defaults to the balanced treatment and isolates section choices by page", () => {
     expect(reviewOn({}, "/", "hero")).toBe(true);
     const choices = { [reviewKey("/", "hero")]: false };

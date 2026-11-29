@@ -79,8 +79,9 @@ const AUDIENCE_TAGS = new Set(["Brothers", "Sisters", "General"]);
 
 function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolean; onClick: () => void }) {
   const review = useDesignReview();
-  const attendance = review.further ? attendanceInfo(event) : undefined;
-  const registration = review.further && resolveEventAction(event).kind === "signup";
+  const newAgenda = review.further || review.agenda;
+  const attendance = newAgenda ? attendanceInfo(event) : undefined;
+  const registration = newAgenda && resolveEventAction(event).kind === "signup";
   const d = new Date(event.startDate + "T12:00:00");
   const dayLabel = d.toLocaleString("en-US", { weekday: "short" });
   const isSignature = event.isSignature || event.featured;
@@ -125,7 +126,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
             <span className="truncate">{cleanPunctuation(event.location)}</span>
           </span>
         </div>
-        {review.further && !isPast && <span className="agenda-preview-attendance">{registration ? "Registration available" : attendance === "open" ? "No RSVP needed" : attendance === "pending" ? "Registration link pending" : ""}</span>}
+        {newAgenda && !isPast && <span className="agenda-preview-attendance">{registration ? "Registration available" : attendance === "open" ? "No RSVP needed" : attendance === "pending" ? "Registration link pending" : ""}</span>}
       </div>
       <div className="agenda-tags flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">
         {audienceTag && (
@@ -142,7 +143,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
           </span>
         ))}
       </div>
-      {review.further && <span className="agenda-preview-details">Details <span aria-hidden="true">→</span></span>}
+      {newAgenda && <span className="agenda-preview-details">Details <span aria-hidden="true">→</span></span>}
     </button>
   );
 }

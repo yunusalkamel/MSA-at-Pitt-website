@@ -19,7 +19,7 @@ export function readReviewChoices(raw: string | null): ReviewChoices {
   } catch { return {}; }
 }
 
-export const DesignReview = createContext<{ enabled: boolean; further: boolean; on: (path: string, section: string) => boolean }>({
+export const DesignReview = createContext<{ enabled: boolean; further: boolean; campus?: boolean; agenda?: boolean; on: (path: string, section: string) => boolean }>({
   enabled: false,
   further: false,
   on: (_path: string, _section: string) => false,

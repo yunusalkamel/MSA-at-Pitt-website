@@ -48,8 +48,8 @@ const Events = () => {
   const prefersReduced = useReducedMotion();
   const review = useDesignReview();
   const isMobile = useIsMobile();
-  const [view, setView] = useState<View>(() => isMobile || review.further ? "agenda" : "calendar");
-  useEffect(() => { if (review.further) setView("agenda"); }, [review.further]);
+  const [view, setView] = useState<View>(() => isMobile || review.agenda ? "agenda" : "calendar");
+  useEffect(() => { if (review.agenda) setView("agenda"); }, [review.agenda]);
   const [selectedTags, setSelectedTags] = useState<string[]>(["All"]);
   const { events: remoteEvents, loading, error, lastSyncedAt, refresh } = useCalendarEvents();
 
@@ -133,7 +133,8 @@ const Events = () => {
       <div className="glass-divider-thick" />
 
       {/* Main events section */}
-      <section className="section-padding warm-surface relative" data-review-label="Calendar and agenda">
+      <section className="section-padding warm-surface relative" data-review-label="Calendar and agenda"
+        data-preview-agenda={review.agenda && !review.further || undefined}>
         <div className="absolute inset-0 gradient-mesh-warm" />
         <div className="absolute inset-0 texture-cross opacity-50" />
 

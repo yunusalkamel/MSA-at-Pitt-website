@@ -51,6 +51,11 @@ export default function VisualSections({ children, names = [] }: { children: Rea
     ...nodes.filter(node => !settings.some(section => section.id === node.id)).map(node => ({ id: node.id })),
     ...(page?.blocks ?? []).filter(block => !settings.some(section => section.id === block.id)).map(block => ({ id: block.id })),
   ];
+  if (pathname === "/" && review.campus && review.on(pathname, "home-order")) {
+    const priority = ["hero", "prayer-at-pitt", "new-to-msa", "upcoming-events"];
+    const first = priority.flatMap(id => ordered.filter(section => section.id === id));
+    ordered.splice(0, ordered.length, ...first, ...ordered.filter(section => !priority.includes(section.id)));
+  }
   return <>{ordered.map(section => {
     const original = nodes.find(node => node.id === (section.source ?? section.id));
     const block = page?.blocks.find(item => item.id === section.id);
@@ -62,12 +67,14 @@ export default function VisualSections({ children, names = [] }: { children: Rea
       ? section.source ? <ContentScope id={`section-copy-${section.id}`}>{original.node}</ContentScope> : original.node
       : <Suspense fallback={null}><VisualBlock block={block} /></Suspense>;
     const wrapper = editing || section.presentation || review.enabled;
+    const selected = review.enabled && review.on(pathname, section.id);
     return <Fragment key={section.id}>
       {wrapper ? <div className={review.enabled ? "design-preview-section" : section.presentation ? "visual-section-style" : "visual-section-marker"}
         data-preview-section={review.enabled ? section.id : undefined}
         data-preview-label={review.enabled ? label : undefined}
-        data-preview-balanced={review.enabled && review.on(pathname, section.id) || undefined}
-        data-preview-further={review.enabled && review.further && review.on(pathname, section.id) || undefined}
+        data-preview-balanced={selected || undefined}
+        data-preview-further={selected && review.further || undefined}
+        data-preview-campus={selected && review.campus || undefined}
         {...presentationProps(section.presentation)}
         data-visual-section={editing ? section.id : undefined}
         data-visual-source={editing ? section.source : undefined}

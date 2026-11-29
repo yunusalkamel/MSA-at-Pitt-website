@@ -195,45 +195,97 @@
 
 /* The agenda reads as a schedule, not a stack of promotional cards. */
 .agenda-preview-details, .agenda-preview-attendance { display: none; }
-[data-preview-further] .agenda-root { display: flex; flex-direction: column; gap: var(--space-6); }
-[data-preview-further] .agenda-root > * { margin-top: 0 !important; }
-[data-preview-further] .agenda-upcoming-group { order: 1; }
-[data-preview-further] .agenda-past-controls { order: 2; align-items: flex-start; padding-top: var(--space-5); border-top: 1px solid hsl(var(--border)); }
-[data-preview-further] .agenda-past-group { order: 3; }
-[data-preview-further] .agenda-sticky { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border)); padding-block: var(--space-3); }
-[data-preview-further] .agenda-sticky .eyebrow { color: hsl(var(--secondary)); font-size: .9rem; font-weight: 650; }
-.dark [data-preview-further] .agenda-sticky .eyebrow { color: #9ac8b5; }
-[data-preview-further] .agenda-row {
+:is([data-preview-further], [data-preview-agenda]) .agenda-root { display: flex; flex-direction: column; gap: var(--space-6); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-root > * { margin-top: 0 !important; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-upcoming-group { order: 1; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-past-controls { order: 2; align-items: flex-start; padding-top: var(--space-5); border-top: 1px solid hsl(var(--border)); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-past-group { order: 3; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-sticky { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border)); padding-block: var(--space-3); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-sticky .eyebrow { color: hsl(var(--secondary)); font-size: .9rem; font-weight: 650; }
+.dark :is([data-preview-further], [data-preview-agenda]) .agenda-sticky .eyebrow { color: #9ac8b5; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-row {
   display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: var(--space-4);
   align-items: center; border: 0; border-bottom: 1px solid hsl(var(--border) / .7);
   border-radius: 0; padding: var(--space-5) var(--space-2); background: transparent;
   box-shadow: none; backdrop-filter: none; transform: none; opacity: 1;
   transition: background-color .16s ease;
 }
-[data-preview-further] .agenda-row:hover { background: hsl(var(--secondary) / .055); transform: none; }
-[data-preview-further] .agenda-row[data-signature] { background: color-mix(in srgb, var(--gold-muted) 9%, transparent); }
-[data-preview-further] .agenda-date { width: auto; text-align: left; align-self: start; }
-[data-preview-further] .agenda-date p { color: hsl(var(--muted-foreground)); font-size: .75rem; text-transform: none; letter-spacing: 0; }
-[data-preview-further] .agenda-date p:nth-child(2) { font-family: var(--font-body); font-size: 1.65rem; font-weight: 650; line-height: 1.3; color: hsl(var(--secondary)); }
-.dark [data-preview-further] .agenda-date p:nth-child(2) { color: #9ac8b5; }
-[data-preview-further] .agenda-title { display: block; -webkit-line-clamp: unset; overflow: visible; color: hsl(var(--foreground)); font: 650 1.1rem/1.4 var(--font-body); }
-[data-preview-further] .agenda-row[data-signature] .agenda-title { color: var(--gold-text); }
-.dark [data-preview-further] .agenda-row[data-signature] .agenda-title { color: var(--gold-muted); }
-[data-preview-further] .agenda-meta { flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
-[data-preview-further] .agenda-meta span { white-space: normal; overflow: visible; color: hsl(var(--muted-foreground)); font-size: .85rem; }
-[data-preview-further] .agenda-meta svg { color: currentColor; }
-[data-preview-further] .agenda-tags { max-width: 120px; }
-[data-preview-further] .agenda-tags span { text-transform: none; letter-spacing: 0; }
-[data-preview-further] .agenda-preview-attendance { display: block; font-size: .75rem; color: hsl(var(--muted-foreground)); margin-top: var(--space-2); }
-[data-preview-further] .agenda-preview-details { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--gold-text); font-size: .8rem; font-weight: 600; }
-.dark [data-preview-further] .agenda-preview-details { color: var(--gold-muted); }
-[data-preview-further] .agenda-row [title="AI-assisted tag"] { display: none; }
-[data-preview-further] .events-switcher { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border) / .7); padding-block: var(--space-3); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-row:hover { background: hsl(var(--secondary) / .055); transform: none; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-row[data-signature] { background: color-mix(in srgb, var(--gold-muted) 9%, transparent); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-date { width: auto; text-align: left; align-self: start; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-date p { color: hsl(var(--muted-foreground)); font-size: .75rem; text-transform: none; letter-spacing: 0; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-date p:nth-child(2) { font-family: var(--font-body); font-size: 1.65rem; font-weight: 650; line-height: 1.3; color: hsl(var(--secondary)); }
+.dark :is([data-preview-further], [data-preview-agenda]) .agenda-date p:nth-child(2) { color: #9ac8b5; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-title { display: block; -webkit-line-clamp: unset; overflow: visible; color: hsl(var(--foreground)); font: 650 1.1rem/1.4 var(--font-body); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-row[data-signature] .agenda-title { color: var(--gold-text); }
+.dark :is([data-preview-further], [data-preview-agenda]) .agenda-row[data-signature] .agenda-title { color: var(--gold-muted); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-meta { flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-meta span { white-space: normal; overflow: visible; color: hsl(var(--muted-foreground)); font-size: .85rem; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-meta svg { color: currentColor; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-tags { max-width: 120px; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-tags span { text-transform: none; letter-spacing: 0; }
+:is([data-preview-further], [data-preview-agenda]) .agenda-preview-attendance { display: block; font-size: .75rem; color: hsl(var(--muted-foreground)); margin-top: var(--space-2); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-preview-details { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--gold-text); font-size: .8rem; font-weight: 600; }
+.dark :is([data-preview-further], [data-preview-agenda]) .agenda-preview-details { color: var(--gold-muted); }
+:is([data-preview-further], [data-preview-agenda]) .agenda-row [title="AI-assisted tag"] { display: none; }
+:is([data-preview-further], [data-preview-agenda]) .events-switcher { background: var(--review-page-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border) / .7); padding-block: var(--space-3); }
 @media (width < 768px) {
-  [data-preview-further] .agenda-row { grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding-block: var(--space-5); }
-  [data-preview-further] .agenda-date { grid-row: span 3; }
-  [data-preview-further] .agenda-tags { grid-column: 2; max-width: none; justify-content: flex-start; }
-  [data-preview-further] .agenda-preview-details { grid-column: 2; justify-self: start; }
-  [data-preview-further] .agenda-meta { flex-direction: column; align-items: flex-start; }
-  [data-preview-further] .agenda-title { font-size: 1rem; }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-row { grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding-block: var(--space-5); }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-date { grid-row: span 3; }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-tags { grid-column: 2; max-width: none; justify-content: flex-start; }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-preview-details { grid-column: 2; justify-self: start; }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-meta { flex-direction: column; align-items: flex-start; }
+  :is([data-preview-further], [data-preview-agenda]) .agenda-title { font-size: 1rem; }
+}
+
+/* Campus first gives the hero, prayer schedule and first visit distinct roles. */
+[data-preview-section="hero"][data-preview-campus] .home-hero {
+  background: #111e30;
+}
+[data-preview-section="hero"][data-preview-campus] .home-hero::before {
+  background: linear-gradient(90deg, #111e30 0%, #111e30ed 27%, #111e30a8 43%, #111e301a 64%, transparent 75%);
+}
+[data-preview-section="hero"][data-preview-campus] .hero-words h1 { color: #fcf7ec; }
+[data-preview-section="hero"][data-preview-campus] .hero-words .font-script,
+[data-preview-section="hero"][data-preview-campus] .hero-words > div:first-child p { color: #e6c981; }
+[data-preview-section="hero"][data-preview-campus] .hero-words :is(.eyebrow, .hero-intro) { color: #eee6d9; }
+[data-preview-section="hero"][data-preview-campus] .hero-words .btn-premium-secondary { color: #fff6df; border-color: #f4e6c780; }
+
+[data-preview-section="prayer-at-pitt"][data-preview-campus] {
+  background: #182d43;
+  color: #fff6e4;
+}
+.dark [data-preview-section="prayer-at-pitt"][data-preview-campus] { background: #14263a; }
+[data-preview-section="prayer-at-pitt"][data-preview-campus] .home-prayer { padding-block: clamp(var(--space-5), 5vw, var(--space-8)); }
+[data-preview-section="prayer-at-pitt"][data-preview-campus] .prayer-surface {
+  --prayer-gold: #ebcf8b;
+  --foreground: 40 70% 94%;
+  --muted-foreground: 38 22% 78%;
+  --border: 38 19% 66%;
+  background: #f8f3ea0a;
+  border-color: #f8f3ea36;
+}
+[data-preview-section="prayer-at-pitt"][data-preview-campus] .prayer-heading { flex-wrap: wrap; }
+[data-preview-section="prayer-at-pitt"][data-preview-campus] .prayer-heading a,
+[data-preview-section="prayer-at-pitt"][data-preview-campus] .prayer-time-actions a { color: #ebcf8b; }
+[data-preview-section="prayer-at-pitt"][data-preview-campus] > .section-divider { display: none; }
+
+[data-preview-section="new-to-msa"][data-preview-campus] { background: #eee2c8; }
+.dark [data-preview-section="new-to-msa"][data-preview-campus] { background: #213a39; }
+[data-preview-section="new-to-msa"][data-preview-campus] .welcome-path { padding-block: clamp(var(--space-5), 5vw, var(--space-8)); }
+[data-preview-section="new-to-msa"][data-preview-campus] .welcome-path h2 { color: #253548; }
+.dark [data-preview-section="new-to-msa"][data-preview-campus] .welcome-path h2 { color: #f6ddad; }
+[data-preview-section="new-to-msa"][data-preview-campus] .welcome-path article {
+  border-top: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  padding-block: var(--space-4) 0;
+}
+[data-preview-section="new-to-msa"][data-preview-campus] .welcome-path a { color: #146352; }
+.dark [data-preview-section="new-to-msa"][data-preview-campus] .welcome-path a { color: #efcf87; }
+[data-preview-section="new-to-msa"][data-preview-campus] > .section-divider { display: none; }
+
+@media (width < 768px) {
+  [data-preview-section="hero"][data-preview-campus] .home-hero::before {
+    background: linear-gradient(0deg, #111e30 0% 28%, #111e30f0 35%, #111e3059 55%, transparent 76%);
+  }
+  [data-preview-section="prayer-at-pitt"][data-preview-campus] .home-prayer > .daily-prayers { grid-row: 1; }
 }
