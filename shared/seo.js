@@ -1,7 +1,7 @@
 import { SITE_NAME } from "./brand.js";
 
 export const SEO_PAGES = {
-  "/": { label:"Home", title:`Pitt MSA | ${SITE_NAME}`, description:"Pitt MSA connects Muslim students at the University of Pittsburgh in Pittsburgh, Pennsylvania. Find Islamic programs, events, prayer spaces and ways to join." },
+  "/": { label:"Home", title:"Muslim Student Association at Pitt", description:"The Muslim Student Association at the University of Pittsburgh. Find upcoming events, campus prayer rooms, Friday Jummah and ways to join." },
   "/about": { label:"About", title:"About Pitt MSA | Muslim Students at the University of Pittsburgh", description:"Learn about the Muslim Student Association at the University of Pittsburgh: our community, Islamic education, service and campus partners in Pittsburgh, PA." },
   "/events": { label:"Events", title:"Pitt MSA Events | Muslim Student Events in Pittsburgh", description:"Find upcoming Pitt MSA halaqas, Jummah, sports, socials and community events for Muslim students at the University of Pittsburgh. View details and calendar links." },
   "/resources": { label:"Resources", title:"Muslim Student Resources at Pitt | Pitt MSA", description:"Resources for Muslim students at the University of Pittsburgh: campus prayer rooms, Jummah, halal food, Islamic education, the chaplain and student guidance." },
@@ -59,7 +59,7 @@ export function searchGraph(origin,path) {
   const url = canonicalUrl(origin,path);
   const graph = [
     {"@type":"Organization","@id":home+"#organization",name:SITE_NAME,url:home,alternateName:["Pitt MSA","MSA at Pitt","Pitt Muslim Student Association"],description:SEO_PAGES["/"].description,logo:home+"photos/brand/icon-512.png",sameAs:["https://instagram.com/msa.at.pitt","https://facebook.com/msaatpitt","https://linktr.ee/msa.at.pitt","https://experience.pitt.edu/msa/home/"],areaServed:{"@type":"City",name:"Pittsburgh",containedInPlace:{"@type":"State",name:"Pennsylvania"}},parentOrganization:{"@type":"CollegeOrUniversity",name:"University of Pittsburgh",url:"https://www.pitt.edu"}},
-    {"@type":"WebSite","@id":home+"#website",url:home,name:SITE_NAME,alternateName:"Pitt MSA",publisher:{"@id":home+"#organization"}},
+    {"@type":"WebSite","@id":home+"#website",url:home,name:"Pitt MSA",alternateName:["MSA at Pitt",SITE_NAME],publisher:{"@id":home+"#organization"}},
     {"@type":"WebPage","@id":url+"#webpage",url,name:page?.title || SITE_NAME,description:page?.description || SEO_PAGES["/"].description,isPartOf:{"@id":home+"#website"},about:{"@id":home+"#organization"}},
   ];
   if (path!=="/" && page) graph.push({"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:home},{"@type":"ListItem",position:2,name:page.label,item:url}]});
