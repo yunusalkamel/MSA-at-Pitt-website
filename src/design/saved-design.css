@@ -56,8 +56,7 @@
 }
 [data-saved-section="hero"][data-saved-treatment] .hero-words .hero-intro { font-size: 15px; line-height: 1.7; }
 [data-saved-section="stats"][data-saved-treatment] .home-stats { margin-top: 0; padding-block: var(--space-5); }
-[data-saved-section="stats"][data-saved-treatment] .glass {
-  background: transparent; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 0;
+[data-saved-section="stats"][data-saved-treatment] .home-stats > div {
   padding: var(--space-2) 0; max-width: 64rem;
 }
 [data-saved-section="stats"][data-saved-treatment] .font-mono { font-family: var(--font-body); font-size: clamp(1.4rem, 2.5vw, 2rem); color: hsl(var(--foreground)); }
