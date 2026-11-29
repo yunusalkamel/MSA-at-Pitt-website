@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import handler from "../../api/share.js";
 import { pageHtml } from "../../scripts/search-metadata.mjs";
 import { SITE_NAME } from "../../shared/brand.js";
@@ -10,6 +10,11 @@ const { getDocument } = vi.hoisted(() => ({ getDocument: vi.fn() }));
 vi.mock("@sanity/client", () => ({ createClient: () => ({ getDocument }) }));
 
 const origin = "https://msaatpitt.org";
+beforeEach(() => {
+  vi.stubEnv("SITE_ORIGIN", origin);
+  vi.stubEnv("VERCEL_ENV", "production");
+  vi.stubEnv("SANITY_EDITOR_DATASET", "production");
+});
 afterEach(() => { vi.unstubAllEnvs(); getDocument.mockReset(); });
 
 it("adds one distinct, existing photo to the static metadata for every main route", () => {
@@ -30,17 +35,16 @@ function response() {
 }
 
 it("returns the page photo and exact share branding if the CMS times out", async () => {
-  vi.stubEnv("SITE_ORIGIN", origin);
   getDocument.mockRejectedValue(new Error("Offline"));
   const res = response();
   await handler({ method: "GET", query: { path: "resources/prayer" } }, res);
+  expect(getDocument).toHaveBeenCalledWith("website-inline-content");
   expect(res.code).toBe(200);
   expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:image" content="${origin}/photos/share/prayer.jpg">`);
   expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:title" content="${SITE_NAME}">`);
 });
 
 it("honors the editor's published share image and hides unpublished previews", async () => {
-  vi.stubEnv("SITE_ORIGIN", origin);
   getDocument.mockResolvedValue({ fieldsJson: JSON.stringify({
     "shared/visual/page//about": { kind: "page", share: "/photos/custom.jpg" },
     "shared/visual/page/draft": { kind: "page", path: "/draft", visibility: "draft" },
