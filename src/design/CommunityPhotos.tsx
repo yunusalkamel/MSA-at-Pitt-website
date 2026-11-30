@@ -58,7 +58,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   const sources = useRef(fields);
   sources.current = fields;
   const reduced = useReducedMotion();
-  const parallax = useHeroParallax(phone ? 120 : 64);
+  const parallax = useHeroParallax(phone ? 120 : 104);
   const wall = useRef<HTMLDivElement>(null);
   const ready = useHeroReady(wall, [phone, night, fullPhoto].join("|"), phone && !fullPhoto ? 4 : undefined);
   useEffect(() => { if (ready) heroRevealed = true; }, [ready]);
@@ -141,8 +141,9 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
         board.current.filter(tile => tile.previous).length >= 2) return;
     const hero = wall.current.closest("[data-photo-hero]");
     if (!hero) return;
-    const protectedBoxes = Array.from(hero.querySelectorAll(".hero-words h1, .hero-words .font-script, .hero-words .hero-actions"))
-      .map(element => element.getBoundingClientRect());
+    const protectedBoxes = Array.from(hero.querySelectorAll(".hero-words h1, .hero-words .eyebrow, .hero-intro, .hero-actions"))
+      .map(element => element.getBoundingClientRect())
+      .filter(box => box.width > 0 && box.height > 0);
     const indices = Array.from(wall.current.querySelectorAll("figure")).flatMap((element, index) => {
       const reserved = !!board.current[index].previous || index === reserveBridge || (index === 0 && sources.current["//Index_4"]?.kind === "image");
       return reserved || (!fullPhoto && protectedBoxes.some(box => intersects(box, element.getBoundingClientRect()))) ? [] : [index];

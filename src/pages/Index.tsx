@@ -33,9 +33,9 @@ import { getEventTier } from "@/components/events/calendar-utils";
 
 // ── Fallback content ─────────────────────────────────────────────
 const FALLBACK = {
-  heroHeadline: "A Home Away",
-  heroSubheadline: "From Home.",
-  heroEyebrow: "Muslim Student Association · University of Pittsburgh",
+  heroHeadline: "Home Away",
+  heroSubheadline: "From Home",
+  heroEyebrow: "Muslim Student Association\nat the University of Pittsburgh",
   heroTagline: "Cultivate Community, Ignite Iman.",
   heroBody: null,
   statEventsPerSemester: 50,
@@ -100,6 +100,9 @@ const Index = () => {
 
   // Merge CMS over fallback — only include Sanity values that aren't null/undefined
   const d = { ...FALLBACK, ...Object.fromEntries(Object.entries(cms ?? {}).filter(([, v]) => v != null)) };
+
+  const heroHeadline = d.heroHeadline === "A Home Away" ? FALLBACK.heroHeadline : d.heroHeadline;
+  const heroSubheadline = d.heroSubheadline === "From Home." ? FALLBACK.heroSubheadline : d.heroSubheadline;
 
   const phone = useIsMobile();
   const animateIntro = !phone && !prefersReduced;
@@ -243,37 +246,33 @@ const Index = () => {
           <motion.div initial={animateIntro && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: "easeOut" }} className="mb-8 flex flex-col items-center gap-3">
             <p className="font-arabic text-2xl md:text-3xl text-primary/80 tracking-wide" dir="rtl"><TextField id="Index_6">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</TextField></p>
           </motion.div>
-          <motion.p initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="eyebrow text-msa-gold/90 mb-5">
-            <TextField id="Index_7">{d.heroEyebrow}</TextField>
-          </motion.p>
-          {/* Display headline — extra horizontal padding prevents any descender clipping */}
           <motion.h1
             initial={animateIntro && { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             className="font-display text-6xl md:text-8xl lg:text-9xl font-bold text-accent-foreground leading-[1.05] mb-2 tracking-tight px-2"
           >
-            <TextField id="Index_8">{d.heroHeadline}</TextField>
-          </motion.h1>
-          <motion.div initial={animateIntro && { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="mb-5 px-2">
-            <span
-              className="font-script text-gradient-gold inline-block pb-3"
-              style={{ fontSize: "clamp(3.4rem, 9.5vw, 7.5rem)", lineHeight: 1.2 }}
-            >
-              <TextField id="Index_9">{d.heroSubheadline}</TextField>
+            <span className="block"><TextField id="Index_8">{heroHeadline}</TextField></span>{" "}
+            <span className="hero-title-script font-script text-gradient-gold block w-fit font-normal tracking-normal">
+              <TextField id="Index_9">{heroSubheadline}</TextField>
             </span>
-          </motion.div>
+          </motion.h1>
+          <motion.p initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="eyebrow whitespace-pre-line text-msa-gold/90 mb-5">
+            <TextField id="Index_7">{d.heroEyebrow}</TextField>
+          </motion.p>
           <motion.p initial={animateIntro && { opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow text-msa-gold/65 mb-5">
             <TextField id="Index_10">{d.heroTagline}</TextField>
           </motion.p>
-          <motion.div initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="hero-intro hidden md:block font-dm-sans text-base md:text-lg text-accent-foreground/60 max-w-xl mx-auto mb-10 leading-[1.75]">
-            {d.heroBody
-              ? <ContentScope id="Index_11"><PortableTextRenderer value={d.heroBody} /></ContentScope>
-              : <p><TextField id="Index_12">Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome — wherever you're starting from.</TextField></p>}
-          </motion.div>
-          <motion.div initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="hero-actions flex flex-col sm:flex-row justify-center">
-            <Link to="/join" className="btn-premium text-base"><TextField id="Index_13">Join the MSA </TextField><ArrowRight size={16} /></Link>
-            <Link to="/events" className="btn-premium-secondary text-base"><TextField id="Index_14">See Upcoming Events</TextField></Link>
+          <motion.div initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="hero-details">
+            <div className="hero-intro hidden md:block font-dm-sans font-semibold leading-relaxed">
+              {d.heroBody
+                ? <ContentScope id="Index_11"><PortableTextRenderer value={d.heroBody} /></ContentScope>
+                : <p><TextField id="Index_12">Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome, wherever you're starting from.</TextField></p>}
+            </div>
+            <div className="hero-actions flex">
+              <Link to="/join" className="btn-premium text-base"><TextField id="Index_13">Join the MSA </TextField><ArrowRight size={16} /></Link>
+              <Link to="/events" className="btn-premium-secondary text-base"><TextField id="Index_14">See Upcoming Events</TextField></Link>
+            </div>
           </motion.div>
         </motion.div>
 

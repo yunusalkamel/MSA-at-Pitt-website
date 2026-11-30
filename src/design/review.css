@@ -592,12 +592,20 @@
 .hero-words .eyebrow { color: #425e51; letter-spacing: .13em; line-height: 1.6; }
 .dark .hero-words .eyebrow, .dark .hero-words > div:first-child p { color: #ebca81; }
 .hero-words h1 { padding: 0; color: hsl(var(--foreground)); font-size: clamp(3.2rem, 6.2vw, 6.7rem); }
-.hero-words > div:has(.font-script) { padding: 0; margin-bottom: var(--space-1); }
-.hero-words .font-script { font-size: clamp(3.4rem, 6.5vw, 6rem) !important; }
-:root:not(.dark) .hero-words .font-script { background: none; color: #795222; -webkit-text-fill-color: currentColor; }
-.hero-words .font-dm-sans { margin: 0 0 var(--space-5); color: hsl(var(--foreground)); }
-.hero-actions { gap: var(--space-3); justify-content: flex-start; }
+.hero-title-script { font-size: clamp(3.4rem, 6.5vw, 6rem); line-height: 1.2; padding-bottom: var(--space-2); }
+:root:not(.dark) .hero-title-script { background: none; color: #795222; -webkit-text-fill-color: currentColor; }
+.hero-details { display: grid; inline-size: fit-content; max-inline-size: 100%; }
+.hero-intro {
+  /* Let the action row determine the shared width. */
+  contain: inline-size;
+  margin-bottom: var(--space-5);
+  color: hsl(var(--foreground));
+}
+.hero-actions { gap: var(--space-3); flex-wrap: wrap; }
 .hero-actions a { padding: var(--space-3) var(--space-6); }
+@media (width < 1024px) {
+  .hero-actions a { font-size: .86rem; padding: var(--space-3) var(--space-4); }
+}
 .home-stats { margin-top: calc(-1 * var(--space-6)); padding-inline: var(--gutter); }
 .home-stats > div { padding: var(--space-4) var(--space-5); }
 .moment-section, .home-prayer, .welcome-path { padding-inline: var(--gutter); }
@@ -652,11 +660,9 @@
   .dark .home-hero::before { background: linear-gradient(0deg, #162638 0%, #162638 34%, #162638bb 47%, transparent 65%); }
   .hero-words { max-width: 32rem; }
   .hero-words h1 { font-size: clamp(2.65rem, 10.5vw, 4.5rem); }
-  .hero-words .font-script { font-size: clamp(3rem, 11vw, 5rem) !important; }
+  .hero-title-script { font-size: clamp(3rem, 11vw, 5rem); }
   .hero-words > div:first-child { margin-bottom: var(--space-2); }
   .hero-words .eyebrow { margin-bottom: var(--space-3); }
-  .hero-actions { flex-direction: row; flex-wrap: wrap; }
-  .hero-actions a { font-size: .86rem; padding: var(--space-3) var(--space-4); }
   .wall-controls { right: var(--gutter); }
   .home-stats { margin-top: 0; }
   .home-stats > div { padding: var(--space-2); }
