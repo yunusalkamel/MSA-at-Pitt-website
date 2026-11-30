@@ -2,7 +2,7 @@ import { SITE_NAME } from "./brand.js";
 import { canonicalPath } from "./seo.js";
 
 const photos = {
-  "/": ["home", "Pitt MSA students gathered outside a campus building"],
+  "/": ["home-collage", "Muslim Student Association at the University of Pittsburgh with a collage of student events"],
   "/about": ["about", "Group portrait at a Pitt MSA gala"],
   "/events": ["events", "Students sharing a meal at Friendsgiving"],
   "/resources": ["resources", "Students making cards together on campus"],
