@@ -13,7 +13,7 @@ it("sets the current page title but keeps shared-link branding exact",()=> {
  expect(document.title).toBe(SEO_PAGES["/resources/prayer"].title);
  expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute("content",SITE_NAME);
  expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute("content",SITE_NAME);
- expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute("content", expect.stringMatching(/\/photos\/share\/prayer\.jpg$/));
+ expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute("content", expect.stringMatching(/\/photos\/share\/prayer-campus\.jpg$/));
  second.unmount();expect(document.title).toBe(SITE_NAME);
 });
 it("uses the configured Apple feed even if a legacy editor override is present",()=> {

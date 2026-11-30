@@ -6,7 +6,7 @@ const photos = {
   "/about": ["about", "Group portrait at a Pitt MSA gala"],
   "/events": ["events", "Students sharing a meal at Friendsgiving"],
   "/resources": ["resources", "Students making cards together on campus"],
-  "/resources/prayer": ["prayer", "Students gathered for Friday prayer at Pitt"],
+  "/resources/prayer": ["prayer-campus", "Students praying outdoors on campus"],
   "/resources/new-to-pitt": ["student-guide", "Students gathered on the lawn at Pitt"],
   "/resources/chaplain": ["chaplain", "University Chaplain Imam Muhammad Patel"],
   "/resources/faq": ["faq", "Two students in Pitt MSA sweatshirts by the river"],

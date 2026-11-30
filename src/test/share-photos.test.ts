@@ -40,7 +40,7 @@ it("returns the page photo and exact share branding if the CMS times out", async
   await handler({ method: "GET", query: { path: "resources/prayer" } }, res);
   expect(getDocument).toHaveBeenCalledWith("website-inline-content");
   expect(res.code).toBe(200);
-  expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:image" content="${origin}/photos/share/prayer.jpg">`);
+  expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:image" content="${origin}/photos/share/prayer-campus.jpg">`);
   expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:title" content="${SITE_NAME}">`);
 });
 

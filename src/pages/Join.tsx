@@ -32,7 +32,7 @@ const steps = [
   {
     num: "03",
     headline: "Find your people.",
-    copy: "Brothers' and sisters' community chats are invite-based — meet a board member at any MSA event and you'll be added. Can't make it in person? DM us on Instagram or email us and we'll get you in.",
+    copy: "Brothers' and sisters' community chats are by invitation. Meet a board member at any MSA event and ask to join. Can't make it in person? DM us on Instagram or email us and we'll get you in.",
     links: [
       { label: "Instagram DM", href: LINKS.instagram },
       { label: "Email Us", href: `mailto:${LINKS.email}` },
@@ -40,8 +40,8 @@ const steps = [
   },
   {
     num: "04",
-    headline: "Follow along.",
-    copy: "Stay connected and see what we're up to between events — event recaps, reminders, and community moments.",
+    headline: "Follow along!",
+    copy: "See event recaps, reminders, and what we're up to between gatherings.",
     socials: true,
   },
 ];
@@ -51,7 +51,7 @@ const whatHappensNext = [
     icon: Calendar,
     title: "You'll get event invites",
     photo: "gala-group" as PhotoId,
-    desc: "Iftars, Eid socials, TopGolf, game nights — you'll hear about everything first.",
+    desc: "You'll hear about iftars, Eid socials, TopGolf, and game nights first.",
   },
   {
     icon: Users,
@@ -62,8 +62,8 @@ const whatHappensNext = [
   {
     icon: Heart,
     title: "Support when you need it",
-    photo: "halaqa-circle" as PhotoId,
-    desc: "Academic stress, homesickness, questions about faith — we've been there. We've got you.",
+    photo: "halaqah-circle" as PhotoId,
+    desc: "Reach out if you're dealing with academic stress, missing home, or have questions about faith.",
   },
   {
     icon: MessageCircle,
@@ -77,7 +77,7 @@ const STORAGE_KEY = "msa-joined";
 
 const Join = () => {
   usePageMeta({
-    title: "Join the MSA — MSA at Pitt",
+    title: "Join the MSA | MSA at Pitt",
     description: "Whatever stage of the journey you're on, there's a place for you here. Join hundreds of students at Pitt.",
   });
   const prefersReduced = useReducedMotion();
@@ -112,7 +112,7 @@ const Join = () => {
                 <Sparkles size={18} className="text-primary-foreground" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-display font-bold text-foreground text-base leading-tight"><TextField id="Join_1">Alhamdulillah — you're in!</TextField></p>
+                <p className="font-display font-bold text-foreground text-base leading-tight"><TextField id="Join_1">Alhamdulillah, you're in!</TextField></p>
                 <p className="font-satoshi text-muted-foreground text-sm mt-0.5"><TextField id="Join_2">Welcome to MSA at Pitt. Check your WhatsApp for what's next.</TextField></p>
               </div>
             </div>
@@ -144,7 +144,7 @@ const Join = () => {
             transition={{ delay: 0.15 }}
             className="font-display text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight px-2"
           ><TextField id="Join_5">
-            Wherever you start,
+            Wherever you are,
             </TextField> <br />
             <span className="join-hero-line inline-block text-gradient-gold italic"><TextField id="Join_6">you belong here.</TextField></span>
           </motion.h1>
@@ -236,8 +236,8 @@ const Join = () => {
                     {"links" in step && step.links && (
                       <div className="flex flex-col sm:flex-row gap-3">
                         {step.links.map((c) => (
-                          <ContentScope key={c.label} id={"Join_16-" + itemIdentity(c, c.label)}><LinkField fieldId="join-community-link" key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-5 py-2.5">
-                            <TextField id="Join_17">{c.label}</TextField> <ArrowRight size={14} />
+                          <ContentScope key={c.label} id={"Join_16-" + itemIdentity(c, c.label)}><LinkField fieldId="join-community-link" key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className={c.href.startsWith("mailto:") ? "inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 hover:text-primary" : "btn-premium-secondary text-sm px-5 py-2.5"}>
+                            <TextField id="Join_17">{c.label}</TextField>{!c.href.startsWith("mailto:") && <ArrowRight size={14} />}
                           </LinkField></ContentScope>
                         ))}
                       </div>
@@ -315,7 +315,7 @@ const Join = () => {
             <div className="flex-1 text-center md:text-left">
               <p className="font-display text-xl font-bold text-foreground mb-1"><TextField id="Join_25">You're in. Alhamdulillah.</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Join_26">
-                Once you've registered and joined the WhatsApp, you're officially part of the MSA at Pitt family. We'll see you at the next event — and every one after that, insha'Allah.
+                Once you've registered and joined the WhatsApp, you're officially part of the MSA at Pitt family. We'll see you at the next event, insha'Allah.
               </TextField></p>
             </div>
             <LinkField fieldId="join-register"

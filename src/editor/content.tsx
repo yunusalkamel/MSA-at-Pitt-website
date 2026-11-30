@@ -12,6 +12,7 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import { sanityImageSrcSet } from "@/lib/sanityImageVariants";
+import { formatSiteCopy } from "@/lib/siteCopy";
 
 export type Run = {
   text: string;
@@ -38,10 +39,7 @@ export const Content = createContext<{ fields: Fields; editing: boolean }>({
 export const EditorialCopy = createContext(false);
 function editorialText(value: string) {
   return value
-    .replace(/^\s*—\s*/, "")
-    .replace(/\s*—\s*/g, ", ")
     .replace(/Source:\s*(?:ICP|Attawheed) via Masjidal\s*↗?/g, "View mosque timetable via Masjidal ↗")
-    .replace(/\bTarawih\b/g, "Taraweeh")
     .replace(/\bImam Patel\b/g, "Imam Muhammad")
     .replace(/\bnaseeha\b(?! \(advice\))/g, "naseeha (advice)");
 }
@@ -72,7 +70,7 @@ export function usePlainTextField(id: string, fallback: string, fallbackFieldKey
   const key = useField(id);
   const { fields } = useContext(Content);
   const field = [key, ...fallbackFieldKeys].map(candidate => fields[candidate]).find(value => value?.kind === "text");
-  return field?.kind === "text" ? field.runs.map(run => run.text).join("") : fallback;
+  return formatSiteCopy(field?.kind === "text" ? field.runs.map(run => run.text).join("") : fallback);
 }
 
 export function TextField({
@@ -87,7 +85,7 @@ export function TextField({
   const key = useField(id),
     { fields, editing } = useContext(Content);
   const revised = useContext(EditorialCopy);
-  if (revised && typeof children === "string") children = editorialText(children);
+  if (typeof children === "string") children = formatSiteCopy(revised ? editorialText(children) : children);
   if (typeof children !== "string" && typeof children !== "number")
     return <>{children}</>;
   const field = fields[key] ?? fallbackFieldKeys.map(alias => fields[alias]).find(value => value?.kind === "text");
@@ -109,7 +107,7 @@ export function TextField({
                   : undefined,
               }}
             >
-              {revised ? editorialText(r.text) : r.text}
+              {formatSiteCopy(revised ? editorialText(r.text) : r.text)}
             </span>
           ))
         : children}
@@ -170,7 +168,7 @@ export function Picture({
     <img
       {...props}
       style={position ? { ...props.style, objectPosition: position } : props.style}
-      alt={alt?.kind==="alt"?alt.text:props.alt}
+      alt={formatSiteCopy(alt?.kind === "alt" ? alt.text : props.alt ?? "")}
       src={avif ? src.replace(/\.avif$/, ".webp") : src}
       srcSet={avif ? srcSet?.split(", ").filter(item=>!item.includes("-400.avif ")).join(", ").replace(/\.avif/g, ".webp") : srcSet || undefined}
       sizes={srcSet ? props.sizes ?? `(max-width: ${maxWidth}px) 100vw, ${maxWidth}px` : undefined}

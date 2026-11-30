@@ -90,18 +90,18 @@ const OrgChart = () => {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
-  const president:  NodeSpec = managed({ id: "president",  role: "President",        name: data?.presidentName,         color: "navy"   });
-  const secretary:  NodeSpec = managed({ id: "secretary",  role: "Secretary",         name: data?.secretaryName,         color: "gray"   });
-  const extVP:      NodeSpec = managed({ id: "ext-vp",     role: "External VP",       name: data?.externalVPName,        color: "gold"   });
-  const intVP:      NodeSpec = managed({ id: "int-vp",     role: "Internal VP",       name: data?.internalVPName,        color: "gold"   });
-  const bizMgr:     NodeSpec = managed({ id: "biz-mgr",    role: "Business Manager",  name: data?.businessManagerName,   color: "green"  });
-  const cec:        NodeSpec = managed({ id: "cec",         role: "Community Engagement Council", name: data?.cecChairName, color: "teal" });
-  const advocacy:   NodeSpec = managed({ id: "advocacy",   role: "Advocacy",          name: data?.advocacyChairName,     color: "coral"  });
-  const brosDawah:  NodeSpec = managed({ id: "bros-dawah", role: "Brothers Da'wah",   name: data?.brothersDawahChairName, color: "blue"  });
-  const sisDawah:   NodeSpec = managed({ id: "sis-dawah",  role: "Sisters Da'wah",    name: data?.sistersDawahChairName, color: "pink"   });
-  const brosSocial: NodeSpec = managed({ id: "bros-social",role: "Brothers Social",   name: data?.brothersSocialChairName, color: "purple"});
-  const sisSocial:  NodeSpec = managed({ id: "sis-social", role: "Sisters Social",    name: data?.sistersSocialChairName, color: "amber" });
-  const marketing:  NodeSpec = managed({ id: "marketing",  role: "Marketing",         name: data?.marketingChairName,    color: "red"    });
+  const president:  NodeSpec = managed({ id: "president",  role: "President",        name: data?.presidentName || "Yunus Alkamel",         color: "navy"   });
+  const secretary:  NodeSpec = managed({ id: "secretary",  role: "Secretary",         name: data?.secretaryName || "Emaan Ashfaq",         color: "gray"   });
+  const extVP:      NodeSpec = managed({ id: "ext-vp",     role: "External VP",       name: data?.externalVPName || "Raahil Khan",        color: "gold"   });
+  const intVP:      NodeSpec = managed({ id: "int-vp",     role: "Internal VP",       name: data?.internalVPName || "Aleeza Naqvi",        color: "gold"   });
+  const bizMgr:     NodeSpec = managed({ id: "biz-mgr",    role: "Business Manager",  name: data?.businessManagerName || "Hania Ahmad",   color: "green"  });
+  const cec:        NodeSpec = managed({ id: "cec",         role: "Community Engagement Council", name: data?.cecChairName || "Asma Mudassar", color: "teal" });
+  const advocacy:   NodeSpec = managed({ id: "advocacy",   role: "Advocacy",          name: data?.advocacyChairName || "Zayna Mohamed",     color: "coral"  });
+  const brosDawah:  NodeSpec = managed({ id: "bros-dawah", role: "Brothers Da'wah",   name: data?.brothersDawahChairName || "Rayyan Amjad", color: "blue"  });
+  const sisDawah:   NodeSpec = managed({ id: "sis-dawah",  role: "Sisters Da'wah",    name: data?.sistersDawahChairName || "Raneem Shedeed", color: "pink"   });
+  const brosSocial: NodeSpec = managed({ id: "bros-social",role: "Brothers Social",   name: data?.brothersSocialChairName || "Yousuf Khan", color: "purple"});
+  const sisSocial:  NodeSpec = managed({ id: "sis-social", role: "Sisters Social",    name: data?.sistersSocialChairName || "Sania Khan", color: "amber" });
+  const marketing:  NodeSpec = managed({ id: "marketing",  role: "Marketing Chair",         name: data?.marketingChairName || "Tanya Chishti",    color: "red"    });
 
 
   const additional = findAvailable(entries)?.filter(member => !["president","secretary","ext-vp","int-vp","biz-mgr","cec","advocacy","bros-dawah","sis-dawah","bros-social","sis-social","marketing"].includes(member.id)) || [];
@@ -196,12 +196,12 @@ const OrgChart = () => {
         <svg ref={svgRef} aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ width: "100%", height: "100%" }} />
 
         {/* Row 1 — President */}
-        <div className="flex justify-center mb-10">
+        <div className="flex justify-center mb-7">
           <ContentScope id={"board-"+president.id}><Node spec={president} large /></ContentScope>
         </div>
 
         {/* Row 2 — Exec */}
-        <div className="flex justify-center gap-4 lg:gap-6 mb-12 flex-wrap">
+        <div className="flex justify-center gap-3 lg:gap-5 mb-8 flex-wrap">
           <ContentScope id={"board-"+secretary.id}><Node spec={secretary} /></ContentScope>
           <ContentScope id={"board-"+extVP.id}><Node spec={extVP} /></ContentScope>
           <ContentScope id={"board-"+intVP.id}><Node spec={intVP} /></ContentScope>

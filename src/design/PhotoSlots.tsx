@@ -13,7 +13,6 @@ const sets: Record<string, readonly Photo[]> = {
   ],
   "Jummah prayer": [
     ["jummah-ballroom", "Students gathered for the Friday khutbah"],
-    ["jummah-community", "Students seated on prayer mats at Jummah"],
   ],
   "Rec Center Reflection Room": [
     ["rec-entrance", "Reflection room entrance and shoe-free sign"],
@@ -54,7 +53,6 @@ export function PhotoSlots({ name, wide = false, publicHidden = false, featured 
   const cardSource = originalWidth ? prefix + ".webp" : prefix + "-540.webp";
   const positions: Record<string, string> = {
     "jummah-ballroom": "50% 100%",
-    "jummah-community": "50% 100%",
     "wpu-gathering": "50% 58%",
     "rec-room": "50% 60%",
     "benedum-room": "50% 76%",

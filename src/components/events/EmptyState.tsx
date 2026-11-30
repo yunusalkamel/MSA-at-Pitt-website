@@ -16,7 +16,7 @@ const EmptyState = () => (
       No events found
     </TextField></h3>
     <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed"><TextField id="EmptyState_2">
-      Try adjusting your filters or check back soon — we're always planning something new.
+      Try adjusting your filters or check back for new events.
     </TextField></p>
   </motion.div>
 );

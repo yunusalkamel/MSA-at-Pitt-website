@@ -132,7 +132,7 @@ const Footer = () => {
             وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا
           </TextField></p>
           <p className="font-display italic text-sm" style={{ color: "rgba(255,255,255,.45)" }}><TextField id="Footer_19">
-            "And hold firmly to the rope of Allah, all together, and do not become divided." — </TextField><span style={{ color: "rgba(242,171,35,.55)" }}><TextField id="Footer_20">Quran 3:103</TextField></span>
+            "And hold firmly to the rope of Allah, all together, and do not become divided." </TextField><span style={{ color: "rgba(242,171,35,.55)" }}><TextField id="Footer_20">Quran 3:103</TextField></span>
           </p>
         </div>
 

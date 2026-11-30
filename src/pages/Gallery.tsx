@@ -130,8 +130,8 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
 const Gallery = () => {
   const design = useDesign();
   usePageMeta({
-    title: "Gallery — MSA at Pitt",
-    description: "Iftars, kickoffs, halaqas, late-night socials — a year in the life of MSA at Pitt.",
+    title: "Gallery | MSA at Pitt",
+    description: "Iftars, kickoffs, halaqahs, and late-night socials with the MSA at Pitt.",
   });
   const prefersReduced = useReducedMotion();
   const [showFilters, setShowFilters] = useState(false);
@@ -212,7 +212,7 @@ const Gallery = () => {
             transition={{ delay: 0.25 }}
             className="text-accent-foreground/85 text-base md:text-lg leading-relaxed max-w-xl mx-auto"
           ><TextField id="Gallery_10">
-            Iftars, kickoffs, halaqas, late-night socials — a year in the life of MSA at Pitt.
+            Iftars, kickoffs, halaqahs, and late-night socials with the MSA at Pitt.
           </TextField></motion.p>
         </motion.div>
       </PageHero>
@@ -270,7 +270,7 @@ const Gallery = () => {
           </AnimatePresence>
           {filtered.length === 0 && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-muted-foreground text-lg py-20"><TextField id="Gallery_16">
-              No events in this category yet — check back soon!
+              No events in this category yet. Check back soon!
             </TextField></motion.p>
           )}
         </div>

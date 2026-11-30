@@ -850,7 +850,7 @@ html { scroll-behavior: smooth; }
   overflow: visible; clip: auto; white-space: normal;
 }
 
-.prayer-back, .prayer-map {
+.prayer-map {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -859,7 +859,6 @@ html { scroll-behavior: smooth; }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.prayer-back { margin-bottom: var(--space-3); min-height: var(--space-6); color: hsl(var(--muted-foreground)); }
 .prayer-map { min-height: 32px; color: hsl(var(--foreground)); }
 .prayer-map svg { flex: none; }
 @media (max-width: 767px) {
@@ -878,11 +877,11 @@ html { scroll-behavior: smooth; }
   --space-9: 96px;
   --space-10: 128px;
   --gutter: clamp(20px, 5vw, 48px);
-  --section-y: clamp(64px, 8vw, 112px);
+  --section-y: clamp(44px, 5.5vw, 80px);
   --container: 1200px;
   --nav-offset: calc(var(--space-8) + var(--space-1));
-  --hero-top: var(--space-6);
-  --hero-bottom: var(--space-7);
+  --hero-top: var(--space-5);
+  --hero-bottom: var(--space-6);
   --card-padding: calc(var(--space-4) + var(--space-1));
   --grid-gap: var(--space-4);
   --gold: #F2AB23;
@@ -893,8 +892,8 @@ html { scroll-behavior: smooth; }
 @media (min-width: 768px) {
   :root {
     --nav-offset: calc(var(--space-8) + var(--space-4));
-    --hero-top: calc(var(--space-7) + var(--space-2));
-    --hero-bottom: var(--space-8);
+    --hero-top: var(--space-7);
+    --hero-bottom: var(--space-7);
     --card-padding: calc(var(--space-5) + var(--space-1));
     --grid-gap: var(--space-5);
   }
@@ -921,7 +920,7 @@ html { scroll-behavior: smooth; }
 }
 .page-hero h1 + p { margin-top: 0; }
 .join-hero { --hero-bottom: var(--space-6); }
-.join-hero-actions { gap: var(--space-2); margin-block: var(--space-5); }
+.join-hero-actions { gap: var(--space-2); margin-block: var(--space-4); }
 .join-steps {
   padding-top: var(--space-2);
   scroll-margin-top: calc(var(--nav-offset) + var(--space-3));
@@ -1100,7 +1099,7 @@ img[src*="/lawn-prayer"] { object-position: center 72%; }
   border-radius: var(--radius);
   content: "";
 }
-.resource-tile[data-linked] .resource-extra a { position: relative; }
+.resource-tile[data-linked] .resource-extra a { position: relative; z-index: 1; }
 .resource-tile:focus-within { outline: 2px solid var(--gold-muted); outline-offset: var(--space-1); }
 .tile-info {
   position: absolute;
@@ -1146,7 +1145,7 @@ img[src*="/lawn-prayer"] { object-position: center 72%; }
   .page-hero h1 { transform: none !important; }
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .resource-tile[data-back] .tile-detail { animation: resource-flip .12s ease-out; }
+  .resource-tile[data-back] .tile-detail { animation: resource-flip .34s ease-out; }
 }
 @keyframes resource-flip {
   from { opacity: 0; transform: perspective(28rem) rotateY(-10deg); }

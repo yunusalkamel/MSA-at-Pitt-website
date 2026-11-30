@@ -30,7 +30,7 @@ function ChaplainAvailability() {
 const FALLBACK_FAQS: FAQItem[] = [
   {
     q: "Do I have to be Muslim to join MSA?",
-    a: "Not at all. MSA at Pitt is open to absolutely everyone — Muslim or not, practicing or not, curious or committed. We mean it when we say everyone is welcome.",
+    a: "Not at all. MSA at Pitt is open to absolutely everyone, Muslim or not, practicing or not, curious or committed. We mean it when we say everyone is welcome.",
   },
   {
     q: "Is there a membership fee?",
@@ -42,7 +42,7 @@ const FALLBACK_FAQS: FAQItem[] = [
   },
   {
     q: "What events are good for someone brand new?",
-    a: (<>Our weekly halaqas are a great low-key starting point. They're informal, welcoming, and a good way to meet people. Socials like TopGolf or Eid celebrations are also perfect first events. <Link to="/events" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_1">Check the Events page</TextField></Link> to see what's coming up.</>),
+    a: (<>Our weekly halaqahs are a great low-key starting point. They're informal, welcoming, and a good way to meet people. Socials like TopGolf or Eid celebrations are also perfect first events. <Link to="/events" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_1">Check the Events page</TextField></Link> to see what's coming up.</>),
   },
   {
     q: "I just took my shahada / I'm exploring Islam. Is MSA for me?",

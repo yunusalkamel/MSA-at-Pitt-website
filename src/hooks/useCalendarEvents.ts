@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { MSAEvent } from "@/data/events";
 import { fetchEventsFromCalendar } from "@/services/eventsApi";
+import { formatSiteCopy } from "@/lib/siteCopy";
 
 const CACHE_KEY = "msa-calendar-events-v1";
 const CACHE_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
@@ -10,12 +11,21 @@ interface CachedPayload {
   syncedAt: number;
 }
 
+function formatEventCopy(event: MSAEvent): MSAEvent {
+  return {
+    ...event,
+    title: formatSiteCopy(event.title ?? ""),
+    timeLabel: formatSiteCopy(event.timeLabel ?? ""),
+    location: formatSiteCopy(event.location ?? ""),
+  };
+}
+
 function readCache(): CachedPayload | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CachedPayload;
-    if (!parsed?.events || typeof parsed.syncedAt !== "number") return null;
+    if (!Array.isArray(parsed?.events) || typeof parsed.syncedAt !== "number") return null;
     return parsed;
   } catch {
     return null;
@@ -35,12 +45,12 @@ function writeCache(events: MSAEvent[]) {
 
 let pending: ReturnType<typeof fetchEventsFromCalendar> | null = null;
 function fetchShared() {
-  if (!pending) pending = fetchEventsFromCalendar().finally(() => { pending = null; });
+  if (!pending) pending = fetchEventsFromCalendar().then(events => events.map(formatEventCopy)).finally(() => { pending = null; });
   return pending;
 }
 
 export function useCalendarEvents() {
-  const [events, setEvents] = useState<MSAEvent[]>(() => readCache()?.events ?? []);
+  const [events, setEvents] = useState<MSAEvent[]>(() => readCache()?.events.map(formatEventCopy) ?? []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(
