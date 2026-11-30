@@ -141,12 +141,12 @@ const NewToPitt = () => {
   return (
   <Layout>
     {/* Hero */}
-    <PageHero className="relative text-center overflow-hidden">
+    <PageHero className="resource-page-hero overflow-hidden">
       <div className="absolute inset-0 gradient-mesh-gold" />
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
           
           <BridgeBar />
-      <div className="relative z-10 max-w-3xl mx-auto">
+      <div className="resource-page-copy main-page-inner relative z-10">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"><TextField id="NewToPitt_5">
           Resources
         </TextField></motion.p>
@@ -156,7 +156,7 @@ const NewToPitt = () => {
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed"><TextField id="NewToPitt_8">
           Tips from MSA students who were sitting exactly where you are not too long ago. Take what's useful and <strong>don't hesitate to reach out.</strong>
         </TextField></motion.p>
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 flex-wrap">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="resource-page-actions">
           <Link to="/resources" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft size={14} /><TextField id="NewToPitt_9"> Back to Resources
           </TextField></Link>

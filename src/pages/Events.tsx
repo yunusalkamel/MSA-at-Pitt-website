@@ -4,7 +4,7 @@ import { LinkField } from "@/editor/content";
 import { TextField, itemIdentity, ContentScope } from "@/editor/content";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Calendar, ArrowRight, ChevronDown, RefreshCw } from "lucide-react";
+import { Calendar, ArrowRight, ChevronDown, Instagram, RefreshCw } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import Layout from "@/components/Layout";
 import ArabicVerse from "@/components/ArabicVerse";
@@ -78,9 +78,9 @@ const Events = () => {
 
   // Keep the live event cards after the calendar so their arrival cannot push it down.
   const ComingUpBlock = upcoming.length > 0 && (
-    <section data-saved-treatment className="section-padding warm-surface-deep relative overflow-hidden">
+    <section data-saved-treatment className="section-padding main-page-section warm-surface-deep relative overflow-hidden">
       <div className="absolute inset-0 gradient-section-gold-soft opacity-70" />
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="main-page-inner relative z-10">
         <div className="flex items-center gap-3 mb-6">
           <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Events_1">Coming Up</TextField></h3>
           <span className="liquid-glass text-xs font-bold text-primary px-3 py-1 rounded-full">
@@ -116,28 +116,26 @@ const Events = () => {
 
       {/* ── Signature event hero — only shown when there is a real signature event ── */}
       {featured && isSignature && (
-        <section className="section-padding gradient-mesh-warm relative overflow-hidden">
+        <section className="section-padding main-page-section gradient-mesh-warm relative overflow-hidden">
           <div className="absolute inset-0 texture-dots" />
-          <div className="max-w-5xl mx-auto relative z-10">
-            <ContentScope id="Events_5"><SectionHeading title="Signature Event" label="Don't Miss" /></ContentScope>
+          <div className="main-page-inner relative z-10">
+            <ContentScope id="Events_5"><SectionHeading title="Signature Event" label="Don't Miss" center={false} /></ContentScope>
             <FeaturedEventCard event={featured} showSignatureBadge={true} />
           </div>
         </section>
       )}
 
-      <div className="glass-divider-thick" />
-
       {/* Main events section */}
-      <section className="event-schedule section-padding warm-surface relative">
+      <section className="event-schedule section-padding main-page-section warm-surface relative">
         <div className="absolute inset-0 gradient-mesh-warm" />
         <div className="absolute inset-0 texture-cross opacity-50" />
 
-        <div className="max-w-5xl mx-auto relative z-10">
+        <div className="main-page-inner relative z-10">
 
           {error && sourceEvents.length === 0 && (
             <div className="mb-5 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Events_7">
               Events are taking a moment to load. Check </TextField>
-              <LinkField fieldId="Events_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">@msa.at.pitt</LinkField><TextField id="Events_8"> on Instagram for this week.</TextField>
+              <LinkField fieldId="Events_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary font-semibold hover:underline"><Instagram size={13} aria-hidden="true" />@msa.at.pitt</LinkField><TextField id="Events_8"> on Instagram for this week.</TextField>
             </div>
           )}
 

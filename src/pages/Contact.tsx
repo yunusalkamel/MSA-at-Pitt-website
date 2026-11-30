@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/PageHero";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
-import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar } from "lucide-react";
+import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar, Instagram } from "lucide-react";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
 import ArabicVerse from "@/components/ArabicVerse";
@@ -53,10 +53,10 @@ const ImamCard = () => {
           <TextField id="Contact_3">{bio}</TextField>
         </p>
         {officeHours && (
-          <div className="flex items-start gap-2 text-xs text-muted-foreground mb-4 font-body">
-            <span className="font-semibold text-foreground/70"><TextField id="Contact_4">Office hours:</TextField></span>
-            <span><TextField id="Contact_5">{officeHours}</TextField></span>
-          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground mb-4 font-body">
+            <span className="font-semibold text-foreground/70"><TextField id="Contact_4">Office hours:</TextField></span>{" "}
+            <TextField id="Contact_5">{officeHours}</TextField>
+          </p>
         )}
       </div>
       <div className="flex flex-col gap-2 mt-auto">
@@ -65,7 +65,7 @@ const ImamCard = () => {
             href={`mailto:${email}`}
             className="btn-premium-secondary text-sm px-5 py-2.5 justify-center"
           >
-            <Mail size={14} /><TextField id="Contact_6"> Email </TextField>{name.split(" ")[0]}
+            <Mail size={14} aria-hidden="true" /><TextField id="Contact_6">Email your chaplain</TextField>
           </LinkField>
         )}
           <LinkField fieldId="contact-booking"
@@ -159,8 +159,8 @@ const Contact = () => {
                   Email us </TextField><ArrowRight size={14} />
                 </LinkField>
                 <LinkField fieldId="contact-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"
-                  className="btn-premium-secondary text-sm px-5 py-2.5 justify-center"><TextField id="Contact_17">
-                  Instagram DM </TextField><ArrowRight size={14} />
+                  className="btn-premium-secondary text-sm px-5 py-2.5 justify-center"><Instagram size={15} aria-hidden="true" /><TextField id="Contact_17">
+                  Instagram DM</TextField>
                 </LinkField>
               </div>
             </motion.div></CardCopies>

@@ -139,6 +139,11 @@
       "permanent": true
     },
     {
+      "source": "/photos/community/halaqah-circle.webp",
+      "destination": "/photos/community/halaqa-circle.webp",
+      "permanent": true
+    },
+    {
       "source": "/resources/prayer-locations",
       "destination": "/resources/prayer",
       "permanent": true

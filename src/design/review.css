@@ -483,28 +483,64 @@
   }
 }
 
-.prayer-page-hero { --hero-bottom: var(--space-5); }
-.prayer-hero-shell {
-  display: grid;
-  align-items: center;
-  gap: var(--space-4);
+.main-page-inner {
   width: min(100%, 64rem);
   margin-inline: auto;
 }
-.prayer-hero-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.15;
-  border-radius: var(--radius);
-  object-fit: cover;
+.section-padding.main-page-section {
+  padding-block: clamp(28px, 3.5vw, 52px);
 }
-.prayer-hero-accent { color: var(--gold-text); }
-.dark .prayer-hero-accent { color: var(--gold-muted); }
-@media (width >= 768px) {
-  .prayer-hero-shell { grid-template-columns: 2fr 3fr; gap: var(--space-6); }
+.main-page-mission { margin-bottom: var(--space-2); }
+
+.page-hero.photo-page-hero {
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: clamp(15rem, 24vw, 20rem);
+  padding-block: calc(var(--nav-offset) + clamp(24px, 3.2vw, 48px)) var(--space-6);
+  background: #101e2a;
+  text-align: left;
 }
-.prayer-start { padding: 0 var(--gutter) var(--space-6); }
-.prayer-column { max-width: 58rem; }
+.photo-page-hero-media, .photo-page-hero::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.photo-page-hero-media { z-index: -2; }
+.photo-page-hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.photo-page-hero::after {
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(90deg, #0c192bf0 0%, #0c192bc9 30%, #0c192b4d 72%, #0c192b1a),
+    linear-gradient(180deg, #0c192b5c, transparent 65%, #0c192b8f);
+}
+.photo-page-hero-copy { position: relative; color: #fff8e9; }
+.photo-page-hero-accent { color: #f2d48d; }
+.photo-page-hero-description {
+  max-width: 36rem;
+  color: #f6efdf;
+  font: 500 clamp(.95rem, 1.4vw, 1.125rem)/1.55 var(--font-body);
+}
+.photo-page-hero-note { margin-top: var(--space-2); color: #e1c68c; font-size: .78rem; }
+@media (width < 768px) {
+  .page-hero.photo-page-hero { min-block-size: 16rem; }
+  .photo-page-hero h1 { font-size: clamp(2rem, 8.8vw, 2.75rem); }
+}
+
+.resource-page-hero .resource-page-copy { text-align: left; }
+.resource-page-hero .page-hero-kicker { display: none; }
+.resource-page-hero .resource-page-copy > p:not(.page-hero-kicker) {
+  margin-inline: 0;
+  font-size: clamp(.95rem, 1.4vw, 1.125rem);
+}
+.resource-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
 .prayer-chart-location {
   display: flex;
   flex-wrap: wrap;
@@ -536,15 +572,25 @@
   gap: var(--space-1);
   min-height: 40px;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid color-mix(in srgb, var(--gold-muted) 45%, hsl(var(--border)));
+  border: 1px solid transparent;
   border-radius: var(--space-2);
-  background: hsl(var(--card) / .65);
+  background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+    var(--social-outline) border-box;
   font-size: .75rem;
   font-weight: 700;
 }
-.jummah-socials a:first-child svg { color: #a65070; }
-.jummah-socials a:nth-child(2) svg { color: #27825f; }
-.jummah-socials a:hover { border-color: var(--gold-muted); }
+.jummah-instagram {
+  --social-outline: linear-gradient(120deg, #e9a744, #db6486 52%, #9475c2);
+  --social-icon: #aa386c;
+}
+.jummah-whatsapp {
+  --social-outline: linear-gradient(120deg, #41bc76, #258e76);
+  --social-icon: #21815c;
+}
+.dark .jummah-instagram { --social-icon: #f38dae; }
+.dark .jummah-whatsapp { --social-icon: #60d591; }
+.jummah-socials a svg { color: var(--social-icon); flex: none; }
+.jummah-socials a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .prayer-venue-copy { align-self: center; min-width: 0; }
 
 @media (max-width: 767px) {

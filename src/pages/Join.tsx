@@ -17,8 +17,8 @@ import { usePageMeta } from "@/lib/usePageMeta";
 const steps = [
   {
     num: "01",
-    headline: "Register when you’re ready.",
-    copy: "Fill out the MSA registration form to stay in the loop, receive announcements, and be counted as part of our community.",
+    headline: "Optional membership form",
+    copy: "Fill out the form if you’d like to be counted as a member. You can come to events without joining.",
     cta: "Open membership form",
     href: LINKS.registrationForm,
   },
@@ -62,7 +62,7 @@ const whatHappensNext = [
   {
     icon: Heart,
     title: "Support when you need it",
-    photo: "halaqah-circle" as PhotoId,
+    photo: "halaqa-circle" as PhotoId,
     desc: "Reach out if you're dealing with academic stress, missing home, or have questions about faith.",
   },
   {
@@ -78,7 +78,7 @@ const STORAGE_KEY = "msa-joined";
 const Join = () => {
   usePageMeta({
     title: "Join the MSA | MSA at Pitt",
-    description: "Whatever stage of the journey you're on, there's a place for you here. Join hundreds of students at Pitt.",
+    description: "Come to an MSA at Pitt event. Browse upcoming gatherings, get updates, or fill out the optional membership form.",
   });
   const prefersReduced = useReducedMotion();
   const [joined, setJoined] = useState(false);
@@ -113,7 +113,7 @@ const Join = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display font-bold text-foreground text-base leading-tight"><TextField id="Join_1">Alhamdulillah, you're in!</TextField></p>
-                <p className="font-satoshi text-muted-foreground text-sm mt-0.5"><TextField id="Join_2">Welcome to MSA at Pitt. Check your WhatsApp for what's next.</TextField></p>
+                <p className="font-satoshi text-muted-foreground text-sm mt-0.5"><TextField id="Join_2">See you at the next event.</TextField></p>
               </div>
             </div>
           </motion.div>
@@ -136,7 +136,7 @@ const Join = () => {
             animate={{ opacity: 1 }}
             className="font-body text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"
           ><TextField id="Join_4">
-            Membership
+            Get involved
           </TextField></motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
@@ -154,12 +154,12 @@ const Join = () => {
             transition={{ delay: 0.35 }}
             className="font-dm-sans text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed"
           ><TextField id="Join_7">
-            Come to a gathering, bring a friend, or look around first. You’re welcome to drop by before you register.
+            Just show up to an event, with or without a friend. You don’t need to join the MSA. Check the listing in case the event asks for an RSVP.
           </TextField></motion.p>
 
           <div className="join-hero-actions flex flex-wrap justify-center">
-            <Link to="/events" className="btn-premium text-sm px-5 py-2.5"><TextField id="join-visit">Find a gathering</TextField><ArrowRight size={15}/></Link>
-            <a href="#join-options" className="btn-premium-secondary text-sm px-5 py-2.5"><TextField id="join-options-link">Ways to join</TextField></a>
+            <Link to="/events" className="btn-premium text-sm px-5 py-2.5"><TextField id="join-visit">See upcoming events</TextField><ArrowRight size={15}/></Link>
+            <a href="#join-options" className="btn-premium-secondary text-sm px-5 py-2.5"><TextField id="join-options-link">Membership and updates</TextField></a>
           </div>
           {/* Soft visual bridge — eyebrow + ornament — pulls Step 01 closer */}
           <motion.div
@@ -174,7 +174,7 @@ const Join = () => {
               <div className="flex-1 h-px bg-gradient-to-l from-transparent to-primary/35" />
             </div>
             <p className="font-body text-[11px] uppercase tracking-[0.22em] text-jannah-mid dark:text-msa-gold/70 font-semibold"><TextField id="Join_8">
-              Join at your own pace
+              Come to your first event
             </TextField></p>
           </motion.div>
         </div>
@@ -237,7 +237,7 @@ const Join = () => {
                       <div className="flex flex-col sm:flex-row gap-3">
                         {step.links.map((c) => (
                           <ContentScope key={c.label} id={"Join_16-" + itemIdentity(c, c.label)}><LinkField fieldId="join-community-link" key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className={c.href.startsWith("mailto:") ? "inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 hover:text-primary" : "btn-premium-secondary text-sm px-5 py-2.5"}>
-                            <TextField id="Join_17">{c.label}</TextField>{!c.href.startsWith("mailto:") && <ArrowRight size={14} />}
+                            {c.href === LINKS.instagram && <Instagram size={15} aria-hidden="true" />}<TextField id="Join_17">{c.label}</TextField>
                           </LinkField></ContentScope>
                         ))}
                       </div>
@@ -313,9 +313,9 @@ const Join = () => {
               <CheckCircle2 size={22} className="text-primary" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <p className="font-display text-xl font-bold text-foreground mb-1"><TextField id="Join_25">You're in. Alhamdulillah.</TextField></p>
+              <p className="font-display text-xl font-bold text-foreground mb-1"><TextField id="Join_25">See you at the next event.</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Join_26">
-                Once you've registered and joined the WhatsApp, you're officially part of the MSA at Pitt family. We'll see you at the next event, insha'Allah.
+                Come whenever you can, insha’Allah. The membership form is optional.
               </TextField></p>
             </div>
             <LinkField fieldId="join-register"
@@ -324,7 +324,7 @@ const Join = () => {
               rel="noopener noreferrer"
               className="btn-premium flex-shrink-0"
             ><TextField id="Join_27">
-              Open membership form </TextField><ArrowRight size={15} />
+              Optional membership form </TextField><ArrowRight size={15} />
             </LinkField>
           </motion.div>
         </div>
