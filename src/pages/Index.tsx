@@ -1,3 +1,4 @@
+import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import { SITE_NAME } from "../../shared/brand.js";
 import { useDesign } from "@/design/useDesign";
 import { campusPrayerPhoto, communityPhoto, pillarPhotos } from "@/data/communityPhotos";
@@ -7,11 +8,10 @@ import { WelcomePath,NextEvent } from "@/design/Welcome";
 import { DailyPrayers } from "@/design/DailyPrayers";
 import { LinkField, TextField, Picture, ContentScope, itemIdentity, CardCopies, usePlainTextField } from "@/editor/content";
 import { Link, useNavigate } from "react-router-dom";
-import { resolveEventAction } from "@/components/events/resolveEventAction";
+import { eventDetailsPath, resolveEventAction } from "@/components/events/resolveEventAction";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Heart, Users, Moon, HandHeart, Calendar, Instagram, type LucideIcon } from "lucide-react";
+import { ArrowRight, Heart, Users, Moon, HandHeart, Instagram, type LucideIcon } from "lucide-react";
 import { useMemo } from "react";
-import InstagramWidget from "@/components/InstagramWidget";
 import Layout from "@/components/Layout";
 import { usePageMeta } from "@/lib/usePageMeta";
 import SectionHeading from "@/components/SectionHeading";
@@ -115,8 +115,8 @@ const Index = () => {
         <div className="absolute inset-0 gradient-mesh-warm" />
 
         <div className="site-container relative z-10">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div initial={prefersReduced ? false : { opacity: 0, x: -24 }} whileInView={prefersReduced ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="relative group">
+          <div className="grid md:grid-cols-2 gap-7 md:gap-16 items-center">
+            <motion.div initial={animateIntro && { opacity: 0, x: -24 }} whileInView={animateIntro ? { opacity: 1, x: 0 } : undefined} viewport={{ once: true }} transition={{ duration: 0.55 }} className="relative group">
               <div className="absolute -inset-1.5 bg-gradient-to-br from-primary/30 via-secondary/15 to-primary/20 opacity-40 group-hover:opacity-60 transition-opacity duration-500 blur-sm" style={{ borderRadius: '22px' }} />
               <div className="relative liquid-glass p-3" style={{ borderRadius: '20px' }}>
                 <ContentScope id="Index_18"><SanityImage
@@ -131,7 +131,7 @@ const Index = () => {
                 /></ContentScope>
               </div>
             </motion.div>
-            <motion.div initial={prefersReduced ? false : { opacity: 0, x: 24 }} whileInView={prefersReduced ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
+            <motion.div initial={animateIntro && { opacity: 0, x: 24 }} whileInView={animateIntro ? { opacity: 1, x: 0 } : undefined} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
               <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Our Story</TextField></p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{d.communityHeadline}</TextField></h2>
               {d.communityBody ? (
@@ -171,7 +171,7 @@ const Index = () => {
             ) : upcomingScrollEvents.filter(event => event.id !== featuredOnPhone?.id).slice(0, 3).map((event) => {
               const { month, day } = formatEventMonthDay(event.startDate);
               return (
-                <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><div key={event.id} className="glass-card p-4 flex gap-4">
+                <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><Link to={eventDetailsPath(event.id)} className="glass-card p-4 flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                   <div className={`${dateBadgeClass(event)} w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0`}>
                     <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80"><TextField id="Index_29">{month}</TextField></span>
                     <span className="font-display text-xl font-bold leading-none"><TextField id="Index_30">{day}</TextField></span>
@@ -181,13 +181,14 @@ const Index = () => {
                     <p className="font-satoshi text-muted-foreground text-xs mt-0.5"><TextField id="Index_32">{event.timeLabel}</TextField></p>
                     <p className="font-satoshi text-muted-foreground text-xs">📍 <TextField id="Index_33">{event.location}</TextField></p>
                   </div>
-                </div></ContentScope>
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                </Link></ContentScope>
               );
             })}
             <Link to="/events" className="btn-premium w-full justify-center mt-1"><TextField id="Index_34">View all events </TextField><ArrowRight size={14} /></Link>
             <div className="flex justify-center gap-5 mt-1">
-              <LinkField fieldId="Index_destination_1" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><Calendar size={11} /><TextField id="Index_35"> Google Calendar</TextField></LinkField>
-              <LinkField fieldId="Index_destination_2" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><Calendar size={11} /><TextField id="Index_36"> Apple Calendar</TextField></LinkField>
+              <LinkField fieldId="Index_destination_1" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_35"> Google Calendar</TextField></LinkField>
+              <LinkField fieldId="Index_destination_2" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_36"> Apple Calendar</TextField></LinkField>
             </div>
           </div>
           <div className="hidden md:flex gap-4 items-stretch">
@@ -234,9 +235,9 @@ const Index = () => {
               <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
               <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>
               <div className="flex gap-3">
-                <LinkField fieldId="Index_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><Calendar size={11} /><TextField id="Index_51"> Google</TextField></LinkField>
+                <LinkField fieldId="Index_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_51"> Google</TextField></LinkField>
                 <span className="text-border">·</span>
-                <LinkField fieldId="Index_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><Calendar size={11} /><TextField id="Index_52"> Apple</TextField></LinkField>
+                <LinkField fieldId="Index_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_52"> Apple</TextField></LinkField>
               </div>
             </div>
           </div>
@@ -316,10 +317,10 @@ const Index = () => {
             </TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <LinkField fieldId="Index_destination_6" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium text-sm md:text-base px-7 py-3.5 w-full sm:w-auto justify-center">
-                <Calendar size={15} /><TextField id="Index_57"> Add to Google Calendar
+                <GoogleCalendarIcon size={15} /><TextField id="Index_57"> Add to Google Calendar
               </TextField></LinkField>
               <LinkField fieldId="Index_destination_7" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm md:text-base px-7 py-3.5 w-full sm:w-auto justify-center">
-                <Calendar size={15} /><TextField id="Index_58"> Add to Apple Calendar
+                <AppleCalendarIcon size={15} /><TextField id="Index_58"> Add to Apple Calendar
               </TextField></LinkField>
             </div>
           </div>
@@ -401,7 +402,6 @@ const Index = () => {
                 <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>
             </div>
-            <div className="flex justify-center"><InstagramWidget /></div>
           </motion.div>
         </div>
       </section>

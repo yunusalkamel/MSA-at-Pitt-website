@@ -32,7 +32,7 @@ export function calcDay(
   d: number,
 ) {
   const tz = easternTZ(y, m, d);
-  const D = julianDate(y, m, d) - 2451545.0;
+  const D = julianDate(y, m, d) - 2451545.0 + (12 - lng / 15) / 24;
   const g = (((357.529 + 0.98560028 * D) % 360) + 360) % 360;
   const q = (((280.459 + 0.98564736 * D) % 360) + 360) % 360;
   const L =
@@ -58,15 +58,14 @@ export function calcDay(
     Hf = HA(-15);
   const elevA = Math.atan(1 / (1 + Math.tan(Math.abs(lat - dec) * DEG))) / DEG;
   const Ha = HA(elevA);
-  const fl = (v: number) => Math.floor(v * 60);
   const rnd = (v: number) => Math.round(v * 60);
   return {
-    Fajr: Hf != null ? fl(noon - Hf) : null,
-    Sunrise: Hs != null ? fl(noon - Hs) : null,
+    Fajr: Hf != null ? rnd(noon - Hf) : null,
+    Sunrise: Hs != null ? rnd(noon - Hs) : null,
     Dhuhr: rnd(noon),
     Asr: Ha != null ? rnd(noon + Ha) : null,
-    Maghrib: Hs != null ? rnd(noon + Hs + 1 / 60) : null,
-    Isha: Hf != null ? rnd(noon + Hf + 1 / 60) : null,
+    Maghrib: Hs != null ? rnd(noon + Hs) : null,
+    Isha: Hf != null ? rnd(noon + Hf) : null,
   };
 }
 

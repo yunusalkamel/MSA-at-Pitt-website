@@ -6,14 +6,6 @@ import type { MSAEvent } from "@/data/events";
 import EventDetailSheet from "./EventDetailSheet";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
 
-const AiSparkle = () => (
-  <span
-    title="AI-assisted tag"
-    className="inline-block ml-0.5 opacity-25 select-none pointer-events-none text-[7px] leading-none align-super"
-    aria-hidden="true"
-  >✦</span>
-);
-
 type PastWindow = 7 | 30 | 90;
 type PastWindowOption = PastWindow | null; // null = all time
 
@@ -132,12 +124,12 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
             {audienceTag}
           </span>
         )}
-        {categoryTags.slice(0, 3).map((tag, i) => (
+        {categoryTags.slice(0, 3).map(tag => (
           <span
             key={tag}
             className={`${liveSignature ? "border border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : pastSignature ? "border border-primary/25 bg-primary/[0.07] text-primary/70 px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : getTagChipClass(tier, isPast || mutedPast)} ${mutedPast ? "opacity-50" : ""}`}
           >
-            {tag}{i === categoryTags.length - 1 && event.tagSource === "ai" && <AiSparkle />}
+            {tag}
           </span>
         ))}
       </div>

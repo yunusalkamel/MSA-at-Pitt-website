@@ -13,6 +13,7 @@ import patternImg from "@/assets/geometric-tile.svg";
 import { LINKS } from "@/config/links";
 import { communityPhoto, type PhotoId } from "@/data/communityPhotos";
 import { usePageMeta } from "@/lib/usePageMeta";
+import { readLocal, writeLocal } from "@/lib/browserStorage";
 
 const steps = [
   {
@@ -85,11 +86,11 @@ const Join = () => {
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(STORAGE_KEY) === "true") setJoined(true);
+    if (readLocal(STORAGE_KEY) === "true") setJoined(true);
   }, []);
 
   const handleJoined = () => {
-    localStorage.setItem(STORAGE_KEY, "true");
+    writeLocal(STORAGE_KEY, "true");
     setJoined(true);
     setShowBanner(true);
     setTimeout(() => setShowBanner(false), 6000);
@@ -228,7 +229,7 @@ const Join = () => {
                         )}
                         {joined && step.num === "01" && (
                           <span className="inline-flex items-center gap-2 text-sm text-jannah-mid dark:text-msa-gold font-body font-semibold self-center">
-                            <CheckCircle2 size={15} /><TextField id="Join_15"> Registered ✓
+                            <CheckCircle2 size={15} aria-hidden="true" /><TextField id="Join_15"> Registered
                           </TextField></span>
                         )}
                       </div>

@@ -279,7 +279,9 @@
 }
 .daily-prayers dt { font-size: .8rem; font-weight: 700; }
 .prayer-countdown {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
   margin-top: var(--space-1);
   color: var(--prayer-gold);
   font-size: .7rem;
@@ -570,9 +572,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   border-radius: var(--space-2);
   background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
     var(--social-outline) border-box;
@@ -744,7 +746,30 @@
 }
 
 .prayer-card { padding: var(--card-padding); }
-.prayer-nav-time { white-space: nowrap; }
+.prayer-nav-time { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.prayer-pulse {
+  position: relative;
+  flex: 0 0 .3125rem;
+  height: .3125rem;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--prayer-gold, var(--gold-text));
+}
+.dark .next-prayer-link { --prayer-gold: var(--gold-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .prayer-pulse::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    animation: prayer-pulse 2.4s ease-out 2;
+  }
+  @keyframes prayer-pulse {
+    0% { opacity: .48; transform: scale(.82); }
+    54%, 100% { opacity: 0; transform: scale(1.9); }
+  }
+}
 
 .home-hero ~ :is(.section-padding, .moment-section, .home-prayer, .welcome-path),
 .prayer-start ~ .section-padding {

@@ -2,7 +2,7 @@ import { TextField, itemIdentity, ContentScope, Content } from "@/editor/content
 import { useState, useEffect, useLayoutEffect, useRef, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useDesign } from "@/design/useDesign";
 import { mainMenu, resourceMenu } from "@/data/siteMenus";
@@ -31,6 +31,7 @@ const prefetchRoute = (path: string) => {
 const Navbar = () => {
   const design = useDesign();
   const phone = useIsMobile();
+  const reducedMotion = useReducedMotion();
   const menus = useContext(Content).fields[visualKey.menus];
   const main = menus?.kind === "menus" ? menus.main : undefined;
   const resources = menus?.kind === "menus" ? menus.resources : undefined;
@@ -43,6 +44,7 @@ const Navbar = () => {
   const location = useLocation();
   const { theme, toggle: toggleTheme } = useTheme();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
   const resourcesLink = useRef<HTMLAnchorElement>(null);
@@ -97,18 +99,26 @@ const Navbar = () => {
     setMobileResourcesOpen(false);
   }, [location.pathname]);
 
-  // Mobile menu — escape key + body scroll lock + focus management
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+    setMobileResourcesOpen(false);
+    menuButtonRef.current?.focus();
+  };
+
   useEffect(() => {
     if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => {
+      if (!desktop.matches) return;
+      setMobileOpen(false);
+      setMobileResourcesOpen(false);
     };
-    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
     return () => {
-      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
       document.body.style.overflow = prevOverflow;
     };
   }, [mobileOpen]);
@@ -126,7 +136,7 @@ const Navbar = () => {
       {/* Floating pill */}
       <div className="nav-shell">
         <motion.div
-          initial={phone ? false : { y: -16, opacity: 0 }}
+          initial={phone || reducedMotion ? false : { y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="nav-pill pointer-events-auto w-full rounded-2xl"
@@ -144,7 +154,7 @@ const Navbar = () => {
 
             {/* Desktop nav */}
             {design.prayerNav !== "link" && <PrayerLink/>}
-            <div className="hidden md:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-6">
               {navLinks.map((link) => {
                 const isActive = link.exact
                   ? location.pathname === link.to
@@ -236,21 +246,23 @@ const Navbar = () => {
             </div>
 
             {/* Mobile: theme + hamburger */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-1 lg:hidden">
               <button
                 onClick={toggleTheme}
                 aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                className="flex items-center justify-center w-9 h-9 rounded-xl text-ink-mid/70 dark:text-white/60 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
+                className="flex items-center justify-center w-11 h-11 rounded-xl text-ink-mid/70 dark:text-white/60 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
                 style={{ backdropFilter: 'blur(16px)', background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.25)' }}
               >
                 {theme === "dark" ? <Sun size={17} strokeWidth={2} /> : <Moon size={17} strokeWidth={2} />}
               </button>
               <button
+                ref={menuButtonRef}
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="flex items-center justify-center w-9 h-9 rounded-xl text-foreground transition-colors duration-200 -mr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
+                className="flex items-center justify-center w-11 h-11 rounded-xl text-foreground transition-colors duration-200 -mr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
                 style={{ backdropFilter: 'blur(16px)', background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.25)' }}
                 aria-label="Toggle menu"
                 aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileOpen ? <X size={21} /> : <Menu size={21} />}
               </button>
@@ -263,59 +275,60 @@ const Navbar = () => {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
+            onKeyDown={event => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                closeMobileMenu();
+              }
+              if (event.key !== "Tab") return;
+              const items = [...event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]")]
+                .filter(item => item.getClientRects().length > 0);
+              const first = items[0];
+              const last = items[items.length - 1];
+              if (document.activeElement === (event.shiftKey ? first : last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first)?.focus();
+              }
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="pointer-events-auto fixed inset-0 top-0 z-[55] flex flex-col items-center justify-center pb-8 md:hidden overflow-y-auto"
-            style={{
-              background: theme === "dark" ? "rgba(6, 11, 24, 0.82)" : "rgba(248, 243, 234, 0.82)",
-              backdropFilter: "blur(48px) saturate(200%)",
-              WebkitBackdropFilter: "blur(48px) saturate(200%)",
-            }}
+            transition={{ duration: reducedMotion ? 0 : 0.18 }}
+            className="mobile-nav-dialog pointer-events-auto fixed inset-0 z-[55] flex flex-col lg:hidden overflow-y-auto overscroll-contain"
           >
             {/* Close button — top-right, with ref for focus trap */}
             <button
               ref={closeButtonRef}
-              onClick={() => setMobileOpen(false)}
+              onClick={closeMobileMenu}
               aria-label="Close menu"
-              className="absolute top-5 right-5 flex items-center justify-center w-10 h-10 rounded-xl text-foreground hover:bg-black/[0.05] dark:hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
+              className="mobile-nav-close sticky z-10 flex shrink-0 self-end items-center justify-center w-11 h-11 rounded-xl bg-background text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
             >
               <X size={22} />
             </button>
 
-            <div className="flex flex-col items-center w-full max-w-sm px-6 -mt-4">
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.04 }}
-                className="mb-7"
-              >
-                <Link to="/join" className="btn-premium text-base px-9 py-3.5"><TextField id="Navbar_8">
+            <div className="mx-auto my-auto flex shrink-0 flex-col items-center w-full max-w-sm px-6 py-4">
+              <div className="mb-5">
+                <Link to="/join" onClick={closeMobileMenu} className="btn-premium text-base px-9 py-3.5"><TextField id="Navbar_8">
                   Join the MSA </TextField><ArrowRight size={16} />
                 </Link>
-              </motion.div>
+              </div>
 
-              <div className="w-12 h-px bg-border/40 mb-6" />
+              <div className="w-12 h-px bg-border/40 mb-4" />
 
               <div className="flex flex-col items-center w-full">
-                {navLinks.map((link, i) => {
+                {navLinks.map(link => {
                   const isActive = link.exact ? location.pathname === link.to : location.pathname.startsWith(link.to);
                   return (
-                    <ContentScope key={link.id} id={"Navbar_3-" + (mainMenu.find(item => item.id === link.id)?.title ?? link.id)}><motion.div
-                      key={link.id}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.1 + i * 0.06 }}
-                      className="w-full text-center mb-5"
-                    >
+                    <ContentScope key={link.id} id={"Navbar_3-" + (mainMenu.find(item => item.id === link.id)?.title ?? link.id)}><div className="w-full text-center mb-2">
                       <Link
                         to={link.to}
+                        onClick={closeMobileMenu}
                         aria-current={isActive ? "page" : undefined}
-                        className={`inline-block text-3xl font-display font-semibold transition-colors px-6 py-1.5 rounded-lg ${
+                        className={`inline-flex min-h-11 items-center text-2xl font-display font-semibold transition-colors px-6 py-1.5 rounded-lg ${
                           isActive
                             ? "text-jannah-mid dark:text-msa-gold"
                             : "text-ink dark:text-white/85"
@@ -323,21 +336,17 @@ const Navbar = () => {
                       >
                         <TextField id="Navbar_4">{link.label}</TextField>
                       </Link>
-                    </motion.div></ContentScope>
+                    </div></ContentScope>
                   );
                 })}
 
                 {/* Resources accordion — centered */}
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + navLinks.length * 0.06 }}
-                  className="w-full flex flex-col items-center mb-5"
-                >
+                <div className="w-full flex flex-col items-center mb-2">
                   <button
                     onClick={() => setMobileResourcesOpen((o) => !o)}
                     aria-expanded={mobileResourcesOpen}
-                    className={`text-3xl font-display font-semibold transition-colors flex items-center gap-2 px-6 py-1.5 rounded-lg ${
+                    aria-controls="mobile-resources"
+                    className={`text-2xl min-h-11 font-display font-semibold transition-colors flex items-center gap-2 px-6 py-1.5 rounded-lg ${
                       isResourcesActive ? "text-jannah-mid dark:text-msa-gold" : "text-ink dark:text-white/85"
                     }`}
                   ><TextField id="Navbar_11">
@@ -349,21 +358,15 @@ const Navbar = () => {
                       }`}
                     />
                   </button>
-                  <AnimatePresence>
-                    {mobileResourcesOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden flex flex-col items-center gap-3 mt-4"
-                      >
+                  <div id="mobile-resources" hidden={!mobileResourcesOpen} className="w-full border-y border-border/60 py-1">
+                    <div className="flex flex-col items-center">
                         {resourcesChildren.map((child) => (
                           <ContentScope key={child.id} id={"Navbar_6-" + (resourceMenu.find(item => item.id === child.id)?.title ?? child.id)}><Link
                             key={child.id}
                             to={child.to}
+                            onClick={closeMobileMenu}
                             aria-current={location.pathname === child.to ? "page" : undefined}
-                            className={`text-xl font-display transition-colors text-center ${
+                            className={`inline-flex min-h-11 items-center text-xl font-display transition-colors text-center ${
                               location.pathname === child.to
                                 ? "text-jannah-mid dark:text-msa-gold"
                                 : "text-ink-mid/75 dark:text-white/55"
@@ -372,25 +375,20 @@ const Navbar = () => {
                             <TextField id="Navbar_13">{child.label}</TextField>
                           </Link></ContentScope>
                         ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Contact link */}
-                <motion.div
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + (navLinks.length + 1) * 0.06 }}
-                  className="w-full text-center"
-                >
+                <div className="w-full text-center">
                   <Link
                     to="/contact"
-                    className="text-xl font-body font-semibold text-ink-mid/70 dark:text-white/55 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors"
+                    onClick={closeMobileMenu}
+                    className="inline-flex min-h-11 items-center text-xl font-body font-semibold text-ink-mid/70 dark:text-white/55 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors"
                   ><TextField id="Navbar_14">
                     Contact
                   </TextField></Link>
-                </motion.div>
+                </div>
               </div>
             </div>
           </motion.div>

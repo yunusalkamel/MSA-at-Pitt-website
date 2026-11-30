@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Apple, Calendar, ExternalLink, PenLine } from "lucide-react";
+import { ExternalLink, PenLine } from "lucide-react";
+import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import {
   GOOGLE_CALENDAR_URL,
   APPLE_CALENDAR_URL,
@@ -7,8 +8,8 @@ import {
 } from "@/data/events";
 
 const actions = [
-  { label: "Google Calendar", icon: Calendar, href: GOOGLE_CALENDAR_URL, accent: true },
-  { label: "Apple Calendar", icon: Apple, href: APPLE_CALENDAR_URL },
+  { label: "Google Calendar", icon: GoogleCalendarIcon, href: GOOGLE_CALENDAR_URL, accent: true },
+  { label: "Apple Calendar", icon: AppleCalendarIcon, href: APPLE_CALENDAR_URL },
   { label: "Full Calendar", icon: ExternalLink, href: GOOGLE_CALENDAR_URL },
   { label: "Event Signup Hub", icon: PenLine, href: EVENT_SIGNUP_HUB_URL, accent: true },
 ];

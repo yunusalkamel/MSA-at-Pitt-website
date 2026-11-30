@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { SEO_PAGES, canonicalUrl, escapeXml, searchGraph } from "../shared/seo.js";
+import { SEO_PAGES, canonicalUrl, escapeXml, searchGraph, shareDescription } from "../shared/seo.js";
 import { SITE_NAME } from "../shared/brand.js";
 import { getSharePhoto } from "../shared/share-photos.js";
 
@@ -12,8 +12,11 @@ export function pageHtml(html,path,origin,preview=false) {
     .replace(/<meta name="description"[^>]*>/i,`<meta name="description" content="${escapeXml(page.description)}" />`);
   const tags=[`<meta name="robots" content="${preview ? "noindex, nofollow" : "index, follow, max-image-preview:large"}" />`];
   const photo = getSharePhoto(origin, path);
-  result = result.replace(/<meta\b[^>]*(?:property|name)=["'](?:og|twitter):image(?::alt)?["'][^>]*>\s*/gi, "");
+  result = result.replace(/<meta\b[^>]*(?:property|name)=["'](?:og|twitter):(?:description|image(?::alt)?)["'][^>]*>\s*/gi, "");
+  const description = escapeXml(shareDescription(path ?? "/"));
   tags.push(
+    `<meta property="og:description" content="${description}" />`,
+    `<meta name="twitter:description" content="${description}" />`,
     `<meta property="og:image" content="${escapeXml(photo.url)}" />`,
     `<meta property="og:image:alt" content="${escapeXml(photo.alt)}" />`,
     `<meta name="twitter:image" content="${escapeXml(photo.url)}" />`,

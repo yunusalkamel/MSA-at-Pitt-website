@@ -1,10 +1,11 @@
+import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import { useSearchParams } from "react-router-dom";
 import EventDetailSheet from "@/components/events/EventDetailSheet";
 import { LinkField } from "@/editor/content";
 import { TextField, itemIdentity, ContentScope } from "@/editor/content";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Calendar, ArrowRight, ChevronDown, Instagram, RefreshCw } from "lucide-react";
+import { ArrowRight, ChevronDown, Instagram, RefreshCw } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import Layout from "@/components/Layout";
 import ArabicVerse from "@/components/ArabicVerse";
@@ -140,10 +141,10 @@ const Events = () => {
           )}
 
           {/* View switcher + sync indicator */}
-          <div className="events-switcher sticky z-30 flex items-center justify-between gap-3 mb-5 py-2 backdrop-blur-sm">
+          <div className="events-switcher sticky z-30 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-5 py-2 backdrop-blur-sm">
             <ViewSwitcher view={view} onChange={setView} />
 
-            <div className="flex items-center gap-2 text-xs text-muted-foreground/60 font-body">
+            <div className="ml-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground font-body">
               <span
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                 style={{
@@ -164,9 +165,9 @@ const Events = () => {
                 onClick={refresh}
                 disabled={loading}
                 aria-label="Refresh calendar"
-                className="ml-1 hover:text-primary transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60 rounded"
+                className="grid size-11 shrink-0 place-items-center hover:text-primary transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60 rounded"
               >
-                <RefreshCw size={11} className={loading ? "animate-spin" : ""} />
+                <RefreshCw size={14} className={loading ? "motion-safe:animate-spin" : ""} />
               </button>
             </div>
           </div>
@@ -174,12 +175,12 @@ const Events = () => {
           {/* Mobile calendar subscribe */}
           <div className="md:hidden flex justify-center gap-3 mb-4">
             <LinkField fieldId="Events_destination_2" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer"
-              className="btn-premium-secondary text-sm px-4 py-2 flex-1 justify-center">
-              <Calendar size={13} /><TextField id="Events_9"> Google Calendar
+              className="btn-premium-secondary min-h-11 min-w-0 flex-1 justify-center px-2 text-center text-sm">
+              <GoogleCalendarIcon size={13} /><TextField id="Events_9"> Google Calendar
             </TextField></LinkField>
             <LinkField fieldId="Events_destination_3" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer"
-              className="btn-premium-secondary text-sm px-4 py-2 flex-1 justify-center">
-              <Calendar size={13} /><TextField id="Events_10"> Apple Calendar
+              className="btn-premium-secondary min-h-11 min-w-0 flex-1 justify-center px-2 text-center text-sm">
+              <AppleCalendarIcon size={13} /><TextField id="Events_10"> Apple Calendar
             </TextField></LinkField>
           </div>
 
@@ -217,7 +218,7 @@ const Events = () => {
               title="Opens Google Calendar. Click '+' at the bottom right to subscribe."
               className="inline-flex items-center gap-2 text-sm font-semibold text-foreground glass-card px-4 py-2 rounded-full border-primary/20 hover:border-primary/50 hover:text-primary transition-all shadow-sm"
             >
-              <Calendar size={13} /><TextField id="Events_13"> Google Calendar
+              <GoogleCalendarIcon size={13} /><TextField id="Events_13"> Google Calendar
             </TextField></LinkField>
             <LinkField fieldId="Events_destination_5"
               fixedDestination href={LINKS.appleCalendarSubscribe}
@@ -226,7 +227,7 @@ const Events = () => {
               title="Subscribes directly to your Apple Calendar"
               className="inline-flex items-center gap-2 text-sm font-semibold text-foreground glass-card px-4 py-2 rounded-full border-primary/20 hover:border-primary/50 hover:text-primary transition-all shadow-sm"
             >
-              <Calendar size={13} /><TextField id="Events_14"> Apple Calendar
+              <AppleCalendarIcon size={13} /><TextField id="Events_14"> Apple Calendar
             </TextField></LinkField>
             <div className="ml-auto">
               <LinkField fieldId="Events_destination_6"
@@ -251,9 +252,9 @@ const Events = () => {
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Events_17"><ArabicVerse
-              arabic="مَا اجْتَمَعَ قَوْمٌ يَذْكُرُونَ اللَّهَ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ"
-              translation="No people gather to remember Allah without the angels surrounding them, mercy enveloping them, and tranquility descending upon them."
-              reference="Hadith · Muslim 2700"
+              arabic="لَا يَقْعُدُ قَوْمٌ يَذْكُرُونَ اللَّهَ عَزَّ وَجَلَّ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَنَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ"
+              translation="When people sit together remembering Allah, the angels surround them, mercy covers them, tranquility descends on them, and Allah mentions them among those with Him."
+              reference="Hadith · Sahih Muslim 2700a"
             /></ContentScope>
           </div>
         </div>

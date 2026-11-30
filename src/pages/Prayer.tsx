@@ -1,7 +1,7 @@
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import { LinkField, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
-import { lazy, Suspense, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Building2, Landmark, ExternalLink, Instagram } from "lucide-react";
 import Layout from "@/components/Layout";
@@ -13,8 +13,8 @@ import { DailyPrayers } from "@/design/DailyPrayers";
 import { PhotoPageHero } from "@/components/PhotoPageHero";
 import { PhotoSlots } from "@/design/PhotoSlots";
 import { LINKS } from "@/config/links";
+import SolarAlmanac from "@/design/SolarAlmanac";
 
-const SolarAlmanac = lazy(() => import("@/design/SolarAlmanac"));
 const prayerHeroPhoto = "/photos/prayer/campus-prayer-header";
 
 // ─── Location data ────────────────────────────────────────────────────────────
@@ -83,6 +83,22 @@ const Prayer = () => {
   usePageMeta({title: `Prayer at Pitt | ${SITE_NAME}`});
   const [west, setWest] = useState(false);
   const [almanacOpen, setAlmanacOpen] = useState(false);
+  const [chartNear, setChartNear] = useState(false);
+  const chartContainer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!almanacOpen || !chartContainer.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setChartNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setChartNear(true);
+      observer.disconnect();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(chartContainer.current);
+    return () => observer.disconnect();
+  }, [almanacOpen]);
   return (
     <Layout names={["Page introduction", "Today’s times", "Jummah Prayer", "On-campus prayer spaces", "Local masajid", "Next steps"]}>
       <PhotoPageHero photo={prayerHeroPhoto + "-1600.jpg"} photoField="prayer-hero-photo"
@@ -95,10 +111,13 @@ const Prayer = () => {
         <div className="main-page-inner">
           <DailyPrayers almanac={{
             open: almanacOpen,
-            toggle: () => setAlmanacOpen(open => !open),
-            chart: almanacOpen && <Suspense fallback={<p role="status">Loading prayer chart…</p>}>
-              <SolarAlmanac west={west} setWest={setWest} />
-            </Suspense>,
+            toggle: () => {
+              setChartNear(false);
+              setAlmanacOpen(open => !open);
+            },
+            chart: almanacOpen && <div ref={chartContainer}>
+              <SolarAlmanac west={west} setWest={setWest} active={chartNear} />
+            </div>,
           }} />
         </div>
       </section>

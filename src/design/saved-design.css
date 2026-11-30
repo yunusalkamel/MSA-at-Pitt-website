@@ -121,7 +121,6 @@
 .event-schedule .agenda-attendance { display: block; font-size: .75rem; color: hsl(var(--muted-foreground)); margin-top: var(--space-2); }
 .event-schedule .agenda-details { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--gold-text); font-size: .8rem; font-weight: 600; }
 .dark .event-schedule .agenda-details { color: var(--gold-muted); }
-.event-schedule .agenda-row [title="AI-assisted tag"] { display: none; }
 .event-schedule .events-switcher { background: var(--site-design-surface, hsl(var(--card))); border-bottom: 1px solid hsl(var(--border) / .7); padding-block: var(--space-3); }
 @media (width < 768px) {
   .event-schedule .agenda-row { grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-2) var(--space-3); padding-block: var(--space-5); }

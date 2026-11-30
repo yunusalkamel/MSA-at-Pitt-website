@@ -1,5 +1,7 @@
 import History from "./History";
 import {
+  lazy,
+  Suspense,
   useLayoutEffect,
   useEffect,
   useRef,
@@ -12,7 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Content, type Fields, type Field } from "./content";
 import { type Snapshot } from "./SiteContent";
 import VisualPanels, { moveItem, OrderButtons, type EditorPanel } from "./VisualPanels";
-import VisualPreview, { type Device } from "./VisualPreview";
+import type { Device } from "./VisualPreview";
 import MediaLibrary, { uploadMedia } from "./MediaLibrary";
 import { builtInPages, customPages } from "./visual-model";
 import { editText } from "./inlineText";
@@ -20,6 +22,7 @@ import "./admin.css";
 import { validEditorLink } from "../../shared/editor-links.js";
 
 import ManagementLogin, { request, messageOf } from "./ManagementLogin";
+const VisualPreview = lazy(() => import("./VisualPreview"));
 export default function Admin({ children }: { children: ReactNode }) {
   return (
     <ManagementLogin>
@@ -419,7 +422,7 @@ function Editor({
           </button>
         </div>
       )}
-      {device && <VisualPreview fields={fields} path={pathname} device={device} onClose={() => setDevice(undefined)} />}
+      {device && <Suspense fallback={null}><VisualPreview fields={fields} path={pathname} device={device} onClose={() => setDevice(undefined)} /></Suspense>}
       {!preview && editing && showCardOrder && <aside className="msa-editor-panel msa-tools-surface" aria-label="Card order">
         <header><strong>Card order</strong><button onClick={()=>setShowCardOrder(false)}>Close</button></header>
         <ol className="msa-structure-list">{cardNodes.map((node,index)=><li key={node.dataset.cardOrderId}

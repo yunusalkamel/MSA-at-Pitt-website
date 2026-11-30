@@ -7,14 +7,6 @@ import { LINKS } from "@/config/links";
 import { resolveEventAction, attendanceInfo } from "./resolveEventAction";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
 
-const AiSparkle = () => (
-  <span
-    title="AI-assisted tag"
-    className="inline-block ml-0.5 opacity-25 select-none pointer-events-none text-[7px] leading-none align-super"
-    aria-hidden="true"
-  >✦</span>
-);
-
 interface Props {
   event: MSAEvent | null;
   onClose: () => void;
@@ -23,7 +15,9 @@ interface Props {
 const EventDetailSheet = ({ event, onClose }: Props) => {
   if (!event) return null;
 
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`;
+  const location = cleanPunctuation(event.location ?? "").trim() || "Location to be announced";
+  const mapsUrl = /^location to be announced\.?$/i.test(location) ? undefined :
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
 
   const action = resolveEventAction(event);
   const actionUrl = action.kind === "details" ? undefined : action.href;
@@ -77,7 +71,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             <div className="flex flex-wrap gap-1.5 mb-3 pr-8">
               {event.tags.map((tag) => (
                 <span key={tag} className={getTagChipClass(getEventTier(event), event.isPast)}>
-                  {tag}{event.tagSource === "ai" && <AiSparkle />}
+                  {tag}
                 </span>
               ))}
             </div>
@@ -93,16 +87,19 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
                 <Clock size={14} className="text-primary flex-shrink-0" />
                 <span className="font-satoshi">{cleanPunctuation(event.timeLabel)}</span>
               </div>
-              <a
+              {mapsUrl ? <a
                 href={mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors group"
               >
                 <MapPin size={14} className="text-secondary flex-shrink-0" />
-                <span className="font-satoshi group-hover:underline">{cleanPunctuation(event.location)}</span>
+                <span className="font-satoshi group-hover:underline">{location}</span>
                 <span className="text-[10px] text-primary/60 font-semibold flex-shrink-0">(open in maps)</span>
-              </a>
+              </a> : <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                <MapPin size={14} aria-hidden="true" className="text-secondary flex-shrink-0" />
+                <span className="font-satoshi">{location}</span>
+              </p>}
             </div>
 
             {/* Description */}

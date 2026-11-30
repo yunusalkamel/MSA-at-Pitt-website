@@ -1,11 +1,11 @@
 import ExternalLinkMark from "@/components/ExternalLinkMark";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { TextField, usePlainTextField } from "@/editor/content";
 import { usePrayerSchedule } from "@/hooks/usePrayerSchedule";
 import { fm } from "@/lib/prayerClock";
 
-declare global { interface Window { Chart: any; } }
+type ChartConstructor = typeof import("chart.js").Chart;
 
 const MN = ['','January','February','March','April','May','June','July','August','September','October','November','December'];
 const MNS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -46,7 +46,7 @@ const PC = [
   { n:"Isha",    c:"#7F77DD", k:"Isha",    p:1 },
 ];
 
-export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest: (value: boolean) => void }) {
+export default function SolarAlmanac({ west, setWest, active }: { west: boolean; setWest: (value: boolean) => void; active: boolean }) {
   const { date, onDate } = usePrayerSchedule(west ? "west" : "oakland");
   const locationLabels = [
     usePlainTextField("Prayer_6", "ICP", ["/resources/prayer-times/PrayerTimes_8"]),
@@ -54,37 +54,36 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
     usePlainTextField("Prayer_8", "Attawheed", ["/resources/prayer-times/PrayerTimes_10"]),
     usePlainTextField("Prayer_9", "Carnegie", ["/resources/prayer-times/PrayerTimes_11"]),
   ];
-  const initRef = useRef(false);
+  const { year, month, day } = date;
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
-    if (initRef.current) return;
-    initRef.current = true;
-
+    if (!active) return;
     const lifecycle = new AbortController();
-    const canvases = ["ctop","cbot"].map(id => document.getElementById(id));
-    let script = document.getElementById("chartjs-cdn");
-    if (!script) {
-      script = document.createElement("script");
-      script.id = "chartjs-cdn";
-      (script as HTMLScriptElement).src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js";
-      document.head.appendChild(script);
-    }
-    if (window.Chart) boot(lifecycle.signal);
-    else script.addEventListener("load", () => boot(lifecycle.signal), { once: true, signal: lifecycle.signal });
-
+    const { signal } = lifecycle;
+    const canvases = ["ctop", "cbot"].map(id => document.getElementById(id) as HTMLCanvasElement | null);
+    let registered: ChartConstructor | undefined;
+    const destroy = () => canvases.forEach(canvas => { if (canvas) registered?.getChart(canvas)?.destroy(); });
+    import("chart.js").then(({ Chart, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip }) => {
+      if (signal.aborted) return;
+      Chart.register(CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip);
+      registered = Chart;
+      boot(Chart, signal);
+      setLoadFailed(false);
+    }).catch(() => {
+      if (!signal.aborted) {
+        lifecycle.abort();
+        destroy();
+        setLoadFailed(true);
+      }
+    });
     return () => {
       lifecycle.abort();
-      initRef.current = false;
-      canvases.forEach(el => {
-        if (el) window.Chart?.getChart?.(el)?.destroy();
-      });
+      destroy();
     };
-  }, [onDate, date.year, date.month, date.day]);
+  }, [active, onDate, year, month, day]);
 
-  function boot(signal: AbortSignal) {
-    const Chart = window.Chart;
-    if (!Chart) return;
-
+  function boot(Chart: ChartConstructor, signal: AbortSignal) {
     const allDays = buildDays(onDate);
     const { RAM: RAM_BLOCKS, BRK: BRK_BLOCKS } = buildZones(allDays);
     const TI = allDays.findIndex(x => x.yr === date.year && x.mo === date.month && x.d === date.day);
@@ -236,7 +235,7 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
       label:lbl, data:[...data], borderColor:col, borderWidth:2.2, pointRadius:0, pointHoverRadius:0, tension:.1
     });
 
-    topCh = new Chart(document.getElementById("ctop"), {
+    topCh = new Chart(document.getElementById("ctop") as HTMLCanvasElement, {
       type:"line",
       data:{ labels, datasets:[mkDs("Fajr",allDays.map(x=>x.Fajr),"#EF7C1A"), mkDs("Shuruq",allDays.map(x=>x.Sunrise),"#EFC11A")] },
       options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
@@ -246,7 +245,7 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
             callback:(v: any) => { const h=Math.floor(v/60),m=v%60; return h+":"+(m===0?"00":"30")+"am"; } }}}},
       plugins:[bgP,dotP,todayPlug,monthLabPlug]
     });
-    botCh = new Chart(document.getElementById("cbot"), {
+    botCh = new Chart(document.getElementById("cbot") as HTMLCanvasElement, {
       type:"line",
       data:{ labels, datasets:[mkDs("Dhuhr",allDays.map(x=>x.Dhuhr),"#97C459"), mkDs("Asr",allDays.map(x=>x.Asr),"#3B6D11"), mkDs("Maghrib",allDays.map(x=>x.Maghrib),"#378ADD"), mkDs("Isha",allDays.map(x=>x.Isha),"#7F77DD")] },
       options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false},
@@ -260,19 +259,18 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
 
     aIdx = TI;
 
-    const tc = document.getElementById("togs");
-    if (tc) PC.forEach((p,i) => {
-      const b = document.createElement("div");
-      b.className = "pt-tog"; b.setAttribute("data-on","true");
-      b.innerHTML = `<span class="pt-tog-sw" style="background:${p.c}"></span>${p.n}`;
-      b.onclick = () => {
+    document.querySelectorAll<HTMLButtonElement>("#togs button").forEach((b, i) => {
+      const p = PC[i];
+      b.setAttribute("data-on", "true");
+      b.setAttribute("aria-pressed", "true");
+      b.addEventListener("click", () => {
         vis[i] = !vis[i];
         const ch = p.p===0 ? topCh : botCh;
         ch.data.datasets[p.p===0?i:i-2].hidden = !vis[i];
         b.setAttribute("data-on", vis[i]?"true":"false");
+        b.setAttribute("aria-pressed", String(vis[i]));
         ch.update();
-      };
-      tc.appendChild(b);
+      }, { signal });
     });
 
     updateLabel();
@@ -312,15 +310,15 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
       return Math.max(0, Math.min(allDays.length-1-curSpan, frac*allDays.length-curSpan/2));
     }
     if (mmCanvas) {
-      mmCanvas.addEventListener("mousedown", e => { winStart=mmPosToWin(e.clientX); applyWin(); });
-      mmCanvas.addEventListener("touchstart", e => { winStart=mmPosToWin(e.touches[0].clientX); applyWin(); }, {passive:true});
+      mmCanvas.addEventListener("mousedown", e => { winStart=mmPosToWin(e.clientX); applyWin(); }, { signal });
+      mmCanvas.addEventListener("touchstart", e => { winStart=mmPosToWin(e.touches[0].clientX); applyWin(); }, {passive:true, signal});
       mmCanvas.addEventListener("wheel", e => {
         e.preventDefault();
         const delta = e.deltaY>0 ? 60 : -60;
         curSpan = Math.max(28, Math.min(allDays.length-1, curSpan+delta));
         if (TI>=0) winStart = Math.max(0, TI-Math.round(curSpan/8));
         applyWin();
-      }, {passive:false});
+      }, {passive:false, signal});
     }
 
     const wrap = document.getElementById("cwrap");
@@ -336,14 +334,15 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
         rafId=requestAnimationFrame(()=>{applyWin(true);rafId=null;});
       }
       function endDrag() { if(!dragging)return; dragging=false; wrap!.style.cursor="grab"; aIdx=TI; topCh?.update("none"); botCh?.update("none"); }
-      wrap.addEventListener("mousedown", e => { if(e.button===0) startDrag(e.clientX); });
+      wrap.addEventListener("mousedown", e => { if(e.button===0) startDrag(e.clientX); }, { signal });
       window.addEventListener("mousemove", e => moveDrag(e.clientX), { signal });
       window.addEventListener("mouseup", endDrag, { signal });
-      wrap.addEventListener("touchstart", e => startDrag(e.touches[0].clientX), {passive:true});
-      wrap.addEventListener("touchmove", e => { e.preventDefault(); moveDrag(e.touches[0].clientX); }, {passive:false});
-      wrap.addEventListener("touchend", endDrag);
-      wrap.addEventListener("mouseleave", () => { if(!dragging){aIdx=TI;topCh?.update("none");botCh?.update("none");(document.getElementById("ctip") as any).style.display="none";} });
+      wrap.addEventListener("touchstart", e => startDrag(e.touches[0].clientX), {passive:true, signal});
+      wrap.addEventListener("touchmove", e => { e.preventDefault(); moveDrag(e.touches[0].clientX); }, {passive:false, signal});
+      wrap.addEventListener("touchend", endDrag, { signal });
+      wrap.addEventListener("mouseleave", () => { if(!dragging){aIdx=TI;topCh?.update("none");botCh?.update("none");(document.getElementById("ctip") as any).style.display="none";} }, { signal });
       let wRaf: number|null=null, wAccX=0, wAccY=0;
+      signal.addEventListener("abort", () => { if (wRaf != null) cancelAnimationFrame(wRaf); }, { once: true });
       wrap.addEventListener("wheel", e => {
         e.preventDefault();
         const sc=e.deltaMode===1?20:e.deltaMode===2?300:1;
@@ -355,20 +354,20 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
           winStart=Math.max(0,Math.min(allDays.length-1-curSpan,winStart+days));
           wAccX=0;wAccY=0;wRaf=null; applyWin(true);
         });
-      }, {passive:false});
+      }, {passive:false, signal});
     }
 
     const todayBtn = document.getElementById("today-btn");
-    if (todayBtn) todayBtn.onclick = () => { winStart=Math.max(0,TI>=0?TI-7:0); applyWin(); };
+    todayBtn?.addEventListener("click", () => { winStart=Math.max(0,TI>=0?TI-7:0); applyWin(); }, { signal });
 
     const appDl = document.getElementById("app-dl");
-    if (appDl) appDl.onclick = () => {
+    appDl?.addEventListener("click", () => {
       const ua = navigator.userAgent.toLowerCase();
       const url = /iphone|ipad|ipod/.test(ua) ? "https://apps.apple.com/us/app/athan-pro-prayer-times-quran/id1118717500"
         : /android/.test(ua) ? "https://play.google.com/store/apps/details?id=com.batoulapps.adhan"
         : "https://mymasjidal.com/pages/athanplus";
       window.open(url, "_blank");
-    };
+    }, { signal });
 
     if (mmCanvas?.parentElement) {
       const observer = new ResizeObserver(() => drawMinimap());
@@ -396,7 +395,11 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
               </div>
             </div>
 
-            <div id="togs" style={{display:"flex",flexWrap:"wrap",gap:".35rem",marginBottom:".55rem"}}></div>
+            <div id="togs" style={{display:"flex",flexWrap:"wrap",gap:".35rem",marginBottom:".55rem"}}>
+              {PC.map(p => <button key={p.k} type="button" className="pt-tog" aria-pressed="true">
+                <span className="pt-tog-sw" style={{background:p.c}} />{p.n}
+              </button>)}
+            </div>
 
             <div style={{display:"flex",flexWrap:"wrap",gap:".6rem",marginBottom:".65rem",fontFamily:"var(--font-body)",fontSize:".7rem",color:"hsl(var(--muted-foreground))"}}>
               <span style={{display:"flex",alignItems:"center",gap:"5px"}}><span style={{width:"11px",height:"9px",borderRadius:"2px",background:"rgba(29,158,117,.28)",flexShrink:0,display:"inline-block"}}></span><TextField id="Prayer_12" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_14"]}>Ramadan</TextField></span>
@@ -419,8 +422,8 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
             <div className="minimap-wrap"><canvas id="minimap" height="36"></canvas></div>
 
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginTop:".9rem",flexWrap:"wrap",gap:".5rem"}}>
-              <span>Chart uses locally calculated prayer times.</span>
-              <span id="range-label" style={{fontSize:".72rem",color:"hsl(var(--muted-foreground))",fontFamily:"var(--font-body)"}}></span>
+              <span>{west ? "Calculated for Attawheed/Carnegie" : "Matches ICP's timetable · ISNA 15°, standard Asr"}</span>
+              <span id="range-label" style={{minInlineSize:"17ch",minBlockSize:"1em",fontSize:".72rem",color:"hsl(var(--muted-foreground))",fontFamily:"var(--font-body)"}}></span>
               <div style={{display:"flex",alignItems:"center",gap:".75rem",flexWrap:"wrap"}}>
                 <button className="app-btn" id="app-dl"><TextField id="Prayer_17" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_19"]}>⬇ Download Athan+</TextField></button>
                 <a id="src-link" href={"https://masjidal.com/widget/monthly/v2/?masjid_id="+(west?"zKz8QzAO":"QKMnW1LB")} target="_blank" rel="noopener noreferrer"
@@ -429,6 +432,7 @@ export default function SolarAlmanac({ west, setWest }: { west: boolean; setWest
                 </TextField></a>
               </div>
             </div>
+            {loadFailed && <p role="status" className="mt-2 text-sm text-muted-foreground">The prayer chart couldn’t load. Use the timetable link above.</p>}
           </motion.div>;
 
   return <>

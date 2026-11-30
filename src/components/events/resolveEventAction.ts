@@ -10,6 +10,8 @@ export interface EventAction {
   external: boolean;
 }
 
+export const eventDetailsPath = (id: string) => `/events?event=${encodeURIComponent(id)}`;
+
 function normalizeUrl(url?: string): string | undefined {
   if (!url) return undefined;
   const candidate = url.trim().replace(/[),.;]+$/, "");
@@ -50,7 +52,7 @@ export function resolveEventAction(event: MSAEvent): EventAction {
   return {
     kind: "details",
     label: "Details",
-    href: `/events?event=${encodeURIComponent(event.id)}`,
+    href: eventDetailsPath(event.id),
     external: false,
   };
 }

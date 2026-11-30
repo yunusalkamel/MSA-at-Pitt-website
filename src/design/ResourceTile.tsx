@@ -24,6 +24,7 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
   const [hovered, setHovered] = useState(false);
   const always = design.resourceDetails === "visible";
   const showDetails = always || expanded || hovered;
+  const dismissDetails = () => { setHovered(false); setExpanded(false); };
   return (
     <article className="resource-tile" data-design-card={design.resource} data-design-details={design.resourceDetails} data-tone={tone} data-back={showDetails || undefined}
       data-linked={!editing || undefined} aria-label={label}
@@ -34,15 +35,20 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
       }}
       onBlurCapture={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false);
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape" && !always && showDetails) dismissDetails();
       }}>
       <Picture fieldId="resource-backdrop" src={photo} alt="" loading="lazy" decoding="async"
         sizes="(width < 768px) 100px, 360px" width={500} height={360} />
       <div className="resource-copy">
-        <h3>{title}</h3>
-        {summary && <p className="tile-summary">{summary}</p>}
-        <div className="tile-detail" id={detailsId}>
-          {detailTitle && <p className="tile-detail-name" aria-hidden="true">{detailTitle}</p>}
-          <p className="tile-description">{body}</p>
+        <div className="resource-description">
+          <h3>{title}</h3>
+          {summary && <p className="tile-summary">{summary}</p>}
+          <div className="tile-detail" id={detailsId}>
+            {detailTitle && <p className="tile-detail-name" aria-hidden="true">{detailTitle}</p>}
+            <p className="tile-description">{body}</p>
+          </div>
         </div>
         {hint && <span className="sr-only">{hint}</span>}
         <div className="resource-actions">
@@ -52,8 +58,9 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
       </div>
       {!always && <button type="button" className="tile-info" aria-controls={detailsId} aria-expanded={showDetails}
         aria-label={(showDetails ? "Hide details for " : "Show details for ") + label}
-        onClick={() => { setHovered(false); setExpanded(!showDetails); }}>
-        {showDetails ? <X size={15} aria-hidden="true"/> : <Info size={16} aria-hidden="true"/>}
+        onClick={() => showDetails ? dismissDetails() : setExpanded(true)}>
+        <Info className="tile-info-open" size={16} aria-hidden="true" />
+        <X className="tile-info-close" size={17} aria-hidden="true" />
       </button>}
     </article>
   );

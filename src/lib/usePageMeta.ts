@@ -1,4 +1,4 @@
-import { SEO_PAGES, canonicalPath, canonicalUrl, scheduled } from "../../shared/seo.js";
+import { SEO_PAGES, canonicalPath, canonicalUrl, scheduled, shareDescription } from "../../shared/seo.js";
 import { SITE_ORIGIN } from "@/config/site";
 import { SITE_NAME } from "../../shared/brand.js";
 import { getSharePhoto } from "../../shared/share-photos.js";
@@ -26,6 +26,7 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
   const search = SEO_PAGES[canonicalPath(pathname)];
   const title = page?.seoTitle || search?.title || fallbackTitle;
   const description = page?.description || search?.description || fallbackDescription || defaults.description;
+  const socialDescription = shareDescription(pathname, page?.description, search?.description, fallbackDescription);
   const { url: share, alt: shareAlt } = getSharePhoto(SITE_ORIGIN, pathname, page?.share);
   const privatePage = /^\/(?:admin|owner|auth)(?:\/|$)/.test(window.location.pathname);
   const preview = typeof __SITE_DATASET__ !== "undefined" && __SITE_DATASET__ === "preview";
@@ -52,9 +53,9 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
     setMeta("robots",exclude ? "noindex, nofollow" : "index, follow, max-image-preview:large");
     if (description) {
       setMeta("description", description);
-      setMeta("og:description", SITE_NAME, "property");
-      setMeta("twitter:description", SITE_NAME);
     }
+    setMeta("og:description", socialDescription, "property");
+    setMeta("twitter:description", socialDescription);
     setMeta("og:image", share, "property");
     setMeta("og:image:alt", shareAlt, "property");
     setMeta("twitter:image", share);
@@ -63,5 +64,5 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
     setMeta("og:site_name", SITE_NAME, "property");
     setMeta("twitter:title", SITE_NAME);
     return () => { document.title = SITE_NAME; };
-  }, [title, description, share, shareAlt, pathname, exclude]);
+  }, [title, description, socialDescription, share, shareAlt, pathname, exclude]);
 }
