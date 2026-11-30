@@ -8,7 +8,7 @@ const photos = {
   "/resources": ["resources", "Students making cards together on campus"],
   "/resources/prayer": ["prayer-campus", "Students praying outdoors on campus"],
   "/resources/new-to-pitt": ["student-guide", "Students gathered on the lawn at Pitt"],
-  "/resources/chaplain": ["chaplain", "University Chaplain Imam Muhammad Patel"],
+  "/resources/chaplain": ["chaplain-landscape", "University Chaplain Imam Muhammad Patel"],
   "/resources/faq": ["faq", "Two students in Pitt MSA sweatshirts by the river"],
   "/join": ["join", "Members of Pitt MSA together outside"],
   "/contact": ["contact", "Pitt MSA students together after a program"],
@@ -17,14 +17,15 @@ const photos = {
 };
 
 export function getSharePhoto(origin, pathname, override) {
+  const path = pathname ? canonicalPath(pathname) : "";
   if (override) {
     try {
       const url = new URL(override, origin);
-      if (url.protocol === "https:" || url.protocol === "http:") return { url: url.href, alt: SITE_NAME };
+      const retiredPortrait = path === "/resources/chaplain" && url.pathname === "/photos/share/chaplain.jpg";
+      if (!retiredPortrait && (url.protocol === "https:" || url.protocol === "http:")) return { url: url.href, alt: SITE_NAME };
     } catch { /* Fall back to a public photo for an invalid CMS value. */ }
   }
 
-  const path = pathname ? canonicalPath(pathname) : "";
   const photo = Object.prototype.hasOwnProperty.call(photos, path) ? photos[path] : undefined;
   const asset = photo ? `/photos/share/${photo[0]}.jpg` : "/photos/brand/social-card.jpg";
   return { url: new URL(asset, origin).href, alt: photo?.[1] || SITE_NAME };

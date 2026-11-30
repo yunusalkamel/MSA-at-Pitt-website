@@ -6,16 +6,8 @@ import { Link } from "react-router-dom";
 import { LINKS } from "@/config/links";
 import type { MSAEvent } from "@/data/events";
 import { linkifyText } from "@/lib/linkify";
-import { resolveEventAction, attendanceInfo } from "./resolveEventAction";
+import { eventDetailsPath, resolveEventAction, attendanceInfo } from "./resolveEventAction";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
-
-const AiSparkle = () => (
-  <span
-    title="AI-assisted tag"
-    className="inline-block ml-0.5 opacity-25 select-none pointer-events-none text-[7px] leading-none align-super"
-    aria-hidden="true"
-  >✦</span>
-);
 
 interface Props {
   event: MSAEvent;
@@ -40,7 +32,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
   const tier = getEventTier(event);
   const action = resolveEventAction(event);
   const attendance = attendanceInfo(event);
-  const detailsUrl = `/events?event=${encodeURIComponent(event.id)}`;
+  const detailsUrl = eventDetailsPath(event.id);
 
   const actionLabel = action.kind === "learn-more"
     ? action.href === event.googleCalendarUrl ? "View event in calendar" : action.href === event.calendarFallbackUrl ? "Open MSA calendar" : action.href?.includes("linktr.ee/") ? "Open MSA event links" : "View event details"
@@ -129,7 +121,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               <div className="flex flex-wrap gap-2 mb-4">
                 {event.tags.map((tag) => (
                   <span key={tag} className={getTagChipClass(tier, isPast)}>
-                    {tag}{event.tagSource === "ai" && <AiSparkle />}
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -208,7 +200,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
             <div className="flex flex-wrap gap-1.5 mb-3">
               {event.tags.slice(0, 3).map((tag) => (
                 <span key={tag} className={getTagChipClass(tier, isPast)}>
-                  {tag}{event.tagSource === "ai" && <AiSparkle />}
+                  {tag}
                 </span>
               ))}
               {event.tags.length > 3 && <span className="text-[10px] text-muted-foreground/70 flex items-center">+{event.tags.length - 3}</span>}

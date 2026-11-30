@@ -56,7 +56,7 @@ export function DailyPrayers({ almanac }: {
         })}
       </dl>
       <div className="daily-prayers-footer">
-        <p>Calculated local times · Oakland, Pittsburgh</p>
+        <p>Calculated to match ICP · ISNA 15°, standard Asr</p>
         <div className="prayer-time-actions">
           <LinkField fieldId="prayer-athan-app" href={LINKS.athanPlus} target="_blank" rel="noopener noreferrer">
             Athan+ app <ExternalLink size={13} aria-hidden="true" />

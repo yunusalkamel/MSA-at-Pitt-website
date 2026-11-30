@@ -2,7 +2,7 @@ import { SITE_NAME } from "../shared/brand.js";
 import { createClient } from "@sanity/client";
 import { environment } from "../server/management.js";
 import { getSiteOrigin } from "../shared/site-origin.js";
-import { canonicalPath, canonicalUrl, scheduled, SEO_PAGES } from "../shared/seo.js";
+import { canonicalPath, canonicalUrl, scheduled, SEO_PAGES, shareDescription } from "../shared/seo.js";
 import { getSharePhoto } from "../shared/share-photos.js";
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       (page && (!scheduled(page) || (page.visibility && page.visibility !== "published")))) return res.status(404).end();
 
   const title = SITE_NAME;
-  const description = SITE_NAME;
+  const description = shareDescription(path, page?.description, page?.subtitle);
   const photo = getSharePhoto(origin, path, page?.share);
   const url = canonicalUrl(origin, path);
   res.setHeader("Content-Type","text/html; charset=utf-8");

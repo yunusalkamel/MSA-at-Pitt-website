@@ -25,8 +25,6 @@ export const PARTNERS: Partner[] = [
   { name: "Miftaah Institute",                     shortName: "Miftaah",    src: "/partners/miftaah.png",    href: "https://miftaah.org",        group: "Education" },
   { name: "Qalam Institute",                       shortName: "Qalam",      src: "/partners/qalam.png",      href: "https://qalam.institute",    group: "Education" },
   { name: "AlMaghrib Institute",                   shortName: "AlMaghrib",  src: "/partners/almaghrib.jpg",  href: "https://almaghrib.org",      group: "Education",   hasBackground: true },
-  // University
-  { name: "University of Pittsburgh",              shortName: "Pitt",       src: "/partners/pitt.png",       href: "https://pitt.edu",           group: "University" },
   // MSA Chapters
   { name: "CMU MSA",                               shortName: "CMU MSA",    src: "/partners/cmu-msa.jpg",    href: "https://cmumsa.org",            group: "MSA Chapter", hasBackground: true },
   { name: "Duquesne MSA",                          shortName: "Duq MSA",    src: "/partners/duq-msa.jpg",    href: "https://duq.edu",            group: "MSA Chapter", hasBackground: true },
@@ -40,7 +38,9 @@ export function usePartners() {
   const { fields } = useContext(Content);
   const entries = findAvailable(getCollection(fields, "partners"));
   if (!entries) return PARTNERS;
-  return entries.filter(entry => entry.url).map(entry => {
+  return entries.filter(entry => entry.url && entry.id.toLowerCase() !== "pitt" &&
+    entry.title.trim().toLowerCase() !== "university of pittsburgh" &&
+    !/^https?:\/\/(?:www\.)?pitt\.edu\/?$/i.test(entry.url) && !/\/partners\/pitt\.(?:png|webp)(?:[?#]|$)/i.test(entry.image ?? "")).map(entry => {
     const prior = PARTNERS.find(item => item.shortName.replace(/[^a-zA-Z0-9]+/g,"-") === entry.id);
     return { ...prior, name:entry.title, description:entry.body, shortName:prior?.shortName || entry.title,
       src:entry.image, group:(entry.role || "Community") as Partner["group"], href:entry.url.replace(/^https?:\/\/(?:www\.)?hdf\.com(?=\/|$)/i,"https://hdfund.org").replace(/^https?:\/\/(?:www\.)?cmu\.(?:edu|com)(?=\/|$)/i,"https://cmumsa.org") };

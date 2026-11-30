@@ -17,6 +17,7 @@ import { QUERIES, urlFor } from "@/lib/sanity";
 
 import { findAvailable, getCollection } from "@/editor/visual-model";
 import { communityAlbums } from "@/data/communityPhotos";
+import GalleryPhotoNotice from "@/components/GalleryPhotoNotice";
 
 type SemesterKey = `spring${number}` | `fall${number}`;
 type FilterCategory = "all" | SemesterKey | "fall" | "spring" | "brothers" | "sisters" | "general" | "signature" | "social" | "dawah" | "cec" | "halaqa" | "jummah" | "sports" | "speaker";
@@ -218,6 +219,7 @@ const Gallery = () => {
       </PageHero>
 
       <GalleryStories />
+      <GalleryPhotoNotice />
       <div className="recap-link"><Link to="/events">Come to the next gathering →</Link></div>
       {albums.length > 0 && <>
       <h2 className="gallery-albums-heading">Photo albums</h2>

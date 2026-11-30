@@ -65,7 +65,7 @@ const Chaplain = () => {
               </div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-1"><TextField id="Chaplain_10">Imam Muhammad Patel</TextField></h3>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5"><TextField id="Chaplain_11">
-                Born in Blackburn, England to a Gujarati family, Imam Muhammad Patel memorized the Quran at age 15. He completed his Alim program and has led Tarawee prayers in Rome and Boynton Beach. He specializes in teaching children with learning challenges and brings patience, warmth, and deep knowledge to that work.
+                Born in Blackburn, England to a Gujarati family, Imam Muhammad Patel memorized the Quran at age 15. He completed his Alim program and has led Taraweeh prayers in Rome and Boynton Beach. He specializes in teaching children with learning challenges and brings patience, warmth, and deep knowledge to that work.
               </TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-6"><TextField id="Chaplain_12">
                 At MSA at Pitt, Imam Muhammad assists with Jummah, tabling, Islamic counseling, naseeha (advice), halaqahs, and leading prayers. Students can reach out to him with questions about faith, personal struggles, or college life as a Muslim.
@@ -112,7 +112,7 @@ const Chaplain = () => {
             { emoji: "🤲", title: "Islamic Counseling", desc: "Personal guidance grounded in Islamic values for any life challenge." },
             { emoji: "📖", title: "Naseeha & Halaqahs", desc: "One-on-one advice and leading weekly Islamic study circles." },
             { emoji: "🕌", title: "Jummah & Prayers", desc: "Leading and coordinating Jummah and daily prayer at MSA events." },
-            { emoji: "🌙", title: "Ramadan Programs", desc: "Tarawee leadership, iftar coordination, and Ramadan spiritual support." },
+            { emoji: "🌙", title: "Ramadan Programs", desc: "Taraweeh leadership and Ramadan spiritual support." },
             { emoji: "💬", title: "New Muslims", desc: "Patient support for reverts and those exploring Islam for the first time." },
             { emoji: "📚", title: "Quran & Islamic Education", desc: "Quran recitation guidance and introductory and in-depth Islamic education." },
           ].map((item) => (

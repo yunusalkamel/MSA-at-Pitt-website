@@ -1,7 +1,7 @@
 import { SITE_NAME } from "./brand.js";
 
 export const SEO_PAGES = {
-  "/": { label:"Home", title:"Muslim Student Association at Pitt", description:"The Muslim Student Association at the University of Pittsburgh. Find upcoming events, campus prayer rooms, Friday Jummah and ways to join." },
+  "/": { label:"Home", title:"Muslim Student Association at Pitt", description:"Find upcoming events, campus prayer spaces, and ways to connect with Muslim students at Pitt." },
   "/about": { label:"About", title:"About Pitt MSA | Muslim Students at the University of Pittsburgh", description:"Learn about the Muslim Student Association at the University of Pittsburgh: our community, Islamic education, service and campus partners in Pittsburgh, PA." },
   "/events": { label:"Events", title:"Pitt MSA Events | Muslim Student Events in Pittsburgh", description:"Find upcoming Pitt MSA halaqahs, Jummah, sports, socials and community events for Muslim students at the University of Pittsburgh. View details and calendar links." },
   "/resources": { label:"Resources", title:"Muslim Student Resources at Pitt | Pitt MSA", description:"Resources for Muslim students at the University of Pittsburgh: campus prayer rooms, Jummah, halal food, Islamic education, the chaplain and student guidance." },
@@ -18,6 +18,14 @@ const aliases = {"/resources/prayer-locations":"/resources/prayer","/resources/p
 export function canonicalPath(path = "/") {
   const clean = (path.split(/[?#]/)[0].replace(/\/+$/,"") || "/");
   return aliases[clean] || clean;
+}
+export function shareDescription(path, ...values) {
+  const route = canonicalPath(path);
+  const page = SEO_PAGES[route] || (route.startsWith("/gallery/") ? SEO_PAGES["/gallery"] : undefined);
+  return [...values, page?.description, SEO_PAGES["/"].description]
+    .filter(value => typeof value === "string")
+    .map(value => value.trim())
+    .find(value => value && value.replace(/\.$/, "").toLowerCase() !== SITE_NAME.toLowerCase());
 }
 export function canonicalUrl(origin, path = "/") {
   const url = new URL(origin);

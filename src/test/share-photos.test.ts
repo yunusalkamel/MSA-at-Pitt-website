@@ -25,6 +25,7 @@ it("adds one distinct, existing photo to the static metadata for every main rout
     const doc = new DOMParser().parseFromString(pageHtml(template, path, origin), "text/html");
     const tags = doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]');
     expect([...tags].map(tag => tag.getAttribute("content"))).toEqual([url, url]);
+    expect(doc.querySelector('meta[property="og:description"]')?.getAttribute("content")).toBe(SEO_PAGES[path].description);
     return url;
   });
   expect(new Set(urls).size).toBe(urls.length);
@@ -42,6 +43,7 @@ it("returns the page photo and exact share branding if the CMS times out", async
   expect(res.code).toBe(200);
   expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:image" content="${origin}/photos/share/prayer-campus.jpg">`);
   expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:title" content="${SITE_NAME}">`);
+  expect(res.send.mock.calls[0][0]).toContain(`<meta property="og:description" content="${SEO_PAGES["/resources/prayer"].description}">`);
 });
 
 it("honors the editor's published share image and hides unpublished previews", async () => {

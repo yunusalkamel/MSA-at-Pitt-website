@@ -8,11 +8,10 @@ import { WelcomePath,NextEvent } from "@/design/Welcome";
 import { DailyPrayers } from "@/design/DailyPrayers";
 import { LinkField, TextField, Picture, ContentScope, itemIdentity, CardCopies, usePlainTextField } from "@/editor/content";
 import { Link, useNavigate } from "react-router-dom";
-import { resolveEventAction } from "@/components/events/resolveEventAction";
+import { eventDetailsPath, resolveEventAction } from "@/components/events/resolveEventAction";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Heart, Users, Moon, HandHeart, Instagram, type LucideIcon } from "lucide-react";
 import { useMemo } from "react";
-import InstagramWidget from "@/components/InstagramWidget";
 import Layout from "@/components/Layout";
 import { usePageMeta } from "@/lib/usePageMeta";
 import SectionHeading from "@/components/SectionHeading";
@@ -172,7 +171,7 @@ const Index = () => {
             ) : upcomingScrollEvents.filter(event => event.id !== featuredOnPhone?.id).slice(0, 3).map((event) => {
               const { month, day } = formatEventMonthDay(event.startDate);
               return (
-                <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><div key={event.id} className="glass-card p-4 flex gap-4">
+                <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><Link to={eventDetailsPath(event.id)} className="glass-card p-4 flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                   <div className={`${dateBadgeClass(event)} w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0`}>
                     <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80"><TextField id="Index_29">{month}</TextField></span>
                     <span className="font-display text-xl font-bold leading-none"><TextField id="Index_30">{day}</TextField></span>
@@ -182,7 +181,8 @@ const Index = () => {
                     <p className="font-satoshi text-muted-foreground text-xs mt-0.5"><TextField id="Index_32">{event.timeLabel}</TextField></p>
                     <p className="font-satoshi text-muted-foreground text-xs">📍 <TextField id="Index_33">{event.location}</TextField></p>
                   </div>
-                </div></ContentScope>
+                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
+                </Link></ContentScope>
               );
             })}
             <Link to="/events" className="btn-premium w-full justify-center mt-1"><TextField id="Index_34">View all events </TextField><ArrowRight size={14} /></Link>
@@ -402,7 +402,6 @@ const Index = () => {
                 <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>
             </div>
-            <div className="flex justify-center"><InstagramWidget /></div>
           </motion.div>
         </div>
       </section>

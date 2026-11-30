@@ -252,9 +252,9 @@ const Events = () => {
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Events_17"><ArabicVerse
-              arabic="مَا اجْتَمَعَ قَوْمٌ يَذْكُرُونَ اللَّهَ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ"
-              translation="No people gather to remember Allah without the angels surrounding them, mercy enveloping them, and tranquility descending upon them."
-              reference="Hadith · Muslim 2700"
+              arabic="لَا يَقْعُدُ قَوْمٌ يَذْكُرُونَ اللَّهَ عَزَّ وَجَلَّ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَنَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ"
+              translation="When people sit together remembering Allah, the angels surround them, mercy covers them, tranquility descends on them, and Allah mentions them among those with Him."
+              reference="Hadith · Sahih Muslim 2700a"
             /></ContentScope>
           </div>
         </div>

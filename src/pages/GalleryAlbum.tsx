@@ -10,6 +10,7 @@ import { ArrowLeft, Images } from "lucide-react";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
 import Lightbox from "@/components/Lightbox";
+import GalleryPhotoNotice from "@/components/GalleryPhotoNotice";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { QUERIES, urlFor } from "@/lib/sanity";
 import { useSanityData } from "@/hooks/useSanityData";
@@ -194,6 +195,7 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
         </div>
       </section>
 
+      <GalleryPhotoNotice />
       <div className="recap-link"><Link to="/events">Come to the next gathering →</Link></div>
       {/* Lightbox */}
       {lightboxIndex !== null && (

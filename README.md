@@ -2,7 +2,7 @@
 
 The official website of the Muslim Student Association at the University of Pittsburgh.
 
-**Live site**: [msaatpitt.vercel.app](https://msaatpitt.vercel.app)
+**Live site** [msaatpitt.org](https://msaatpitt.org)
 
 ---
 
@@ -12,7 +12,7 @@ The official website of the Muslim Student Association at the University of Pitt
 |-------|-----------|
 | Framework | React 18 + TypeScript + Vite |
 | Routing | React Router v6 |
-| Styling | Tailwind CSS v4 + custom design tokens |
+| Styling | Tailwind CSS v3 + custom design tokens |
 | Animation | Framer Motion |
 | CMS | Sanity.io (gallery, org chart) |
 | Events | Google Calendar API (via Supabase Edge Function) |
@@ -26,13 +26,19 @@ The official website of the Muslim Student Association at the University of Pitt
 ```bash
 npm install
 npm run dev       # localhost:8080
+npm test          # unit and component tests
 npm run build     # production build
 npm run lint      # ESLint
 ```
 
-Environment variables required (see `.env.example`):
-- `VITE_SANITY_PROJECT_ID`
-- `VITE_SANITY_DATASET`
+Public pages run with bundled content if network services are unavailable. Use the following values when connecting the management tools and server APIs.
+
+| Variables | Used by |
+|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase Auth for the editor and owner tools |
+| `SANITY_PROJECT_ID`, `SANITY_EDITOR_DATASET` | Sanity server APIs. Use `production` in production and `preview` in preview. |
+| `SANITY_EDITOR_TOKEN`, `MSA_MANAGEMENT_KEY` | Server-only content writes and management access |
+| `SITE_ORIGIN` | Optional canonical site origin. Defaults to the configured Vercel production domain or `https://msaatpitt.org`. |
 
 ---
 
@@ -48,7 +54,7 @@ src/
   hooks/          # useCalendarEvents, useSanityData, …
   contexts/       # ThemeContext
 public/
-  favicon.svg     # SVG crescent + star favicon
+  photos/brand/   # Favicons and brand images
   partners/       # Partner organization logos
 supabase/
   functions/      # google-calendar-events Edge Function
@@ -70,7 +76,7 @@ Events are fetched from Google Calendar via a Supabase Edge Function, classified
 
 ### Calendar Modes
 
-The events page defaults to Calendar view. The mobile month calendar indicator style is controlled by `MOBILE_INDICATOR` in `MonthCalendar.tsx`:
+The events page defaults to Agenda on phones and Calendar on larger screens. The mobile month calendar indicator style is controlled by `MOBILE_INDICATOR` in `MonthCalendar.tsx`:
 - **A** — one pill per color category + count badge
 - **B** — one pill per event (max 4)
 - **C** — one dot per event (max 5)
@@ -95,13 +101,13 @@ Key Tailwind tokens (defined in `src/index.css`):
 
 ## CMS (Sanity)
 
-Used for gallery albums and the org chart. Content is fetched client-side via `@sanity/client`. The studio is managed separately.
+The browser reads public content from the Sanity CDN. Vercel APIs use `@sanity/client` to read and write managed content. The studio is managed separately.
 
 ---
 
 ## Contributing
 
 1. Branch from `main`
-2. Run `npm run build` before pushing — no TypeScript errors allowed
+2. Run `npm test` and `npm run build` before pushing
 3. Follow existing component patterns; no new abstractions without clear need
 4. Design tokens are in `src/index.css` — add colors there, not inline

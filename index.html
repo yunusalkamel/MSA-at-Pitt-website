@@ -3,7 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      (function(){var s=localStorage.getItem('msa-theme');var d=s==='dark'||(!s&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dark');})();
+      (() => {
+        let stored;
+        try { stored = localStorage.getItem('msa-theme'); } catch {}
+        if (stored === 'dark' || (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
     </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/photos/brand/icon-192.png" />
     <link rel="icon" type="image/x-icon" href="/photos/brand/favicon.ico" />
@@ -14,16 +20,16 @@
     <meta name="theme-color" content="#F8F3EA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#060B18" media="(prefers-color-scheme: dark)" />
     <title>Muslim Student Association at the University of Pittsburgh</title>
-    <meta name="description" content="Muslim Student Association at the University of Pittsburgh" />
+    <meta name="description" content="Find upcoming events, campus prayer spaces, and ways to connect with Muslim students at Pitt." />
     <meta name="author" content="Muslim Student Association at the University of Pittsburgh" />
     <meta property="og:site_name" content="Muslim Student Association at the University of Pittsburgh" />
     <meta property="og:title" content="Muslim Student Association at the University of Pittsburgh" />
-    <meta property="og:description" content="Muslim Student Association at the University of Pittsburgh" />
+    <meta property="og:description" content="Find upcoming events, campus prayer spaces, and ways to connect with Muslim students at Pitt." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="__SITE_ORIGIN__/photos/brand/social-card.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Muslim Student Association at the University of Pittsburgh" />
-    <meta name="twitter:description" content="Muslim Student Association at the University of Pittsburgh" />
+    <meta name="twitter:description" content="Find upcoming events, campus prayer spaces, and ways to connect with Muslim students at Pitt." />
     <meta name="twitter:image" content="__SITE_ORIGIN__/photos/brand/social-card.jpg" />
 
     <!-- Structured data: Organization -->
@@ -58,7 +64,6 @@
       })();
     </script>
     <link rel="preload" href="/fonts/cormorant-700.woff2" media="(width < 768px)" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/pinyon.woff2" media="(width < 768px)" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com" media="(width >= 768px)">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin media="(width >= 768px)">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..500;1,9..40,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400..500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='(width >= 768px)'">

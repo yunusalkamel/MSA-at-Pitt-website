@@ -1,11 +1,12 @@
-import OwnerDesign from "./OwnerDesign";
 import Reports from "./Reports";
 import History, {ActivityChanges} from "./History";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import ManagementLogin, { request, messageOf } from "./ManagementLogin";
 import "./owner.css";
+
+const OwnerDesign = lazy(() => import("./OwnerDesign"));
 
 type Admin = {
   email: string;
@@ -77,6 +78,7 @@ function Dashboard({ session }: { session: Session }) {
     [note, setNote] = useState("");
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const [showDesign, setShowDesign] = useState(false);
   const sequence = useRef(0);
   async function refresh(term = filter, before?: number) {
     const id = ++sequence.current;
@@ -368,7 +370,12 @@ function Dashboard({ session }: { session: Session }) {
               </button>
             )}
           </section>
-          <OwnerDesign session={session}/><Reports session={session}/><History session={session} owner/>
+          <section id="Design">
+            <h2>Design</h2>
+            {showDesign ? <Suspense fallback={<p role="status">Loading design controls…</p>}><OwnerDesign session={session}/></Suspense> :
+              <button type="button" onClick={() => setShowDesign(true)}>Open design controls</button>}
+          </section>
+          <Reports session={session}/><History session={session} owner/>
           <section id="System-health">
             <h2>System health</h2>
             <p>Content dataset · {data.environment}</p>

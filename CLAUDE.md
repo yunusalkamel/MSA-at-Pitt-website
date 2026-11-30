@@ -8,7 +8,8 @@ This file documents the codebase for Claude Code sessions. Read this before maki
 
 The MSA at Pitt website is a production React app for the Muslim Student Association at the University of Pittsburgh. It combines a CMS-driven home/about/gallery experience with a live events calendar synced from Google Calendar via a Supabase Edge Function.
 
-**Live site**: Deployed on Vercel  
+**Live site** [msaatpitt.org](https://msaatpitt.org), deployed on Vercel
+
 **Repo**: yunusalkamel/MSA-at-Pitt-website  
 **Dev branch convention**: `claude/...` branches, PR → squash merge into `main`
 
@@ -19,13 +20,13 @@ The MSA at Pitt website is a production React app for the Muslim Student Associa
 | Layer | Technology |
 |-------|-----------|
 | Frontend | React 18 + TypeScript + Vite |
-| Styling | Tailwind CSS v4 + custom design system in `src/index.css` |
+| Styling | Tailwind CSS v3 + custom design system in `src/index.css` |
 | Animation | Framer Motion |
 | CMS | Sanity (content: hero, community, gallery albums, leadership) |
 | Events backend | Supabase Edge Function (`google-calendar-events`) |
 | Event parsing | Custom classifier + Gemini AI for tag extraction |
 | Routing | React Router v6 (lazy-loaded pages) |
-| State/cache | React Query + localStorage (events cache) |
+| State/cache | React hooks and browser storage (events and public content caches) |
 | Deployment | Vercel (auto-deploy on main) |
 
 ---
@@ -34,7 +35,8 @@ The MSA at Pitt website is a production React app for the Muslim Student Associa
 
 ```bash
 npm run dev      # local dev server
-npm run build    # production build + type check
+npm test         # unit and component tests
+npm run build    # production Vite build
 npm run lint     # ESLint
 ```
 
@@ -66,7 +68,7 @@ npm run lint     # ESLint
 ### Data flow
 1. Supabase Edge Function (`supabase/functions/google-calendar-events/`) fetches Google Calendar every ~2 hours
 2. Events are parsed, classified, and stored in Supabase
-3. `src/hooks/useCalendarEvents.ts` fetches from Supabase API, caches in localStorage
+3. `src/hooks/useCalendarEvents.ts` fetches and caches the public event feed
 4. On mount, the hook seeds from localStorage immediately (stale-while-revalidate) — **never show a blank spinner if cached data exists**
 
 ### Event tier system (`src/components/events/calendar-utils.ts`)
@@ -150,13 +152,7 @@ Queries live in `src/lib/sanity.ts` (`QUERIES` object). Components use `useSanit
 
 ## Environment Variables
 
-Required in `.env.local` for full functionality:
-```
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_ANON_KEY=...
-VITE_SANITY_PROJECT_ID=...
-VITE_SANITY_DATASET=production
-```
+See the [README environment settings](README.md#development) for the variables used in local development and Vercel. The browser uses the configured public Sanity dataset. Vercel previews use `preview` and production uses `production`.
 
 Events will fall back to `src/data/events.ts` mock data if Supabase is unavailable.
 
@@ -167,6 +163,6 @@ Events will fall back to `src/data/events.ts` mock data if Supabase is unavailab
 - **No blank spinners if cached data exists** — always show stale data while refreshing
 - **Tier colors everywhere** — recurring=blue, upcoming=jannah, signature=gold. Applied in every event view
 - **No per-day background for Islamic holidays** — use 3px bottom strip so adjacent days blend
-- **Calendar default**: calendar view (not agenda) for all devices
+- **Events defaults** use Agenda on phones and Calendar on larger screens
 - **CEC always at bottom** of OrgChart (desktop Row 4 + mobile last section)
 - **Section dividers**: one `<SectionDivider />` between major sections — never doubled
