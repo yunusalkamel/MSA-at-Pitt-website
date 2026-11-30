@@ -6,6 +6,7 @@ import { Picture } from "@/editor/content";
 
 type Props = {
   photo: string;
+  photoSrcSet?: string;
   photoField: string;
   photoAlt: string;
   focus?: string;
@@ -14,7 +15,7 @@ type Props = {
   note?: ReactNode;
 };
 
-export function PhotoPageHero({ photo, photoField, photoAlt, focus, title, description, note }: Props) {
+export function PhotoPageHero({ photo, photoSrcSet, photoField, photoAlt, focus, title, description, note }: Props) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -23,7 +24,7 @@ export function PhotoPageHero({ photo, photoField, photoAlt, focus, title, descr
   return (
     <PageHero ref={ref} className="photo-page-hero">
       <motion.div className="photo-page-hero-media" style={{ y: reduced ? undefined : offset }}>
-        <Picture fieldId={photoField} src={photo} alt={photoAlt} sizes="100vw"
+        <Picture fieldId={photoField} src={photo} srcSet={photoSrcSet} alt={photoAlt} sizes="100vw"
           width={1280} height={640} loading="eager" decoding="async"
           style={{ objectPosition: focus }} />
       </motion.div>
