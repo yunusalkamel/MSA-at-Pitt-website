@@ -1,3 +1,4 @@
+import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
@@ -10,7 +11,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { communityPhoto } from "@/data/communityPhotos";
 import { ResourceTile } from "@/design/ResourceTile";
 import { motion } from "framer-motion";
-import { BookOpen, Heart, Moon, MessageSquare, Link as LinkIcon, Calendar } from "lucide-react";
+import { BookOpen, Heart, Moon, MessageSquare, Link as LinkIcon } from "lucide-react";
 import { LINKS } from "@/config/links";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
@@ -120,6 +121,12 @@ const Resources = () => {
           <div className="resource-grid grid sm:grid-cols-2 lg:grid-cols-3">
             <CardOrder id="resources" items={[
               {title:resources[0].title, card:resourceCard(resources[0], 0)},
+              {title:"Prayer", card:<CardCopies id="resource-prayer">
+                <ResourceTile label="Prayer" tone="pine" photo="/photos/prayer/jummah-ballroom.webp"
+                  title={<TextField id={mobile ? "Resources_23" : "Resources_26"}>Prayer</TextField>}
+                  body={<TextField id={mobile ? "Resources_24" : "Resources_27"}>Daily times, Jummah and places to pray on campus.</TextField>}
+                  primary={<Link to="/resources/prayer"><TextField id={mobile ? "Resources_25" : "Resources_28"}>Open prayer guide</TextField> →</Link>} />
+              </CardCopies>},
               {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
               {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
               ...resources.slice(1).map((resource,index)=>({title:resource.title,card:resourceCard(resource,index+1)})),
@@ -132,18 +139,18 @@ const Resources = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-10 liquid-glass-hover p-6 md:p-8 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+            className="mt-10 liquid-glass-hover p-5 sm:p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6"
           >
             <div>
               <p className="font-display text-lg font-bold text-foreground mb-1"><TextField id="Resources_43">Stay Connected</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm"><TextField id="Resources_44">Subscribe to the events calendar or browse everything on our Linktree.</TextField></p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2.5 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 lg:shrink-0 [&>a]:min-h-11">
               <LinkField fieldId="Resources_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium text-sm px-4 py-2.5 whitespace-nowrap">
-                <Calendar size={14} /><TextField id="Resources_45"> Google Calendar
+                <GoogleCalendarIcon size={14} /><TextField id="Resources_45"> Google Calendar
               </TextField></LinkField>
               <LinkField fieldId="Resources_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-4 py-2.5 whitespace-nowrap">
-                <Calendar size={14} /><TextField id="Resources_46"> Apple Calendar
+                <AppleCalendarIcon size={14} /><TextField id="Resources_46"> Apple Calendar
               </TextField></LinkField>
               <LinkField fieldId="Resources_destination_6" href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-4 py-2.5 whitespace-nowrap">
                 <LinkIcon size={14} /><TextField id="Resources_47"> Linktree

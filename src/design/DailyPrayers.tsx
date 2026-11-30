@@ -17,7 +17,9 @@ export function PrayerLink() {
       aria-label={minutes == null ? next : `${next} in ${prayerCountdown(minutes)}`}>
       <Moon size={14} aria-hidden="true" />
       <span>{next}</span>
-      {minutes != null && <span className="prayer-nav-time"><span className="hidden md:inline">in </span>{prayerCountdown(minutes)}</span>}
+      {minutes != null && <span className="prayer-nav-time">
+        <span className="prayer-pulse" aria-hidden="true" /><span><span className="hidden lg:inline">in </span>{prayerCountdown(minutes)}</span>
+      </span>}
     </Link>
   );
 }
@@ -44,7 +46,10 @@ export function DailyPrayers({ almanac }: {
             <div key={name} data-next={name === next || undefined}>
               <dt>{name}</dt>
               <dd><span className="prayer-time-value">{time == null ? label : <>{label.slice(0, -2)}<span className="prayer-meridiem">{label.slice(-2)}</span></>}</span>
-                {name === next && <span className="prayer-countdown">{minutes == null ? "Next" : `in ${prayerCountdown(minutes)}`}</span>}
+                {name === next && <span className="prayer-countdown">
+                  {minutes != null && <span className="prayer-pulse" aria-hidden="true" />}
+                  <span>{minutes == null ? "Next" : `in ${prayerCountdown(minutes)}`}</span>
+                </span>}
               </dd>
             </div>
           );

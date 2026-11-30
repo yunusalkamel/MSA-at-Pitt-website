@@ -13,6 +13,7 @@ import Lightbox from "@/components/Lightbox";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { QUERIES, urlFor } from "@/lib/sanity";
 import { useSanityData } from "@/hooks/useSanityData";
+import NotFound from "./NotFound";
 
 interface Photo {
   url: string;
@@ -40,7 +41,7 @@ export default function GalleryAlbumPage() {
     const entry = findAvailable(managed).find(item => item.slug === slug);
     const album: AlbumData | null = entry && {...entry,slug:entry.slug,category:entry.category ?? [],
       eventDate:entry.date,coverImageUrl:entry.image ?? entry.photos?.[0]?.src,photos:(entry.photos ?? []).map(photo=>({url:photo.src,caption:photo.alt}))};
-    return <GalleryAlbum key={slug} album={album} loading={false}/>;
+    return album ? <GalleryAlbum key={slug} album={album} loading={false}/> : <NotFound album />;
   }
   const local = [...communityAlbums, ...fall26Albums].find(a => a.slug === slug);
   return local ? <GalleryAlbum key={slug} album={local} loading={false}/> : <RemoteAlbum key={slug} slug={slug ?? ""}/>;
@@ -48,7 +49,7 @@ export default function GalleryAlbumPage() {
 
 function RemoteAlbum({ slug }: { slug: string }) {
   const { data, loading } = useSanityData<AlbumData>(QUERIES.galleryAlbumBySlug, { slug });
-  return <GalleryAlbum album={data} loading={loading}/>;
+  return data || loading ? <GalleryAlbum album={data} loading={loading}/> : <NotFound album />;
 }
 
 const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: boolean }) => {
@@ -108,7 +109,7 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
           ) : (
             <>
               <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-3">
-                <TextField id="GalleryAlbum_5">{album?.title ?? "Album Not Found"}</TextField>
+                <TextField id="GalleryAlbum_5">{album?.title}</TextField>
               </h1>
               <div className="flex items-center gap-4 flex-wrap">
                 {formatDate(album?.eventDate) && (

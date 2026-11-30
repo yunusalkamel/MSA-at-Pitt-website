@@ -3,49 +3,42 @@ import { SITE_NAME } from "../../shared/brand.js";
 import { PageHero } from "@/components/PageHero";
 import { TextField } from "@/editor/content";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, Home, Calendar, Users } from "lucide-react";
+import { Calendar, Home, Images, Users } from "lucide-react";
 import Layout from "@/components/Layout";
 import patternImg from "@/assets/geometric-tile.svg";
 
-const NotFound = () => {
-  usePageMeta({title: `Page not found | ${SITE_NAME}`, noindex:true});
+export default function NotFound({ album = false }: { album?: boolean }) {
+  usePageMeta({ title: `${album ? "Album" : "Page"} not found | ${SITE_NAME}`, noindex: true });
   return (
-  <Layout>
-    <PageHero className="relative overflow-hidden">
-      <div className="absolute inset-0 gradient-mesh-gold" />
-      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
-      
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="relative z-10 w-full max-w-lg"
-      >
-        <div className="glass-card-strong glass-glow p-8 md:p-12 text-center">
-          <p className="page-hero-kicker font-display text-lg font-bold text-primary"><TextField id="NotFound_1">404</TextField></p>
-          <h1 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3"><TextField id="NotFound_2">Page Not Found</TextField></h1>
-          <p className="text-muted-foreground text-base mb-8 leading-relaxed"><TextField id="NotFound_3">
-            The page you're looking for may have moved or doesn't exist. Let's get you back on track.
-          </TextField></p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/" className="btn-premium text-sm px-6 py-2.5">
-              <Home size={14} /><TextField id="NotFound_4"> Go Home
-            </TextField></Link>
-            <Link to="/events" className="btn-premium-secondary text-sm px-6 py-2.5">
-              <Calendar size={14} /><TextField id="NotFound_5"> Events
-            </TextField></Link>
-            <Link to="/join" className="btn-premium-secondary text-sm px-6 py-2.5">
-              <Users size={14} /><TextField id="NotFound_6"> Join MSA
-            </TextField></Link>
+    <Layout>
+      <PageHero className="error-page overflow-hidden">
+        <div className="absolute inset-0 gradient-mesh-gold pointer-events-none" />
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
+        <div className="error-card glass-card-strong relative">
+          <p className="error-code font-display font-bold text-primary"><TextField id="NotFound_1">404</TextField></p>
+          <h1 className="font-display font-bold text-foreground">
+            {album ? <TextField id="GalleryAlbum_5">Album Not Found</TextField> : <TextField id="NotFound_2">Page Not Found</TextField>}
+          </h1>
+          <p className="error-copy text-muted-foreground">
+            {album ? <TextField id="GalleryAlbum_missing">This album may have moved. Browse the gallery to find event photos.</TextField> : <TextField id="NotFound_3">
+              The page you're looking for may have moved or doesn't exist. Let's get you back on track.
+            </TextField>}
+          </p>
+          <div className="error-actions">
+            {album ? <Link to="/gallery" className="btn-premium">
+              <Images size={16} aria-hidden="true" /><TextField id="GalleryAlbum_4">All Albums</TextField>
+            </Link> : <Link to="/" className="btn-premium">
+              <Home size={16} aria-hidden="true" /><TextField id="NotFound_4">Go Home</TextField>
+            </Link>}
+            <Link to="/events" className="btn-premium-secondary">
+              <Calendar size={16} aria-hidden="true" /><TextField id="NotFound_5">Events</TextField>
+            </Link>
+            <Link to={album ? "/" : "/join"} className="btn-premium-secondary">
+              {album ? <><Home size={16} aria-hidden="true" /><TextField id="NotFound_4">Go Home</TextField></> : <><Users size={16} aria-hidden="true" /><TextField id="NotFound_6">Join MSA</TextField></>}
+            </Link>
           </div>
         </div>
-      </motion.div>
-    </PageHero>
-  </Layout>
+      </PageHero>
+    </Layout>
   );
-};
-
-export default NotFound;
+}

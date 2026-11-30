@@ -58,7 +58,7 @@ const Footer = () => {
           </div>
 
           {/* Center: three nav columns */}
-          <div className="grid grid-cols-3 gap-4 lg:gap-8 items-start">
+          <div className="grid grid-cols-2 min-[520px]:grid-cols-3 gap-4 lg:gap-8 items-start">
 
             {/* Explore — left aligned */}
             <div className="flex flex-col gap-2.5 items-start">
@@ -69,19 +69,19 @@ const Footer = () => {
             </div>
 
             {/* Resources — center aligned */}
-            <div className="flex flex-col gap-2.5 items-center text-center">
+            <div className="flex flex-col gap-2.5 items-start min-[520px]:items-center min-[520px]:text-center">
               <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_9">Campus life</TextField></p>
               {campus.map(({ url: to, title: l }) => (
-                <ContentScope key={to} id={"Footer_10-" + to}><Link key={to} to={to} className="footer-link font-body text-sm text-center whitespace-nowrap"><TextField id="Footer_11">{l}</TextField></Link></ContentScope>
+                <ContentScope key={to} id={"Footer_10-" + to}><Link key={to} to={to} className="footer-link font-body text-sm"><TextField id="Footer_11">{l}</TextField></Link></ContentScope>
               ))}
             </div>
 
             {/* Connect — right aligned */}
-            <div className="flex flex-col gap-2.5 items-end text-right h-full">
-              <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_12">Connect</TextField></p>
+            <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 min-[520px]:col-span-1 min-[520px]:h-full min-[520px]:flex-col min-[520px]:items-end min-[520px]:gap-2.5 min-[520px]:text-right">
+              <p className="w-full font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_12">Connect</TextField></p>
               {connect.map(link => <Link key={link.id} to={link.url} className="footer-link font-body text-sm">{link.title}</Link>)}
               <LinkField fieldId="Footer_email_link" href={`mailto:${LINKS.email}`} className="footer-link font-body text-sm"><TextField id="Footer_13">Email</TextField></LinkField>
-              <div className="flex items-center gap-3 mt-1">
+              <div className="flex items-center gap-1 mt-1 max-lg:[&>a]:size-11 [&>a]:justify-center">
                 <LinkField fieldId="Footer_instagram_link" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-link inline-flex items-center">
                   <Instagram size={17} />
                 </LinkField>
