@@ -87,7 +87,7 @@ const Prayer = () => {
     <Layout names={["Page introduction", "Today’s times", "Jummah Prayer", "On-campus prayer spaces", "Local masajid", "Next steps"]}>
       <PhotoPageHero photo={prayerHeroPhoto + "-1600.jpg"} photoField="prayer-hero-photo"
         photoSrcSet={`${prayerHeroPhoto}-768.jpg 768w, ${prayerHeroPhoto}-1600.jpg 1600w`}
-        photoAlt="Students standing together for prayer outdoors at Pitt" focus="54% 26%"
+        photoAlt="Students standing together for prayer outdoors at Pitt" focus="54% 14%"
         title={<><TextField id="Prayer_3" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_3"]}>Prayer at </TextField><span className="photo-page-hero-accent"><TextField id="Prayer_4" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_4"]}>Pitt</TextField></span></>}
         description={<TextField id="Prayer_5" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_5"]}>Daily times, campus prayer rooms, and Friday prayer.</TextField>}
       />
