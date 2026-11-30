@@ -3,7 +3,7 @@
 const captions = {
   "reflection-room": "Students together in the William Pitt Union Reflection Room",
   "mural-dinner": "Friends over dinner beside a colorful mural",
-  "halaqah-circle": "Students sitting together in a halaqah circle",
+  "halaqa-circle": "Students sitting together in a halaqah circle",
   "campus-lawn": "Students talking on the lawn at Pitt",
   "riverside-friends": "Two friends in MSA sweatshirts by the river",
   "riverside-breakfast": "Students sharing breakfast by the river",
@@ -68,7 +68,7 @@ const focus: Partial<Record<PhotoId, string>> = {
   "fajr-bridge": "57% 39%",
   "fajr-group": "48% 69%",
   "fall-walk": "60% 62%",
-  "halaqah-circle": "55% 72%",
+  "halaqa-circle": "55% 72%",
   "riverside-friends": "65% 50%",
   "riverside-breakfast": "60% 69%",
   "mural-dinner": "60% 77%",
@@ -83,7 +83,7 @@ export function communityPhoto(id: PhotoId) {
 
 export const pillarPhotos = {
   community: ["tea", "friendsgiving-hall"],
-  iman: ["halaqah-circle", "volunteers"],
+  iman: ["halaqa-circle", "volunteers"],
 } satisfies Record<string, PhotoId[]>;
 
 export const campusPrayerPhoto = communityPhoto("lawn-prayer");
@@ -94,12 +94,12 @@ export const daylightWall: PhotoId[] = [
   "river-talk", "students", "hall-conversation", "fajr-group",
   "lawn-friends", "craft-group", "fall-walk", "day-trip",
   "henna", "craft-table", "volunteers", "gathering", "riverside-breakfast",
-  "mural-dinner", "gala-portraits", "halaqah-circle", "grill", "hall-wide",
+  "mural-dinner", "gala-portraits", "halaqa-circle", "grill", "hall-wide",
 ];
 export const eveningWall: PhotoId[] = [
   "riverside-friends", "fall-walk", "mural-dinner", "friendsgiving-table",
   "cookout", "sudan-iftar", "grill", "gala-group",
-  "river-talk", "ballroom", "halaqah-circle", "rink-friends",
+  "river-talk", "ballroom", "halaqa-circle", "rink-friends",
   "banquet", "panel", "flowers", "fajr-group",
   "potluck", "friendsgiving-hall", "fajr-bridge", "riverside-breakfast",
   "campus-lawn", "hall-conversation", "students", "tea", "serving", "henna",
@@ -135,7 +135,7 @@ export const communityAlbums = [
   album("pitt-campus-life", "Around campus", ["general"], ["reflection-room", "campus-lawn", "students", "flowers", "henna", "tea", "fall-walk", "campus-friends", "lawn-prayer", "lawn-friends", "meeting", "gathering"]),
   album("pitt-community-table", "At the community table", ["general"], ["mural-dinner", "potluck", "volunteers", "dinner-friends", "table-friends", "serving", "cookout", "grill"]),
   album("pitt-days-out", "Days out together", ["social", "general"], ["riverside-friends", "river-talk", "river-speaker", "park-day", "day-trip", "lakeshore", "friends-dusk"]),
-  album("pitt-gatherings", "In the audience", ["general"], ["halaqah-circle", "hall-wide", "lecture", "hall-conversation", "hall-friends", "hall-group", "ballroom", "banquet", "panel"]),
+  album("pitt-gatherings", "In the audience", ["general"], ["halaqa-circle", "hall-wide", "lecture", "hall-conversation", "hall-friends", "hall-group", "ballroom", "banquet", "panel"]),
 ];
 
 export function wallCaption(id: PhotoId) {

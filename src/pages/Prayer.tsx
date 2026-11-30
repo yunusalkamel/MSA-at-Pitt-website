@@ -1,6 +1,6 @@
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
-import { LinkField, Picture, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
+import { LinkField, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
 import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Building2, Landmark, ExternalLink, Instagram } from "lucide-react";
@@ -10,12 +10,13 @@ import SectionHeading from "@/components/SectionHeading";
 import ArabicVerse from "@/components/ArabicVerse";
 
 import { DailyPrayers } from "@/design/DailyPrayers";
-import { PageHero } from "@/components/PageHero";
+import { PhotoPageHero } from "@/components/PhotoPageHero";
 import { PhotoSlots } from "@/design/PhotoSlots";
 import { LINKS } from "@/config/links";
-import { campusPrayerPhoto } from "@/data/communityPhotos";
+import { communityPhoto } from "@/data/communityPhotos";
 
 const SolarAlmanac = lazy(() => import("@/design/SolarAlmanac"));
+const prayerHeroPhoto = communityPhoto("fajr-bridge");
 
 // ─── Location data ────────────────────────────────────────────────────────────
 const oharaMap = "https://www.google.com/maps/dir/?api=1&destination=O%27Hara+Student+Center%2C+4024+O%27Hara+Street%2C+Pittsburgh";
@@ -85,19 +86,13 @@ const Prayer = () => {
   const [almanacOpen, setAlmanacOpen] = useState(false);
   return (
     <Layout names={["Page introduction", "Today’s times", "Jummah Prayer", "On-campus prayer spaces", "Local masajid", "Next steps"]}>
-      <PageHero className="prayer-page-hero">
-        <div className="prayer-hero-shell">
-          <div>
-            <h1 className="font-display font-bold text-foreground"><TextField id="Prayer_3" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_3"]}>Prayer at </TextField><span className="prayer-hero-accent"><TextField id="Prayer_4" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_4"]}>Pitt</TextField></span></h1>
-            <p className="text-muted-foreground leading-relaxed"><TextField id="Prayer_5" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_5"]}>Daily times, campus prayer rooms, and Friday prayer.</TextField></p>
-          </div>
-          <Picture fieldId="prayer-hero-photo" className="prayer-hero-image" src={campusPrayerPhoto.src}
-            alt={campusPrayerPhoto.title} sizes="(width < 768px) 90vw, 600px" width={1280} height={854}
-            style={{ objectPosition: campusPrayerPhoto.focus }} loading="eager" decoding="async" />
-        </div>
-      </PageHero>
-      <section className="prayer-start">
-        <div className="site-container prayer-column">
+      <PhotoPageHero photo={prayerHeroPhoto.src} photoField="prayer-hero-photo"
+        photoAlt="Students gathered by the river at Fajr and Breakfast" focus="57% 32%"
+        title={<><TextField id="Prayer_3" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_3"]}>Prayer at </TextField><span className="photo-page-hero-accent"><TextField id="Prayer_4" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_4"]}>Pitt</TextField></span></>}
+        description={<TextField id="Prayer_5" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_5"]}>Daily times, campus prayer rooms, and Friday prayer.</TextField>}
+      />
+      <section className="section-padding main-page-section prayer-start">
+        <div className="main-page-inner">
           <DailyPrayers almanac={{
             open: almanacOpen,
             toggle: () => setAlmanacOpen(open => !open),
@@ -111,10 +106,10 @@ const Prayer = () => {
       <SectionDivider />
 
       {/* ── Jummah Prayer ────────────────────────────────────────── */}
-      <section className="section-padding gradient-section-gold-soft relative overflow-hidden">
+      <section className="section-padding main-page-section gradient-section-gold-soft relative overflow-hidden">
         <div className="absolute inset-0 texture-dots opacity-50 pointer-events-none" />
-        <div className="max-w-5xl mx-auto relative z-10">
-          <ContentScope id="Prayer_19"><SectionHeading title="Jummah Prayer" label="Every Friday" /></ContentScope>
+        <div className="main-page-inner relative z-10">
+          <ContentScope id="Prayer_19"><SectionHeading title="Jummah Prayer" label="Every Friday" center={false} /></ContentScope>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -131,10 +126,10 @@ const Prayer = () => {
                 </LinkField>
                 <p className="text-muted-foreground text-sm mt-2"><TextField id="Prayer_23">Arrive a few minutes early for the khutbah. Check this week’s location before heading over.</TextField></p>
                 <div className="jummah-socials">
-                  <LinkField fieldId="Prayer_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
+                  <LinkField fieldId="Prayer_destination_1" className="jummah-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
                     <Instagram aria-hidden="true" size={15} /> <TextField id="Prayer_25">Instagram Stories</TextField>
                   </LinkField>
-                  <LinkField fieldId="Prayer_destination_2" href={LINKS.whatsappAnnouncements} target="_blank" rel="noopener noreferrer">
+                  <LinkField fieldId="Prayer_destination_2" className="jummah-whatsapp" href={LINKS.whatsappAnnouncements} target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="currentColor">
                       <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.4A8.2 8.2 0 1 1 12 20.2ZM9 7c-.5 0-1.2.7-1.2 1.8 0 1.7 1.6 3.7 3.2 4.9 1.4 1 3.2 1.6 4.2 1.3.9-.3 1.5-1.3 1.5-1.8 0-.2-.2-.3-.4-.4l-1.8-.8c-.3-.1-.5 0-.6.1l-.7.9c-.2.2-.4.2-.7.1a6.2 6.2 0 0 1-3-2.6c-.1-.2 0-.4.1-.5.2-.2.5-.6.5-.8.1-.2 0-.4 0-.6l-.8-1.6C9.2 7 9.1 7 9 7Z" />
                     </svg>
@@ -151,15 +146,15 @@ const Prayer = () => {
       <SectionDivider />
 
       {/* ── On-campus prayer spaces ──────────────────────────────── */}
-      <section className="section-padding relative overflow-hidden">
+      <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 steps-surface" />
         <div className="absolute inset-0 texture-dots opacity-50" />
-        <div className="max-w-4xl mx-auto relative z-10">
-          <div className="flex items-center gap-3 mb-8">
+        <div className="main-page-inner relative z-10">
+          <div className="flex items-center gap-3 mb-4">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Prayer_29">On-Campus Prayer Spaces</TextField></h2>
             <div className="gold-gradient w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">
               <Building2 className="text-primary-foreground" size={18} />
             </div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Prayer_29">On-Campus Prayer Spaces</TextField></h2>
           </div>
 
           <div className="space-y-5">
@@ -202,15 +197,15 @@ const Prayer = () => {
       <SectionDivider />
 
       {/* ── Nearby Masajid ───────────────────────────────────────── */}
-      <section className="section-padding relative overflow-hidden">
+      <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 warm-surface" />
         <div className="absolute inset-0 texture-cross opacity-40" />
-        <div className="max-w-4xl mx-auto relative z-10">
-          <div className="flex items-center gap-3 mb-8">
+        <div className="main-page-inner relative z-10">
+          <div className="flex items-center gap-3 mb-4">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Prayer_35">Nearby Masajid</TextField></h2>
             <div className="bg-secondary w-10 h-10 rounded-xl flex items-center justify-center shadow-sm">
               <Landmark className="text-secondary-foreground" size={18} />
             </div>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Prayer_35">Nearby Masajid</TextField></h2>
           </div>
 
           <div className="space-y-5">

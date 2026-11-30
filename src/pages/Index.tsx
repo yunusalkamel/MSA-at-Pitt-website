@@ -160,7 +160,7 @@ const Index = () => {
           <NextEvent event={featuredOnPhone} />
           {eventsError && sourceEvents.length === 0 && (
             <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Index_27">
-              Events are taking a moment to load. Check </TextField><a href={LINKS.instagram}>@msa.at.pitt</a><TextField id="Index_events_status_suffix"> on Instagram for this week.
+              Events are taking a moment to load. Check </TextField><a href={LINKS.instagram} className="inline-flex items-center gap-1"><Instagram size={13} aria-hidden="true" />@msa.at.pitt</a><TextField id="Index_events_status_suffix"> on Instagram for this week.
             </TextField></div>
           )}
           <div className="md:hidden flex flex-col gap-3">
@@ -274,8 +274,8 @@ const Index = () => {
                 : <p><TextField id="Index_12">Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome, wherever you're starting from.</TextField></p>}
             </div>
             <div className="hero-actions flex">
-              <Link to="/join" className="btn-premium text-base"><TextField id="Index_13">Join the MSA </TextField><ArrowRight size={16} /></Link>
-              <Link to="/events" className="btn-premium-secondary text-base"><TextField id="Index_14">See Upcoming Events</TextField></Link>
+              <Link to="/events" className="btn-premium text-base"><TextField id="Index_14">See upcoming events</TextField><ArrowRight size={16} /></Link>
+              <Link to="/join" className="btn-premium-secondary text-base"><TextField id="Index_13">Get involved</TextField></Link>
             </div>
           </motion.div>
         </motion.div>
@@ -394,9 +394,9 @@ const Index = () => {
             <div className="my-1 py-4 px-6 -mx-8 overflow-visible">
               <span className="font-script text-gradient-gold inline-block" style={{ fontSize: "clamp(3.2rem, 9vw, 6rem)", lineHeight: 1.3, paddingLeft: "0.3em", paddingRight: "0.4em", paddingBottom: "0.15em" }}><TextField id="Index_76">your people?</TextField></span>
             </div>
-            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Join hundreds of students cultivating community and igniting iman at Pitt. There's a place for you here, wherever you are.</TextField></p>
+            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Show up to an event and get to know the MSA at Pitt. Everyone is welcome.</TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-              <Link to="/join" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Get Started </TextField><ArrowRight size={16} /></Link>
+              <Link to="/events" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Find an event </TextField><ArrowRight size={16} /></Link>
               <LinkField fieldId="Index_destination_8" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">
                 <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>

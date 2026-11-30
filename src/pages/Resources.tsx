@@ -86,7 +86,7 @@ const Resources = () => {
   return (
     <Layout names={["Page introduction", "Resource cards", "Get in touch"]}>
       {/* Hero */}
-      <PageHero className="relative text-center overflow-hidden">
+      <PageHero className="resource-page-hero overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
           <div className="absolute inset-0 gradient-mesh-gold" />
@@ -95,7 +95,7 @@ const Resources = () => {
           <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
         </div>
 
-        <div className="relative z-10">
+        <div className="resource-page-copy main-page-inner relative z-10">
           <motion.div initial={false} className="page-hero-kicker">
             <span className="text-base">🤲</span>
           </motion.div>

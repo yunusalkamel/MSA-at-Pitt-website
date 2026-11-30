@@ -19,11 +19,11 @@ const Chaplain = () => {
   return (
   <Layout>
     {/* ── Hero ─────────────────────────────────────────────────── */}
-    <PageHero className="relative text-center overflow-hidden">
+    <PageHero className="resource-page-hero overflow-hidden">
       <div className="absolute inset-0 gradient-mesh-gold" />
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
       <BridgeBar />
-      <div className="relative z-10 max-w-3xl mx-auto">
+      <div className="resource-page-copy main-page-inner relative z-10">
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"><TextField id="Chaplain_2">
           Resources
         </TextField></motion.p>
@@ -33,7 +33,7 @@ const Chaplain = () => {
         <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed"><TextField id="Chaplain_5">
           Spiritual guidance, Islamic counseling, and support for every student at Pitt.
         </TextField></motion.p>
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-6">
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="resource-page-actions">
           <Link to="/resources" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft size={14} /><TextField id="Chaplain_6"> Back to Resources
           </TextField></Link>
@@ -85,7 +85,7 @@ const Chaplain = () => {
                   className="inline-flex items-center gap-2 btn-premium-secondary text-sm px-4 py-2"
                   aria-label="Email Imam Muhammad Patel"
                 >
-                  <Mail size={14} /><TextField id="Chaplain_15"> Email
+                  <Mail size={14} /><TextField id="Chaplain_15"> Email your chaplain
                 </TextField></LinkField>
                 <span
                   className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-body font-semibold text-muted-foreground bg-muted/60 border border-border/50 cursor-default"

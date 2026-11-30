@@ -140,13 +140,13 @@ const FAQ = () => {
   return (
     <Layout names={["Page introduction", "Frequently asked questions", "Find support", "Next steps"]}>
       {/* Hero */}
-      <PageHero className="relative overflow-hidden">
+      <PageHero className="resource-page-hero overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-secondary/5" />
           <BridgeBar />
         </div>
-        <div className="relative z-10 text-center max-w-3xl mx-auto">
+        <div className="resource-page-copy main-page-inner relative z-10">
           <div className="page-hero-kicker" aria-hidden="true" />
           <motion.h1
             initial={{ opacity: 0, y: 28 }}
@@ -163,7 +163,7 @@ const FAQ = () => {
           ><TextField id="FAQ_15">
             We've tried to answer everything. If you don't see your question here, reach out.
           </TextField></motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="resource-page-actions">
             <Link to="/resources" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
               <ArrowLeft size={14} /><TextField id="FAQ_16"> Back to Resources
             </TextField></Link>
