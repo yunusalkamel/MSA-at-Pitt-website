@@ -14,10 +14,9 @@ type Props = {
   summary?: ReactNode;
   detailTitle?: ReactNode;
   hint?: ReactNode;
-  hasOwnPage?: boolean;
 };
 
-export function ResourceTile({ title, label, photo, tone, primary, body, extra, summary, detailTitle, hint, hasOwnPage }: Props) {
+export function ResourceTile({ title, label, photo, tone, primary, body, extra, summary, detailTitle, hint }: Props) {
   const design = useDesign();
   const detailsId = useId();
   const { editing } = useContext(Content);
@@ -27,7 +26,7 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
   const showDetails = always || expanded || hovered;
   return (
     <article className="resource-tile" data-design-card={design.resource} data-design-details={design.resourceDetails} data-tone={tone} data-back={showDetails || undefined}
-      data-linked={hasOwnPage && !editing || undefined} aria-label={label}
+      data-linked={!editing || undefined} aria-label={label}
       onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
       onPointerLeave={() => setHovered(false)}
       onFocusCapture={event => {

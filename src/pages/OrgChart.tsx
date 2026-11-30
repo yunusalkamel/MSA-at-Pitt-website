@@ -20,8 +20,8 @@ import { usePageMeta } from "@/lib/usePageMeta";
  */
 const BoardPage = () => {
   usePageMeta({
-    title: "Board — MSA at Pitt",
-    description: "The 2025–26 MSA at Pitt board. Executive board, committee chairs, and the Community Engagement Council.",
+    title: "Board | MSA at Pitt",
+    description: "Meet the MSA at Pitt board. Executive board, committee chairs, and the Community Engagement Council.",
   });
 
   return (
@@ -44,7 +44,7 @@ const BoardPage = () => {
         </div>
       </PageHero>
 
-      <section className="py-10 px-4 pb-20">
+      <section className="section-padding !pt-6">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="glass-card rounded-2xl p-6 md:p-10">
             <OrgChart />

@@ -9,7 +9,7 @@
   font-style: normal;
 }
 .dark [data-saved-treatment] :is(.text-gradient-gold, .text-gradient-aura) { color: var(--gold-muted); }
-[data-saved-treatment] .section-heading { text-align: left; margin-bottom: var(--space-6); }
+[data-saved-treatment] .section-heading { text-align: left; margin-bottom: var(--space-5); }
 [data-saved-treatment] .section-heading > .eyebrow { display: none; }
 [data-saved-treatment] .section-heading > p { margin-inline: 0; }
 [data-saved-treatment] .eyebrow {

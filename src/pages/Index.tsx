@@ -44,11 +44,11 @@ const FALLBACK = {
   communityBody: null,
   communityPillars: [
     { iconName: "Users", title: "Brotherhood & Sisterhood", description: "Lifelong bonds formed through dedicated brothers' and sisters' programming and shared everyday experiences." },
-    { iconName: "Heart", title: "Community", description: "Iftars, socials, TopGolf, sports — we show up for each other on and off campus." },
+    { iconName: "Heart", title: "Community", description: "We get together on and off campus for iftars, socials, TopGolf, and sports." },
   ],
   imanPillars: [
-    { iconName: "Moon", title: "Faith", description: "Weekly Jummah, halaqas, and Ramadan programming — nurturing your tarbiyyah throughout college." },
-    { iconName: "HandHeart", title: "Service & Da'wah", description: "Outreach, volunteering, and giving back to Pittsburgh — continuing to serve the Ummah beyond graduation." },
+    { iconName: "Moon", title: "Faith", description: "Weekly Jummah, halaqahs, and Ramadan programs help you grow in your faith throughout college." },
+    { iconName: "HandHeart", title: "Service & Da'wah", description: "Serve the Ummah through outreach and volunteering in Pittsburgh during college and after graduation." },
   ],
 };
 
@@ -138,7 +138,7 @@ const Index = () => {
                 <ContentScope id="Index_21"><PortableTextRenderer value={d.communityBody} className="mb-6" /></ContentScope>
               ) : (
                 <>
-                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">MSA at Pitt brings Muslim students together for prayer, halaqas, iftars, sports, and social events throughout the year.</TextField></p>
+                  <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-4"><TextField id="Index_22">The MSA at Pitt brings Muslim students together for prayer, halaqahs, iftars, sports, and social events throughout the year.</TextField></p>
                   <p className="font-dm-sans text-muted-foreground text-base leading-[1.8] mb-6"><TextField id="Index_23">Whether you've been Muslim your whole life, just took your shahada, or are simply curious, you're welcome to attend.</TextField></p>
                 </>
               )}
@@ -156,7 +156,7 @@ const Index = () => {
         <div className="absolute inset-0 gradient-mesh-gold" />
         <div className="absolute inset-0 texture-dots" />
         <div className="site-container relative z-10">
-          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Halaqas, socials, sports, speakers, and more." /></ContentScope>
+          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Halaqahs, socials, sports, speakers, and more." /></ContentScope>
           <NextEvent event={featuredOnPhone} />
           {eventsError && sourceEvents.length === 0 && (
             <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Index_27">
@@ -231,7 +231,7 @@ const Index = () => {
             </div>
             <div className="w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
               <p className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"><TextField id="Index_48">See all events</TextField></p>
-              <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqas, speakers, sisters' events, and more.</TextField></p>
+              <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
               <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>
               <div className="flex gap-3">
                 <LinkField fieldId="Index_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><Calendar size={11} /><TextField id="Index_51"> Google</TextField></LinkField>
@@ -257,7 +257,7 @@ const Index = () => {
             initial={animateIntro && { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="hero-title font-display font-bold tracking-tight"
+            className="hero-title font-display font-semibold tracking-tight"
           >
             <span className="block"><TextField id="Index_8">{heroHeadline}</TextField></span>{" "}
             <span className="hero-title-campus block font-semibold">
@@ -268,7 +268,7 @@ const Index = () => {
             <TextField id="Index_10">{d.heroTagline}</TextField>
           </motion.p>
           <motion.div initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="hero-details">
-            <div className="hero-intro hidden md:block font-dm-sans font-semibold leading-relaxed">
+            <div className="hero-intro hidden md:block font-dm-sans font-medium leading-relaxed">
               {d.heroBody
                 ? <ContentScope id="Index_11"><PortableTextRenderer value={d.heroBody} /></ContentScope>
                 : <p><TextField id="Index_12">Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome, wherever you're starting from.</TextField></p>}
@@ -289,7 +289,7 @@ const Index = () => {
       {/* Stats overlap the foot of the hero on wider screens. */}
       <section data-design-stats={design.stats} className="home-stats relative z-20">
         <motion.div className="glass mx-auto grid grid-cols-3 items-stretch overflow-hidden rounded-3xl">
-          <ContentScope id="Index_15"><StatItem numericValue={d.statEventsPerSemester} suffix="+" label="Events per Semester" sub="halaqas, socials, speakers & more" bordered /></ContentScope>
+          <ContentScope id="Index_15"><StatItem numericValue={d.statEventsPerSemester} suffix="+" label="Events per Semester" sub="halaqahs, socials, speakers & more" bordered /></ContentScope>
           <ContentScope id="Index_16"><StatItem value={String(d.statFoundedYear)} label="Founded at Pitt" sub="community since day one" bordered /></ContentScope>
           <ContentScope id="Index_17"><StatItem numericValue={d.statMemberCount} suffix="+" label="Community Members" sub="and growing every year" /></ContentScope>
         </motion.div>
@@ -312,7 +312,7 @@ const Index = () => {
               Subscribe once to </TextField><span className="text-gradient-gold italic"><TextField id="Index_55">stay in sync.</TextField></span>
             </h2>
             <p className="font-dm-sans text-muted-foreground text-base leading-relaxed max-w-2xl mx-auto mb-7"><TextField id="Index_56">
-              Every halaqah, Jummah, social, and iftar — synced straight to your calendar automatically.
+              Get every halaqah, Jummah, social, and iftar on your calendar automatically.
             </TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <LinkField fieldId="Index_destination_6" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium text-sm md:text-base px-7 py-3.5 w-full sm:w-auto justify-center">
@@ -394,7 +394,7 @@ const Index = () => {
             <div className="my-1 py-4 px-6 -mx-8 overflow-visible">
               <span className="font-script text-gradient-gold inline-block" style={{ fontSize: "clamp(3.2rem, 9vw, 6rem)", lineHeight: 1.3, paddingLeft: "0.3em", paddingRight: "0.4em", paddingBottom: "0.15em" }}><TextField id="Index_76">your people?</TextField></span>
             </div>
-            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Join hundreds of students cultivating community and igniting iman at Pitt. Whatever stage of the journey you're on — there's a place for you here.</TextField></p>
+            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Join hundreds of students cultivating community and igniting iman at Pitt. There's a place for you here, wherever you are.</TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <Link to="/join" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Get Started </TextField><ArrowRight size={16} /></Link>
               <LinkField fieldId="Index_destination_8" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">

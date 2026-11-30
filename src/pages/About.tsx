@@ -16,10 +16,10 @@ import patternImg from "@/assets/geometric-tile.svg";
 
 const communityCards = [
   { icon: PartyPopper, title: "Social & Fun", desc: "Eid Socials, TopGolf outings, iftar gatherings of 150+ people, and dedicated brothers' & sisters' events.", gradient: "from-[#0A5C46] to-[#148066]" },
-  { icon: HeartHandshake, title: "Support & Resources", desc: "Wellness resources, freshman survival tips, revert resources — we've got your back.", gradient: "from-[#14345A] to-[#11233C]" },
+  { icon: HeartHandshake, title: "Support & Resources", desc: "Find wellness resources, tips for freshmen, and guides for new Muslims.", gradient: "from-[#14345A] to-[#11233C]" },
 ];
 const imanCards = [
-  { icon: BookOpen, title: "Faith & Spirituality", desc: "Weekly Jummah, halaqas, Ramadan programming, and collaborations with the Islamic Center of Pittsburgh.", gradient: "from-[var(--gold)] to-[var(--gold-muted)]" },
+  { icon: BookOpen, title: "Faith & Spirituality", desc: "Weekly Jummah, halaqahs, Ramadan programming, and collaborations with the Islamic Center of Pittsburgh.", gradient: "from-[var(--gold)] to-[var(--gold-muted)]" },
   { icon: Globe, title: "Service & Da'wah", desc: "Service projects, volunteering, masjid partnerships, and giving back to Pittsburgh.", gradient: "from-[#8A6212] to-[#148066]" },
 ];
 
@@ -27,8 +27,8 @@ import { communityPhoto, pillarPhotos } from "@/data/communityPhotos";
 const About = () => {
   const { editing } = useContext(Content);
   usePageMeta({
-    title: "About — MSA at Pitt",
-    description: "We host the prayer space, organize the iftars, run the halaqas, and put on the events that fill the year. Founded 1997.",
+    title: "About | MSA at Pitt",
+    description: "We host the prayer space, organize the iftars, run the halaqahs, and put on the events that fill the year. Founded 1997.",
   });
   return (
     <Layout names={["Page introduction", "Our story", "What drives us", "Leadership", "Get involved"]}>
@@ -86,32 +86,22 @@ const About = () => {
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Bismillah + Mission — centered intro */}
-          <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="max-w-3xl mx-auto text-center mb-10">
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="mb-6 flex flex-col items-center gap-2"
+              className="mb-4 flex justify-center"
             >
-              <div className="flex items-center gap-3 w-40">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-primary/35" />
-                <div className="w-1 h-1 rounded-full bg-primary/50" />
-                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-primary/35" />
-              </div>
               <p className="font-arabic text-3xl md:text-4xl text-gradient-gold inline-block pb-2" dir="rtl"><TextField id="About_7">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </TextField></p>
-              <div className="flex items-center gap-3 w-40">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-primary/35" />
-                <div className="w-1 h-1 rounded-full bg-primary/50" />
-                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-primary/35" />
-              </div>
             </motion.div>
 
             <ContentScope id="About_8"><SectionHeading title="Our Mission" /></ContentScope>
             <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed"><TextField id="About_9">
-              MSA at Pitt is the spiritual and social home for Muslim students at the University of Pittsburgh. We host the prayer space, organize the iftars, run the halaqas, and put on the events that fill the year — so faith, friendship, and service feel like the default of college life, not the exception.
+              The MSA at Pitt is the spiritual and social home for Muslim students at the University of Pittsburgh. We host the prayer space, organize the iftars, run the halaqahs, and put on events throughout the year. We make room for faith, friendship, and service in everyday college life.
             </TextField></p>
           </div>
 
@@ -121,7 +111,7 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="grid md:grid-cols-2 gap-12 items-center"
+            className="grid md:grid-cols-2 gap-8 md:gap-10 items-center"
           >
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-br from-primary via-secondary to-primary rounded-3xl opacity-30 group-hover:opacity-45 transition-opacity duration-500 blur-sm" />
@@ -139,16 +129,16 @@ const About = () => {
                 Who We </TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="About_12">Are</TextField></span>
               </h2>
               <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_13">
-                MSA at Pitt is one of the University of Pittsburgh's largest and most active student organizations. We host everything from weekly halaqas and Friday Jummah to TopGolf outings, Eid celebrations, and iftars that fill entire halls.
+                The MSA at Pitt is one of the University of Pittsburgh's largest and most active student organizations. We host everything from weekly halaqahs and Friday Jummah to TopGolf outings, Eid celebrations, and iftars that fill entire halls.
               </TextField></p>
               <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_14">
-                Our events draw hundreds of students each semester — and we mean it when we say <strong>everyone is welcome.</strong>
+                Our events draw hundreds of students each semester, and <strong>everyone is welcome.</strong>
               </TextField></p>
               <div className="relative group mt-6">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-[var(--radius)] opacity-20 group-hover:opacity-35 transition-opacity duration-500 blur-sm" />
                 <div className="relative liquid-glass rounded-[var(--radius)] p-5">
                   <p className="font-display text-foreground font-semibold text-lg italic leading-relaxed"><TextField id="About_15">
-                    "Whether you've been Muslim your whole life, just took your shahada, or you're just curious — you belong here."
+                    "Whether you've been Muslim your whole life, just took your shahada, or you're just curious, you belong here."
                   </TextField></p>
                 </div>
               </div>
@@ -156,7 +146,7 @@ const About = () => {
                 <p className="text-sm text-foreground italic leading-relaxed"><TextField id="About_16">
                   "A man is upon the religion of his best friend, so let one of you look at whom he befriends."
                 </TextField></p>
-                <p className="text-xs text-muted-foreground mt-1"><TextField id="About_17">— Prophet Muhammad ﷺ (Sunan al-Tirmidhi 2378)</TextField></p>
+                <p className="text-xs text-muted-foreground mt-1"><TextField id="About_17">Prophet Muhammad ﷺ (Sunan al-Tirmidhi 2378)</TextField></p>
               </div>
             </motion.div>
           </motion.div>

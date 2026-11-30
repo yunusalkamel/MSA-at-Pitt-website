@@ -1,3 +1,4 @@
+import { formatSiteCopy } from "@/lib/siteCopy";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
@@ -155,7 +156,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
                 {event.shortBlurb && (
                   <p className={`mt-2 text-xs leading-relaxed line-clamp-2
                     ${isFeatured && !isPast ? "text-primary-foreground/70" : isPast ? "text-muted-foreground/55" : "text-muted-foreground"}`}>
-                    {event.shortBlurb}
+                    {formatSiteCopy(event.shortBlurb)}
                   </p>
                 )}
 
@@ -170,7 +171,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
                           : getTagChipClass(tier, isPast)
                         }
                       >
-                        {tag}
+                        {formatSiteCopy(tag)}
                       </span>
                     ))}
                   </div>

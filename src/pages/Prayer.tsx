@@ -1,11 +1,9 @@
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
-import { LinkField } from "@/editor/content";
-import { ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
+import { LinkField, Picture, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
 import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowLeft, MapPin, Building2, Landmark, ExternalLink, Instagram } from "lucide-react";
-import { Link } from "react-router-dom";
+import { MapPin, Building2, Landmark, ExternalLink, Instagram } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionDivider from "@/components/SectionDivider";
 import SectionHeading from "@/components/SectionHeading";
@@ -14,9 +12,8 @@ import ArabicVerse from "@/components/ArabicVerse";
 import { DailyPrayers } from "@/design/DailyPrayers";
 import { PageHero } from "@/components/PageHero";
 import { PhotoSlots } from "@/design/PhotoSlots";
-import BridgeBar from "@/components/BridgeBar";
 import { LINKS } from "@/config/links";
-import patternImg from "@/assets/geometric-tile.svg";
+import { campusPrayerPhoto } from "@/data/communityPhotos";
 
 const SolarAlmanac = lazy(() => import("@/design/SolarAlmanac"));
 
@@ -26,7 +23,7 @@ const wpuMap = "https://www.google.com/maps/search/?api=1&query=William+Pitt+Uni
 const onCampus = [
   {
     name: "WPU Reflection Room",
-    featuredPhoto: 2,
+    featuredPhoto: 0,
     detail: "3rd floor of the William Pitt Union",
     features: [
       "Prayer mats and prayer attire (thobes, abayas, hijabs) provided.",
@@ -40,7 +37,7 @@ const onCampus = [
     featuredPhoto: 1,
     detail: "8th floor, past the bathrooms and behind the double doors",
     features: [
-      "Sometimes locked — you may need to ask staff to unlock it.",
+      "The room is sometimes locked. Ask staff to unlock it if needed.",
       "Private bathrooms with wudu stations adjacent.",
     ],
   },
@@ -53,7 +50,7 @@ const onCampus = [
     ],
   },
   {
-    name: "School of Public Health — Room A721",
+    name: "School of Public Health, Room A721",
     detail: "Floor 7, all the way down the hallway from the elevators and to the left",
     features: ["Has a seat and prayer mat."],
   },
@@ -88,19 +85,19 @@ const Prayer = () => {
   const [almanacOpen, setAlmanacOpen] = useState(false);
   return (
     <Layout names={["Page introduction", "Today’s times", "Jummah Prayer", "On-campus prayer spaces", "Local masajid", "Next steps"]}>
-      <PageHero className="prayer-page-hero relative overflow-hidden text-center">
-        <div className="absolute inset-0 gradient-mesh-gold pointer-events-none" />
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
-        <BridgeBar />
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <p className="page-hero-kicker text-xs uppercase tracking-[0.3em] text-primary font-semibold"><TextField id="Prayer_2" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_2"]}>Resources</TextField></p>
-          <h1 className="font-display font-bold text-foreground"><TextField id="Prayer_3" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_3"]}>Prayer at </TextField><span className="text-gradient-gold"><TextField id="Prayer_4" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_4"]}>Pitt</TextField></span></h1>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto"><TextField id="Prayer_5" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_5"]}>Daily times, campus prayer rooms, and Friday prayer.</TextField></p>
+      <PageHero className="prayer-page-hero">
+        <div className="prayer-hero-shell">
+          <div>
+            <h1 className="font-display font-bold text-foreground"><TextField id="Prayer_3" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_3"]}>Prayer at </TextField><span className="prayer-hero-accent"><TextField id="Prayer_4" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_4"]}>Pitt</TextField></span></h1>
+            <p className="text-muted-foreground leading-relaxed"><TextField id="Prayer_5" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_5"]}>Daily times, campus prayer rooms, and Friday prayer.</TextField></p>
+          </div>
+          <Picture fieldId="prayer-hero-photo" className="prayer-hero-image" src={campusPrayerPhoto.src}
+            alt={campusPrayerPhoto.title} sizes="(width < 768px) 90vw, 600px" width={1280} height={854}
+            style={{ objectPosition: campusPrayerPhoto.focus }} loading="eager" decoding="async" />
         </div>
       </PageHero>
       <section className="prayer-start">
         <div className="site-container prayer-column">
-          <Link to="/resources" className="prayer-back"><ArrowLeft size={14}/><TextField id="prayer-resources-back" fallbackFieldKeys={["/resources/prayer-times/PrayerTimes_6"]}>Back to Resources</TextField></Link>
           <DailyPrayers almanac={{
             open: almanacOpen,
             toggle: () => setAlmanacOpen(open => !open),

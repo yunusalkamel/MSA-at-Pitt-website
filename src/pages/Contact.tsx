@@ -28,7 +28,7 @@ const ImamCard = () => {
   const title = data?.imamTitle || "Spiritual Guidance";
   const bio =
     data?.imamBio ||
-    "For Islamic counseling, naseeha (advice), or personal guidance — our chaplain is available to all students.";
+    "Our chaplain is available to all students for Islamic counseling, naseeha (advice), or personal guidance.";
   const officeHours = data?.imamOfficeHours || LINKS.chaplainOfficeHours;
   const email = data?.imamEmail?.trim() || LINKS.chaplainEmail;
   const booking = data?.imamBookingUrl;
@@ -86,7 +86,7 @@ const ImamCard = () => {
 
 const Contact = () => {
   usePageMeta({
-    title: "Contact — MSA at Pitt",
+    title: "Contact | MSA at Pitt",
     description: "Reach out to MSA at Pitt leadership, our chaplain, or leave anonymous feedback. We read every message.",
   });
 
@@ -125,7 +125,7 @@ const Contact = () => {
             transition={{ delay: 0.35 }}
             className="font-dm-sans text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed"
           ><TextField id="Contact_13">
-            Whether you have a question, need support, or just want to say salam — we're here.
+            We're here if you have a question, need support, or just want to say salam.
           </TextField></motion.p>
         </div>
       </PageHero>
@@ -151,7 +151,7 @@ const Contact = () => {
               <div className="flex-1">
                 <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Contact_14">Say Salam</TextField></h3>
                 <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Contact_15">
-                  For general questions, event info, or anything else — reach out anytime.
+                  Reach out anytime for general questions, event info, or anything else.
                 </TextField></p>
               </div>
               <div className="flex flex-col gap-2 mt-auto">
@@ -207,7 +207,7 @@ const Contact = () => {
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Contact_23"><ArabicVerse
               arabic="ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ"
-              translation="Repel evil with what is better — and you will see one who was your enemy become like a close friend."
+              translation="Repel evil with what is better, and you will see one who was your enemy become like a close friend."
               reference="Quran 41:34"
             /></ContentScope>
           </div>

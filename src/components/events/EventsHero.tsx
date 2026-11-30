@@ -51,7 +51,7 @@ const EventsHero = () => {
           transition={{ delay: 0.25, duration: 0.5 }}
           className="text-lg md:text-xl text-accent-foreground/70 max-w-xl mx-auto leading-relaxed"
         ><TextField id="EventsHero_4">
-          From halaqas to banquets, iftars to socials — find your next moment with the community.
+          See upcoming halaqahs, iftars, socials, and banquets.
         </TextField></motion.p>
       </motion.div>
     </PageHero>

@@ -40,14 +40,14 @@ const resources = [
   {
     icon: Moon, emoji: "🌙", title: "Revert Resources",
     desc: "Just taken your shahada, or exploring Islam? This guide was made with you in mind.",
-    backDesc: "Step-by-step guidance for new Muslims — from learning how to pray, to finding a supportive community, to understanding the basics of Islamic practice.",
+    backDesc: "Step-by-step guidance for new Muslims, from learning how to pray, to finding a supportive community, to understanding the basics of Islamic practice.",
     ctas: [{ label: "Explore", href: "https://revert-resources.carrd.co/", internal: false }],
     gradient: "from-[#14345A] to-[#11233C]",
   },
   {
     icon: MessageSquare, emoji: "💬", title: "Anonymous Suggestions",
-    desc: "Have feedback for the MSA board? Share it anonymously — we genuinely read every response.",
-    backDesc: "Your voice matters. Completely anonymous, no login required. A sisters-only form is also available — responses are read by a trusted sister on the board.",
+    desc: "Have feedback for the MSA board? Share it anonymously. We read every response.",
+    backDesc: "Your voice matters. Completely anonymous, no login required. A trusted sister on the board reads responses from the sisters-only form.",
     ctas: [
       { label: "General Form", href: "https://docs.google.com/forms/d/e/1FAIpQLSf4Mxrk2dXPCS5v9pu0HIAjrc0D7fEoXaAinYgqZ-Qfi_2oig/viewform?usp=sharing", internal: false },
       { label: "Sisters Form", href: "#sisters-form-placeholder", internal: false, secondary: true },
@@ -61,7 +61,7 @@ const FlipCard = ({ resource, index }: { resource: typeof resources[0]; index: n
   const actions=resource.ctas.filter(cta=>!cta.href.startsWith("#")).map(cta=><ContentScope key={cta.label} id={(cta.internal?(mobile?"Resources_4-":"Resources_14-"):(mobile?"Resources_6-":"Resources_16-"))+itemIdentity(cta,cta.label)}>
           {cta.internal?<Link to={cta.href}><TextField id={mobile?"Resources_5":"Resources_15"}>{cta.label}</TextField> →</Link>:<LinkField fieldId={mobile?"Resources_destination_1":"Resources_destination_2"} href={cta.href} target="_blank" rel="noopener noreferrer"><TextField id={mobile?"Resources_7":"Resources_17"}>{cta.label}</TextField> <ExternalLinkMark /></LinkField>}
         </ContentScope>);
-    return <ResourceTile label={resource.title} hasOwnPage={resource.ctas[0].internal}
+    return <ResourceTile label={resource.title}
       title={<TextField id={mobile?"Resources_1":"Resources_8"}>{resource.title}</TextField>}
       summary={<TextField id={mobile ? "Resources_2" : "Resources_9"}>{resource.desc}</TextField>}
       detailTitle={<><span aria-hidden="true"><TextField id="Resources_11">{resource.emoji}</TextField></span> <TextField id="Resources_12">{resource.title}</TextField></>}
@@ -103,7 +103,7 @@ const Resources = () => {
             Resources</TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="Resources_19">{""}</TextField></span>
           </motion.h1>
           <motion.p initial={false} className="font-satoshi text-base md:text-xl text-muted-foreground max-w-2xl mx-auto"><TextField id="Resources_20">
-            Prayer, student guides, wellness support, and ways to get in touch.
+            Student guides, wellness support, and ways to get in touch.
           </TextField></motion.p>
         </div>
       </PageHero>
@@ -120,9 +120,8 @@ const Resources = () => {
           <div className="resource-grid grid sm:grid-cols-2 lg:grid-cols-3">
             <CardOrder id="resources" items={[
               {title:resources[0].title, card:resourceCard(resources[0], 0)},
-              {title:"Prayer", card:<CardCopies id="resource-prayer"><ResourceTile label="Prayer" hasOwnPage title={<TextField id={mobile?"Resources_23":"Resources_26"}>Prayer</TextField>} body={<TextField id={mobile?"Resources_24":"Resources_27"}>Daily times, Jummah and places to pray on campus.</TextField>} photo="/photos/prayer/jummah-ballroom.webp" tone="pine" primary={<Link to="/resources/prayer"><TextField id={mobile?"Resources_25":"Resources_28"}>Open prayer guide</TextField> →</Link>} /></CardCopies>},
-              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" hasOwnPage title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
-              {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" hasOwnPage title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
+              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
+              {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
               ...resources.slice(1).map((resource,index)=>({title:resource.title,card:resourceCard(resource,index+1)})),
             ]} identity={item=>item.title} label={item=>item.title}>{item=>item.card}</CardOrder>
           </div>

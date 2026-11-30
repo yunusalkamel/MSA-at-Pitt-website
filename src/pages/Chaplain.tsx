@@ -65,10 +65,10 @@ const Chaplain = () => {
               </div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-1"><TextField id="Chaplain_10">Imam Muhammad Patel</TextField></h3>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5"><TextField id="Chaplain_11">
-                Born in Blackburn, England to a Gujarati family, Imam Muhammad Patel memorized the Quran at age 15. He completed his Alim program and has led Taraweeh prayers in Rome and Boynton Beach. He specializes in teaching children with learning challenges — bringing patience, warmth, and deep knowledge to every interaction.
+                Born in Blackburn, England to a Gujarati family, Imam Muhammad Patel memorized the Quran at age 15. He completed his Alim program and has led Tarawee prayers in Rome and Boynton Beach. He specializes in teaching children with learning challenges and brings patience, warmth, and deep knowledge to that work.
               </TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-6"><TextField id="Chaplain_12">
-                At MSA at Pitt, Imam Muhammad assists with Jummah, tabling, Islamic counseling, naseeha (advice), halaqahs, and leading prayers. He is a resource for any student seeking guidance — whether related to faith, personal struggles, or navigating college life as a Muslim.
+                At MSA at Pitt, Imam Muhammad assists with Jummah, tabling, Islamic counseling, naseeha (advice), halaqahs, and leading prayers. Students can reach out to him with questions about faith, personal struggles, or college life as a Muslim.
               </TextField></p>
 
               <div className="flex items-start gap-3 rounded-xl bg-primary/[0.06] border border-primary/15 px-4 py-3 mb-5">
@@ -91,7 +91,7 @@ const Chaplain = () => {
                   className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-body font-semibold text-muted-foreground bg-muted/60 border border-border/50 cursor-default"
                   title="Booking link coming soon"
                 >
-                  <ExternalLink size={14} /><TextField id="Chaplain_16"> Book a Meeting — Coming Soon
+                  <ExternalLink size={14} /><TextField id="Chaplain_16"> Book a Meeting (Coming Soon)
                 </TextField></span>
               </div>
             </div>
@@ -112,7 +112,7 @@ const Chaplain = () => {
             { emoji: "🤲", title: "Islamic Counseling", desc: "Personal guidance grounded in Islamic values for any life challenge." },
             { emoji: "📖", title: "Naseeha & Halaqahs", desc: "One-on-one advice and leading weekly Islamic study circles." },
             { emoji: "🕌", title: "Jummah & Prayers", desc: "Leading and coordinating Jummah and daily prayer at MSA events." },
-            { emoji: "🌙", title: "Ramadan Programs", desc: "Taraweeh leadership, iftar coordination, and Ramadan spiritual support." },
+            { emoji: "🌙", title: "Ramadan Programs", desc: "Tarawee leadership, iftar coordination, and Ramadan spiritual support." },
             { emoji: "💬", title: "New Muslims", desc: "Patient support for reverts and those exploring Islam for the first time." },
             { emoji: "📚", title: "Quran & Islamic Education", desc: "Quran recitation guidance and introductory and in-depth Islamic education." },
           ].map((item) => (

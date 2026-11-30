@@ -1,3 +1,4 @@
+import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import { PageHero } from "@/components/PageHero";
@@ -16,12 +17,12 @@ import patternImg from "@/assets/geometric-tile.svg";
 /* ── Data transposed from the MSA Tips for Freshmen Google Doc ── */
 
 const dayToDay = [
-  "Plan your meals into your schedule and actually try to stick to them — it's easy to accidentally skip once classes stack up.",
+  "Plan your meals into your schedule and actually try to stick to them. It's easy to accidentally skip once classes stack up.",
   "Structure your day around your prayers. If you don't build that in from the beginning, it gets a lot harder later.",
   "Try to get 7–8 hours of sleep and keep your schedule consistent. Focus, memory, and mood depend on it more than you think.",
-  "Make friends with at least a couple people in your classes — great for accountability, discussion, and getting notes if you miss a day.",
+  "Make friends with at least a couple people in your classes. You can keep each other on track, talk through the material, and share notes if someone misses class.",
   "The 'teach your friends' study trick works: it helps you identify weak spots while solidifying what you know.",
-  "The tunnel outside of Towers goes to Barco, Posvar, and David Lawrence — often faster than going outside.",
+  "The tunnel outside of Towers goes to Barco, Posvar, and David Lawrence. It's often faster than going outside.",
   "Remember your bus pass goes everywhere! Explore the rest of the city. Many museums are free with a Pitt ID.",
 ];
 
@@ -30,14 +31,14 @@ const dorms = [
   "Discuss guests, noise, cleanliness, and fridge/storage upfront.",
   "Navigate bathroom and wudu concerns respectfully.",
   "Best dorms for private bathrooms (helpful for wudu): Bruce, Sutherland, Irvis. If you're in a communal bathroom, a portable bidet works well.",
-  "Towers, Quad dorms, and Nordenberg are centrally located — great for getting around by bus or on foot.",
+  "Towers, Quad dorms, and Nordenberg are centrally located, so it's easy to get around by bus or on foot.",
 ];
 
 const halalFood = {
   onCampus: [
     { name: "The Eatery", note: "All fresh beef and chicken breast are halal. Saffron: only chicken guaranteed halal. Food Truck: chicken tenders halal." },
     { name: "The Perch", note: "All fresh beef only." },
-    { name: "On-campus restaurants", note: "PA Tacos, True Burger, Pom and Honey, Delicatessen, Laynes, Chik'n (watch bacon in loaded fries), Prince of India, Omar's Halal Grill, Pizza Romano (chicken, salami, pepperoni — not beef)." },
+    { name: "On-campus restaurants", note: "PA Tacos, True Burger, Pom and Honey, Delicatessen, Laynes, Chik'n (watch bacon in loaded fries), Prince of India, Omar's Halal Grill, Pizza Romano (chicken, salami, pepperoni, excluding beef)." },
   ],
   nearby: [
     "Shah's Halal Food (South O)", "Frenchies Deli + Market (South O)", "Pitt Halal Bros (South O)",
@@ -45,10 +46,10 @@ const halalFood = {
     "Sultan Bey (by ICP)", "Aria Persian Cuisine & Turkish Grille",
   ],
   farther: [
-    "Salem's Market — Strip District (halal butcher + full grocery)", "Pasha — Shadyside", "Choolaah — Shadyside",
-    "Alihan's — Shadyside", "Uptown Kitchen — Downtown", "Mad Chicken — Downtown",
-    "98k Chicken — Squirrel Hill", "Kabab King", "Kabab n Curry", "Afghan Kabab House (by AIC)",
-    "Kavsar — Uzbek, Mt. Washington", "Lahore Spice — Pakistani",
+    "Salem's Market (Strip District, halal butcher and grocery)", "Pasha (Shadyside)", "Choolaah (Shadyside)",
+    "Alihan's (Shadyside)", "Uptown Kitchen (Downtown)", "Mad Chicken (Downtown)",
+    "98k Chicken (Squirrel Hill)", "Kabab King", "Kabab n Curry", "Afghan Kabab House (by AIC)",
+    "Kavsar (Uzbek, Mt. Washington)", "Lahore Spice (Pakistani)",
   ],
   desserts: ["Mango Mango", "Treats and Beans (on campus)", "Shibam Yemeni Coffee (by ICP)"],
 };
@@ -57,7 +58,7 @@ const ramadanTips = [
   "Look up the expected start date early and map out when your midterms and major deadlines fall.",
   "If something lands in the last 10 nights or Eid, email your professor ahead of time.",
   "Stock your dorm with easy suhoor foods: dates, oats, eggs, peanut butter, yogurt.",
-  "MSA typically organizes community Iftars throughout the month — show up for at least a few.",
+  "MSA typically organizes community Iftars throughout the month. Come to a few if you can.",
   "Be honest with yourself about energy levels. Don't overschedule and don't skip sleep.",
   "Hydrate aggressively between Iftar and Suhoor.",
   "When registering for classes in a Ramadan semester, try to avoid scheduling near Iftar time.",
@@ -66,15 +67,15 @@ const ramadanTips = [
 const networking = [
   "\"Networking\" just means connecting with individuals. Genuine curiosity is an easy way to win people over.",
   "Go to office hours! Professors usually want to get to know you.",
-  "Always have an updated resume at hand — trying to edit while applying leads to procrastination.",
+  "Always have an updated resume at hand. Trying to edit while applying leads to procrastination.",
   "Take printed resume copies to career fairs.",
   "Make an intention for professors to remember your name. Sit in the front of your classes.",
   "Apply as early as August and September for internships and research.",
-  "Don't pick and choose for internships — apply for any and everything.",
+  "Apply broadly for internships.",
 ];
 
 const socialLife = [
-  "Try to make friends in each section of your life — dorms, classes, clubs. You can find your people in any of these.",
+  "Try to make friends in your dorm, classes, and clubs. You can find your people in any of these.",
   "Individual friends outside of a group are extremely valuable, especially in the first semester.",
   "Asking someone about a homework question or to study together is a great way to transition from a class friend to a real friend.",
   "Keep your muslim brothers and sisters close. Surround yourself with good company.",
@@ -82,9 +83,9 @@ const socialLife = [
 
 const commuters = {
   parking: [
-    "Panther Hollow Parking Lot — $6 (fills up 9–12, need to reserve via Pitt Park app)",
-    "Soldiers and Sailors — $8–12", "Posvar Garage — $9",
-    "Schenley Park — Free but ~20+ minute walk",
+    "Panther Hollow Parking Lot: $6 (fills up 9–12, need to reserve via Pitt Park app)",
+    "Soldiers and Sailors: $8–12", "Posvar Garage: $9",
+    "Schenley Park: free, about a 20-minute walk or more",
   ],
   microwaves: ["Commuter lounge", "6th floor WPU", "9th floor WPU", "Honors Floor Cathy", "Benedum 403"],
 };
@@ -92,8 +93,8 @@ const commuters = {
 const sports = [
   "Men's Soccer @ Cost Center or Dome, 8–9 PM to 10–11 PM on Fridays",
   "Men's Pickup Basketball @ Pitt Rec Center, 6–8 PM on Fridays",
-  "Download the IM Leagues app and create a team — soccer, flag football, basketball, esports, volleyball, cricket, pickleball, and more.",
-  "Only a once-a-week commitment. Ask around if you don't have a team — people are always willing to play.",
+  "Download the IM Leagues app and create a team for soccer, flag football, basketball, esports, volleyball, cricket, pickleball, and more.",
+  "Only a once-a-week commitment. Ask around if you don't have a team. People are always willing to play.",
 ];
 
 function topicId(title: string) {
@@ -163,16 +164,12 @@ const NewToPitt = () => {
           <Link to="/resources/prayer" className="inline-flex items-center gap-2 text-sm text-primary font-semibold hover:underline"><TextField id="NewToPitt_10">
             🕌 Prayer Times &amp; Spaces </TextField><ArrowRight size={13} />
           </Link>
-          <span className="hidden sm:block text-border">·</span>
-          <LinkField fieldId="NewToPitt_destination_1" href="https://docs.google.com/document/d/1sWSKZ-PfdgzmSeO_IcZIlhZtkpinHK4esdQSStORKNQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"><TextField id="NewToPitt_11">
-            📄 Google Doc </TextField><ArrowRight size={13} />
-          </LinkField>
         </motion.div>
       </div>
     </PageHero>
 
     {/* Content */}
-    <section className="section-padding !pt-10 md:!pt-14 relative overflow-hidden">
+    <section className="section-padding !pt-6 md:!pt-8 relative overflow-hidden">
       <div className="absolute inset-0 steps-surface" />
       <div className="absolute inset-0 texture-dots opacity-50" />
       
@@ -185,6 +182,13 @@ const NewToPitt = () => {
             ))}
           </nav>
         </details>
+        <p className="text-sm text-muted-foreground">
+          These tips come from the MSA at Pitt’s{" "}
+          <LinkField fieldId="NewToPitt_destination_1" href="https://docs.google.com/document/d/1sWSKZ-PfdgzmSeO_IcZIlhZtkpinHK4esdQSStORKNQ/edit?usp=sharing"
+            target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">
+            <TextField id="NewToPitt_11">Tips for Freshmen Google Doc</TextField> <ExternalLinkMark />
+          </LinkField>.
+        </p>
         <ContentScope id="NewToPitt_12"><Section icon={BookOpen} title="General Day-to-Day Tips">
           <ContentScope id="NewToPitt_13"><Bullets items={dayToDay} /></ContentScope>
         </Section></ContentScope>
@@ -224,7 +228,7 @@ const NewToPitt = () => {
             <p className="text-sm text-foreground italic leading-relaxed"><TextField id="NewToPitt_30">
               "A man is upon the religion of his best friend, so let one of you look at whom he befriends."
             </TextField></p>
-            <p className="text-xs text-muted-foreground mt-1"><TextField id="NewToPitt_31">— Prophet Muhammad ﷺ (Sunan al-Tirmidhi 2378)</TextField></p>
+            <p className="text-xs text-muted-foreground mt-1"><TextField id="NewToPitt_31">Prophet Muhammad ﷺ (Sunan al-Tirmidhi 2378)</TextField></p>
           </div>
         </Section></ContentScope>
 

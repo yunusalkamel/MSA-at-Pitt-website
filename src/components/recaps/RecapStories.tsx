@@ -12,7 +12,7 @@ import "./recaps.css";
 const RecapViewer = lazy(() => import("./RecapViewer"));
 const seenKey = "msa-seen-recaps-v1";
 const filters = [
-  { value: "all", label: "All" },
+  { value: "all", label: "All recaps" },
   { value: "brothers", label: "Brothers" },
   { value: "sisters", label: "Sisters" },
 ] as const;
@@ -153,19 +153,18 @@ function NextRecapEvent() {
 export function GalleryStories() {
   const [selected, setFilter] = useState<Filter>("all");
   const { stories } = useStories();
-  const filter = selected === "all" || stories.filter(item => item.audience === selected).length >= 2 ? selected : "all";
+  const availableFilters = filters.filter(({ value }) => value === "all" || stories.filter(item => item.audience === value).length >= 2);
+  const filter = availableFilters.some(({ value }) => value === selected) ? selected : "all";
   const visible = filter === "all" ? stories : stories.filter(item => item.audience === filter);
   const story = useRecapViewer(visible, stories);
   return (
     <section className="gallery-stories site-container" aria-label="Event recaps">
-      <div className="recap-filters" role="group" aria-label="Filter recaps">
-        {filters.map(({ value, label }) => {
-          const count = value === "all" ? stories.length : stories.filter(item => item.audience === value).length;
-          if (value !== "all" && count < 2) return null;
-          return <button key={value} type="button" aria-pressed={filter === value}
-            onClick={() => setFilter(value)}>{label} <span>{count}</span></button>;
-        })}
-      </div>
+      {availableFilters.length > 1 && <div className="recap-filters" role="group" aria-label="Filter recaps">
+        {availableFilters.map(({ value, label }) => (
+          <button key={value} type="button" aria-pressed={filter === value}
+            onClick={() => setFilter(value)}>{label}</button>
+        ))}
+      </div>}
       <Bubbles stories={visible} seen={story.seen} onOpen={story.open} />
       <div className="recap-timeline">
         {filter === "all" && <NextRecapEvent />}

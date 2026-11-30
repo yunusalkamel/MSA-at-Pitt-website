@@ -1,7 +1,8 @@
 import React from "react";
+import { formatSiteCopy } from "./siteCopy";
+export { cleanPunctuation } from "./siteCopy";
 
 const URL_REGEX = /(https?:\/\/[^\s<>"']+)/g;
-export const cleanPunctuation = (text: string) => text.replace(/\s*—\s*/g, ", ");
 function safeUrl(value: string) {
   try { const url = new URL(value); return /^https?:$/.test(url.protocol) ? url.href : undefined; }
   catch { return undefined; }
@@ -14,7 +15,7 @@ function plain(text: string, key: string) {
   return text.split(URL_REGEX).map((part,index)=> {
     const clean = part.replace(/[),.;]+$/, "");
     const url = safeUrl(clean);
-    return url ? <React.Fragment key={key+index}>{anchor(url,clean,key+index)}{part.slice(clean.length)}</React.Fragment> : cleanPunctuation(part);
+    return url ? <React.Fragment key={key+index}>{anchor(url,clean,key+index)}{part.slice(clean.length)}</React.Fragment> : formatSiteCopy(part);
   });
 }
 /** Preserve calendar text and every safe link, without rendering source HTML. */
@@ -29,7 +30,7 @@ export function linkifyText(text: string): React.ReactNode {
     if (element.tagName === "BR") return <br key={key}/>;
     const children = Array.from(node.childNodes).map((child,index)=>render(child,key+"-"+index));
     const url = element.tagName === "A" ? safeUrl(element.getAttribute("href") || "") : undefined;
-    if (url) return anchor(url,cleanPunctuation(element.textContent || url),key);
+    if (url) return anchor(url,formatSiteCopy(element.textContent || url),key);
     if (["STRONG", "B"].includes(element.tagName)) return <strong key={key}>{children}</strong>;
     if (["EM", "I"].includes(element.tagName)) return <em key={key}>{children}</em>;
     return <React.Fragment key={key}>{children}{["DIV","P","LI"].includes(element.tagName) && <br/>}</React.Fragment>;

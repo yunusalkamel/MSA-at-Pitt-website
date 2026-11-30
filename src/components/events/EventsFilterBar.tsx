@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { CATEGORY_CONTENT_TAGS, AUDIENCE_TAGS } from "@/data/events";
 import type { MSAEvent } from "@/data/events";
+import { formatSiteCopy } from "@/lib/siteCopy";
 
 interface Props {
   selected: string[];
@@ -22,6 +23,7 @@ const FilterBtn = ({
 }) => (
   <button
     onClick={onClick}
+    aria-pressed={isActive}
     className={`min-h-9 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 border
       ${isActive
         ? "gold-gradient text-primary-foreground border-transparent shadow-sm"
@@ -30,7 +32,7 @@ const FilterBtn = ({
         : "bg-transparent border-border/60 text-muted-foreground hover:border-border hover:text-foreground"
       }`}
   >
-    {tag}
+    {formatSiteCopy(tag)}
   </button>
 );
 

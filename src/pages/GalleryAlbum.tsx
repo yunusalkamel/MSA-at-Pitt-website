@@ -56,7 +56,7 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   usePageMeta({
-    title: album ? `${album.title} — Gallery` : "Gallery — MSA at Pitt",
+    title: album ? `${album.title} | Gallery` : "Gallery | MSA at Pitt",
     description: album ? `Photos from ${album.title}` : "",
   });
 
@@ -150,7 +150,7 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
             <div className="text-center py-24">
               <Images size={40} className="text-muted-foreground/30 mx-auto mb-4" />
               <p className="font-body text-muted-foreground"><TextField id="GalleryAlbum_9">
-                No photos yet — check back soon.
+                No photos yet. Check back soon.
               </TextField></p>
             </div>
           )}
