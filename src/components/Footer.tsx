@@ -4,7 +4,7 @@ import { visualKey } from "@/editor/visual-model";
 import { clarityConsentKey, consentGiven, consentKey, getOptInRequirement, productionPublic, subscribeOptInRequirement } from "@/lib/analyticsPolicy";
 import { LinkField, ContentScope, Picture, TextField, Content } from "@/editor/content";
 import { Link } from "react-router-dom";
-import { Instagram, Facebook } from "lucide-react";
+import { Instagram, Facebook, Linkedin } from "lucide-react";
 import KhatamOverlay from "@/components/KhatamOverlay";
 import BridgeBar from "@/components/BridgeBar";
 import { LINKS } from "@/config/links";
@@ -82,12 +82,15 @@ const Footer = () => {
               <p className="w-full font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_12">Connect</TextField></p>
               {connect.map(link => <Link key={link.id} to={link.url} className="footer-link font-body text-sm">{link.title}</Link>)}
               <LinkField fieldId="Footer_email_link" href={`mailto:${LINKS.email}`} className="footer-link font-body text-sm"><TextField id="Footer_13">Email</TextField></LinkField>
-              <div className="flex items-center gap-1 mt-1 max-lg:[&>a]:size-11 [&>a]:justify-center">
+              <div className="flex flex-wrap items-center gap-1 mt-1 min-[520px]:justify-end max-lg:[&>a]:size-11 [&>a]:justify-center">
                 <LinkField fieldId="Footer_instagram_link" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-link inline-flex items-center">
                   <Instagram size={17} />
                 </LinkField>
                 <LinkField fieldId="Footer_facebook_link" href={LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="footer-link inline-flex items-center">
                   <Facebook size={17} />
+                </LinkField>
+                <LinkField fieldId="Footer_linkedin_link" href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer-link inline-flex items-center">
+                  <Linkedin size={17} />
                 </LinkField>
                 <LinkField fieldId="Footer_whatsapp_link" href={LINKS.whatsappAnnouncements} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="footer-link inline-flex items-center">
                   <WhatsAppIcon size={17} />
