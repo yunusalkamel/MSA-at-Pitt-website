@@ -89,7 +89,7 @@ const Chaplain = () => {
                 </TextField></LinkField>
                 <span
                   className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-body font-semibold text-muted-foreground bg-muted/60 border border-border/50 cursor-default"
-                  title="Booking link coming soon"
+                  title="Booking link coming soon" data-audit-booking-placeholder=""
                 >
                   <ExternalLink size={14} /><TextField id="Chaplain_16"> Book a Meeting (Coming Soon)
                 </TextField></span>
@@ -107,7 +107,7 @@ const Chaplain = () => {
       <div className="absolute inset-0 texture-dots opacity-40 pointer-events-none" />
       <div className="max-w-5xl mx-auto relative z-10">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6"><TextField id="Chaplain_17">How Imam Muhammad Can Help</TextField></h2>
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 audit-chaplain-services">
           {[
             { emoji: "🤲", title: "Islamic Counseling", desc: "Personal guidance grounded in Islamic values for any life challenge." },
             { emoji: "📖", title: "Naseeha & Halaqahs", desc: "One-on-one advice and leading weekly Islamic study circles." },

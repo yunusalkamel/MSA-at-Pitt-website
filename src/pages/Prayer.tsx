@@ -128,7 +128,7 @@ const Prayer = () => {
       <section className="section-padding main-page-section gradient-section-gold-soft relative overflow-hidden">
         <div className="absolute inset-0 texture-dots opacity-50 pointer-events-none" />
         <div className="main-page-inner relative z-10">
-          <ContentScope id="Prayer_19"><SectionHeading title="Jummah Prayer" label="Every Friday" center={false} /></ContentScope>
+          <ContentScope id="Prayer_19"><SectionHeading title="Jummah Prayer" label="Every Friday" center={false} className="audit-jummah-heading" /></ContentScope>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

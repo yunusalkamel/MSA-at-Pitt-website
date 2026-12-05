@@ -1,4 +1,5 @@
 import { TextField } from "@/editor/content";
+import { useAuditChange } from "@/design/audit-state";
 import { motion } from "framer-motion";
 
 interface SectionHeadingProps {
@@ -10,9 +11,10 @@ interface SectionHeadingProps {
 }
 
 const SectionHeading = ({ label, title, subtitle, center = true, className = "" }: SectionHeadingProps) => {
+  const quiet = useAuditChange("quiet-motion");
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={quiet ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45 }}

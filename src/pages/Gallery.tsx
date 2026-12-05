@@ -95,8 +95,8 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
           height={560}
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="audit-gallery-shade absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+      <div className="audit-gallery-hover-shade absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
       <div className="absolute bottom-0 left-0 right-0 p-3 md:p-7 z-10">
         <h3 className="font-display text-base md:text-2xl font-bold text-white mb-1 drop-shadow-lg leading-tight">
@@ -106,7 +106,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
           {album.photoCount ? `${album.photoCount} ${album.photoCount === 1 ? "photo" : "photos"}` : ""}
           {album.audience && <> · <TextField id="Gallery_3">{album.audience}</TextField></>}
         </p>
-        <span className="hidden md:inline-flex items-center gap-2 gold-gradient text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300">
+        <span className="audit-album-pill hidden md:inline-flex items-center gap-2 gold-gradient text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300">
           <Eye size={14} />
           {album.slug ? "View Album" : "View Photos"}
         </span>
@@ -201,7 +201,7 @@ const Gallery = () => {
           <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
         </motion.div>
         <motion.div className="relative z-10 max-w-3xl mx-auto" style={{ opacity: contentOpacity }}>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-body text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"><TextField id="Gallery_7">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="audit-gallery-eyebrow font-body text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"><TextField id="Gallery_7">
             Memories
           </TextField></motion.p>
           <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="font-display text-5xl md:text-7xl font-bold text-accent-foreground mb-4 leading-[1.05] px-2"><TextField id="Gallery_8">

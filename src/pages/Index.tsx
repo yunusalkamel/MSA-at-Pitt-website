@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import { SITE_NAME } from "../../shared/brand.js";
 import { useDesign } from "@/design/useDesign";
@@ -10,8 +11,8 @@ import { LinkField, TextField, Picture, ContentScope, itemIdentity, CardCopies, 
 import { Link, useNavigate } from "react-router-dom";
 import { eventDetailsPath, resolveEventAction } from "@/components/events/resolveEventAction";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Heart, Users, Moon, HandHeart, Instagram, type LucideIcon } from "lucide-react";
-import { useMemo } from "react";
+import { ArrowRight, MapPin, Heart, Users, Moon, HandHeart, Instagram, type LucideIcon } from "lucide-react";
+import { useMemo, useRef } from "react";
 import Layout from "@/components/Layout";
 import { usePageMeta } from "@/lib/usePageMeta";
 import SectionHeading from "@/components/SectionHeading";
@@ -71,18 +72,23 @@ function dateBadgeClass(event: { isSignature?: boolean; featured?: boolean; cate
 const StatItem = ({ value, numericValue, suffix, label, sub, bordered }: {
   value?: string; numericValue?: number; suffix?: string; label: string; sub: string; bordered?: boolean;
 }) => {
+  const simpleStats = useAuditChange("home-stats");
   const { count, ref } = useCountUp(numericValue ?? 0, 1600);
-  const display = value ?? (numericValue !== undefined ? `${count}${suffix ?? ""}` : "");
+  const display = value ?? (numericValue !== undefined ? `${simpleStats ? numericValue : count}${suffix ?? ""}` : "");
   return (
     <div ref={ref} className={`text-center px-2 md:px-5 py-3.5 md:py-3 flex flex-col items-center gap-0.5 ${bordered ? "border-r border-border/30" : ""}`}>
       <p className="eyebrow text-ink/50 dark:text-white/40 mb-0.5"><TextField id="Index_1">{label}</TextField></p>
       <p className="font-mono font-bold text-gradient-gold leading-none text-2xl md:text-4xl lg:text-5xl pb-1"><TextField id="Index_2">{display}</TextField></p>
-      <p className="font-body text-muted-foreground text-[10px] leading-tight mt-0.5"><TextField id="Index_3">{sub}</TextField></p>
+      {(!simpleStats || !/community since|growing every year/i.test(sub)) && <p className="font-body text-muted-foreground text-[10px] leading-tight mt-0.5"><TextField id="Index_3">{sub}</TextField></p>}
     </div>
   );
 };
 
 const Index = () => {
+  const storyAudit = useAuditChange("home-story-copy");
+  const cardAudit = useAuditChange("home-event-cards");
+  const copyPillars = useAuditChange("home-pillar-copy");
+  const carousel = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   usePageMeta({
     title: SITE_NAME,
@@ -134,7 +140,10 @@ const Index = () => {
             <motion.div initial={animateIntro && { opacity: 0, x: 24 }} whileInView={animateIntro ? { opacity: 1, x: 0 } : undefined} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
               <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Our Story</TextField></p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{d.communityHeadline}</TextField></h2>
-              {d.communityBody ? (
+              {storyAudit ? <div className="font-dm-sans text-muted-foreground text-base leading-relaxed mb-6 space-y-3">
+                <p>Muslim students at Pitt come together for prayer, halaqahs, iftars, sports and social events.</p>
+                <p>Everyone is welcome.</p>
+              </div> : d.communityBody ? (
                 <ContentScope id="Index_21"><PortableTextRenderer value={d.communityBody} className="mb-6" /></ContentScope>
               ) : (
                 <>
@@ -172,29 +181,33 @@ const Index = () => {
               const { month, day } = formatEventMonthDay(event.startDate);
               return (
                 <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><Link to={eventDetailsPath(event.id)} className="glass-card p-4 flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                  <div className={`${dateBadgeClass(event)} w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0`}>
+                  <div className={`${dateBadgeClass(event)} audit-home-date w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0`}>
                     <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80"><TextField id="Index_29">{month}</TextField></span>
                     <span className="font-display text-xl font-bold leading-none"><TextField id="Index_30">{day}</TextField></span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-display font-bold text-base text-foreground leading-tight truncate"><TextField id="Index_31">{event.title}</TextField></h3>
                     <p className="font-satoshi text-muted-foreground text-xs mt-0.5"><TextField id="Index_32">{event.timeLabel}</TextField></p>
-                    <p className="font-satoshi text-muted-foreground text-xs">📍 <TextField id="Index_33">{event.location}</TextField></p>
+                    <p className="font-satoshi text-muted-foreground text-xs">{cardAudit ? <MapPin size={13} className="inline mr-1" aria-hidden="true"/> : "📍 "}<TextField id="Index_33">{event.location}</TextField></p>
                   </div>
                   <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
                 </Link></ContentScope>
               );
             })}
             <Link to="/events" className="btn-premium w-full justify-center mt-1"><TextField id="Index_34">View all events </TextField><ArrowRight size={14} /></Link>
-            <div className="flex justify-center gap-5 mt-1">
+            <div className="flex justify-center gap-5 mt-1 audit-duplicate-calendar">
               <LinkField fieldId="Index_destination_1" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_35"> Google Calendar</TextField></LinkField>
               <LinkField fieldId="Index_destination_2" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_36"> Apple Calendar</TextField></LinkField>
             </div>
           </div>
           <div className="hidden md:flex gap-4 items-stretch">
-            <div className="flex-1 min-w-0" style={{ maskImage: "linear-gradient(to right, black 75%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, black 75%, transparent 100%)" }}>
-              <div className="overflow-x-auto pb-3 h-full" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(242,171,35,.25) transparent" }}>
-                <div className="flex gap-4 min-w-max pr-2">
+            <div className="flex-1 min-w-0 audit-carousel" style={{ maskImage: "linear-gradient(to right, black 75%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, black 75%, transparent 100%)" }}>
+              {cardAudit && <div className="flex gap-2 justify-end mb-2">
+                <button className="audit-carousel-arrow" type="button" aria-label="Previous events" onClick={()=>carousel.current?.scrollBy({left:-carousel.current.clientWidth,behavior:"smooth"})}>←</button>
+                <button className="audit-carousel-arrow" type="button" aria-label="Next events" onClick={()=>carousel.current?.scrollBy({left:carousel.current.clientWidth,behavior:"smooth"})}>→</button>
+              </div>}
+              <div ref={carousel} className="overflow-x-auto pb-3 h-full audit-carousel-scroll" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(242,171,35,.25) transparent" }}>
+                <div className="flex gap-4 min-w-max pr-2 audit-carousel-track">
                   {eventsLoading && !eventsError && upcomingScrollEvents.length === 0 ? (
                     <div className="w-72 glass-card p-6 flex flex-col items-center justify-center min-h-[220px]">
                       <div className="w-7 h-7 rounded-full border-2 border-primary border-t-transparent animate-spin mb-3" />
@@ -209,9 +222,9 @@ const Index = () => {
                     const { month, day } = formatEventMonthDay(event.startDate);
                     const action = resolveEventAction(event);
                     return (
-                      <ContentScope key={event.id} id={"Index_40-" + itemIdentity(event, event.id)}><div key={event.id} className="w-72 flex-shrink-0 glass-card p-6 flex flex-col">
+                      <ContentScope key={event.id} id={"Index_40-" + itemIdentity(event, event.id)}><div key={event.id} className="w-72 flex-shrink-0 glass-card p-6 flex flex-col audit-event-card">
                         <div className="flex items-start gap-4 mb-4">
-                          <div className={`${dateBadgeClass(event)} w-14 h-14 rounded-xl flex flex-col items-center justify-center flex-shrink-0 shadow-md`}>
+                          <div className={`${dateBadgeClass(event)} audit-home-date w-14 h-14 rounded-xl flex flex-col items-center justify-center flex-shrink-0 shadow-md`}>
                             <span className="text-[10px] font-semibold opacity-80 uppercase tracking-wide"><TextField id="Index_41">{month}</TextField></span>
                             <span className="font-display text-2xl font-bold leading-none"><TextField id="Index_42">{day}</TextField></span>
                           </div>
@@ -220,7 +233,7 @@ const Index = () => {
                             <p className="font-satoshi text-muted-foreground text-sm mt-0.5"><TextField id="Index_44">{event.timeLabel}</TextField></p>
                           </div>
                         </div>
-                        <p className="font-satoshi text-muted-foreground text-sm mb-1.5">📍 <TextField id="Index_45">{event.location}</TextField></p>
+                        <p className="font-satoshi text-muted-foreground text-sm mb-1.5">{cardAudit ? <MapPin size={14} className="inline mr-1" aria-hidden="true"/> : "📍 "}<TextField id="Index_45">{event.location}</TextField></p>
                         <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5 flex-1"><TextField id="Index_46">{event.shortBlurb}</TextField></p>
                         <LinkField fieldId="Index_destination_3" fixedDestination href={action.href} target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}
                           onClick={click=>{if (!click.defaultPrevented && !action.external && action.href && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault();navigate(action.href);}}} className="btn-premium text-sm px-5 py-2 self-start"><TextField id="Index_47">{action.label} </TextField><ArrowRight size={13} /></LinkField>
@@ -234,7 +247,7 @@ const Index = () => {
               <p className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"><TextField id="Index_48">See all events</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
               <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>
-              <div className="flex gap-3">
+              <div className="flex gap-3 audit-duplicate-calendar">
                 <LinkField fieldId="Index_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_51"> Google</TextField></LinkField>
                 <span className="text-border">·</span>
                 <LinkField fieldId="Index_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_52"> Apple</TextField></LinkField>
@@ -308,7 +321,7 @@ const Index = () => {
         <div className="absolute inset-0 gradient-section-emerald-soft" />
         <div className="max-w-4xl mx-auto px-4 relative z-10">
           <div className="liquid-glass-strong rounded-3xl p-6 md:p-10 text-center ring-1 ring-jannah-mid/20 shadow-[0_4px_40px_rgba(20,128,102,0.12)]">
-            <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-3"><TextField id="Index_53">Never miss an event</TextField></p>
+            <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-3 audit-calendar-eyebrow"><TextField id="Index_53">Never miss an event</TextField></p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-3"><TextField id="Index_54">
               Subscribe once to </TextField><span className="text-gradient-gold italic"><TextField id="Index_55">stay in sync.</TextField></span>
             </h2>
@@ -357,13 +370,13 @@ const Index = () => {
                   {pillars.map((pillar: any, i:number) => {
                     const Icon = ICON_MAP[pillar.iconName] ?? Users;
                     return (
-                      <CardCopies key={pillar.title} id={"Index_71-" + itemIdentity(pillar, pillar.title)}><motion.div key={pillar.title} variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }} className="glass-card-hover p-6 md:p-8">
+                      <CardCopies key={pillar.title} id={"Index_71-" + itemIdentity(pillar, pillar.title)}><motion.div key={pillar.title} variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }} className="glass-card-hover p-6 md:p-8 audit-focus-card">
                         <Picture fieldId="pillar-photo" src={communityPhoto(pillarPhotos[pillars === d.imanPillars ? "iman" : "community"][Math.min(i, 1)]).src} alt="" className="community-card-photo" loading="lazy" width={460} height={250}/>
                         <div className="gold-gradient w-11 h-11 rounded-xl flex items-center justify-center mb-5 shadow-sm">
                           <Icon className="text-primary-foreground" size={20} />
                         </div>
                         <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Index_72">{pillar.title}</TextField></h3>
-                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Index_73">{pillar.description}</TextField></p>
+                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed">{copyPillars && /brotherhood|sisterhood/i.test(pillar.title) ? "Brothers’ and sisters’ socials, sports, study sessions and outings throughout the semester." : <TextField id="Index_73">{pillar.description}</TextField>}</p>
                       </motion.div></CardCopies>
                     );
                   })}
@@ -390,15 +403,15 @@ const Index = () => {
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-            <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_74">Get Involved</TextField></p>
+            <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4 audit-cta-extra"><TextField id="Index_74">Get Involved</TextField></p>
             <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight"><TextField id="Index_75">Ready to find</TextField></h2>
-            <div className="my-1 py-4 px-6 -mx-8 overflow-visible">
+            <div className="my-1 py-4 px-6 -mx-8 overflow-visible audit-cta-extra">
               <span className="font-script text-gradient-gold inline-block" style={{ fontSize: "clamp(3.2rem, 9vw, 6rem)", lineHeight: 1.3, paddingLeft: "0.3em", paddingRight: "0.4em", paddingBottom: "0.15em" }}><TextField id="Index_76">your people?</TextField></span>
             </div>
             <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Show up to an event and get to know the MSA at Pitt. Everyone is welcome.</TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <Link to="/events" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Find an event </TextField><ArrowRight size={16} /></Link>
-              <LinkField fieldId="Index_destination_8" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">
+              <LinkField fieldId="Index_destination_8" data-audit-cta-secondary="" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">
                 <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>
             </div>

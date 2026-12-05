@@ -1,9 +1,10 @@
+import { auditPreviewAvailable } from "@/design/audit-state";
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
 const PROJECT_ID = "rwdbbktc";
 declare const __SITE_DATASET__: "production" | "preview";
-export const sanityDataset = typeof __SITE_DATASET__ === "undefined" ? "production" : __SITE_DATASET__;
+export const sanityDataset = auditPreviewAvailable() || typeof __SITE_DATASET__ === "undefined" ? "production" : __SITE_DATASET__;
 
 // These public GROQ reads need only the CDN HTTP API. Writes use the server SDK.
 export async function fetchSanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {

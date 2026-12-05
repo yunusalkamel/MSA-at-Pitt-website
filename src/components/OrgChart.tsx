@@ -49,7 +49,7 @@ const Node = ({ spec, large = false }: { spec: NodeSpec; large?: boolean }) => s
       large ? "min-w-[200px]" : "min-w-[148px]"
     }`}
   >
-    <div className={`px-3 py-2 ${headerClasses[spec.color]} font-body font-semibold text-[12px] leading-tight border-b border-border/30 truncate`}>
+    <div className={`audit-board-role px-3 py-2 ${headerClasses[spec.color]} font-body font-semibold text-[12px] leading-tight border-b border-border/30 truncate`}>
       <TextField id="OrgChart_1">{spec.role}</TextField>
     </div>
     <div className="px-3 py-2 min-h-[34px] flex items-center">

@@ -39,7 +39,7 @@ const ImamCard = () => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: 0.1 }}
-      className="glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
+      className="audit-contact-card glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
     >
       <div className="w-12 h-12 rounded-xl bg-secondary/15 flex items-center justify-center flex-shrink-0">
         <BookOpen size={22} className="text-secondary" />
@@ -70,7 +70,7 @@ const ImamCard = () => {
         )}
           <LinkField fieldId="contact-booking"
             href={booking || undefined}
-            fallback={<span className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-body font-semibold text-sm text-muted-foreground bg-muted/60 border border-border/50 cursor-default"><TextField id="Contact_8">
+            fallback={<span data-audit-booking-placeholder="" className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-body font-semibold text-sm text-muted-foreground bg-muted/60 border border-border/50 cursor-default"><TextField id="Contact_8">
             Booking link coming soon
           </TextField></span>}
             target="_blank"
@@ -143,7 +143,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
-              className="glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
+              className="audit-contact-card glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/15 flex items-center justify-center flex-shrink-0">
                 <Mail size={22} className="text-primary" />
@@ -174,7 +174,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: 0.2 }}
-              className="glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
+              className="audit-contact-card glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
             >
               <div className="w-12 h-12 rounded-xl bg-primary/15 flex items-center justify-center flex-shrink-0">
                 <MessageSquare size={22} className="text-primary" />
