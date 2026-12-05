@@ -1,7 +1,7 @@
-import { useContext } from "react";
+import { useContext, useSyncExternalStore } from "react";
 import { footerInvolved, footerCampus } from "@/data/siteMenus";
 import { visualKey } from "@/editor/visual-model";
-import { clarityConsentKey, consentGiven, consentKey, productionPublic } from "@/lib/analyticsPolicy";
+import { clarityConsentKey, consentGiven, consentKey, getOptInRequirement, productionPublic, subscribeOptInRequirement } from "@/lib/analyticsPolicy";
 import { LinkField, ContentScope, Picture, TextField, Content } from "@/editor/content";
 import { Link } from "react-router-dom";
 import { Instagram, Facebook } from "lucide-react";
@@ -16,6 +16,7 @@ const WhatsAppIcon = ({ size = 20 }: { size?: number }) => (
 );
 
 const Footer = () => {
+  const optInRequirement = useSyncExternalStore(subscribeOptInRequirement, getOptInRequirement);
   const menus = useContext(Content).fields[visualKey.menus];
   const links = menus?.kind === "menus" ? menus.footer : undefined;
   const involved = links?.filter(link => link.group === "involved") ?? footerInvolved;
@@ -136,7 +137,7 @@ const Footer = () => {
           </p>
         </div>
 
-        <details className="text-center text-sm mb-4"><summary>Analytics preferences</summary>
+        {productionPublic && optInRequirement !== null && <details className="text-center text-sm mb-4"><summary>Analytics preferences</summary>
           {productionPublic && <button onClick={()=>{
             const enabled=consentGiven();
             localStorage.setItem(consentKey,enabled?"no":"yes");
@@ -149,7 +150,7 @@ const Footer = () => {
             if(enabled) window.clarity?.("consentv2",{analytics_Storage:"denied",ad_Storage:"denied"});
             location.reload();
           }}>{consentGiven(clarityConsentKey)?"Turn off session recordings":"Allow session recordings"}</button>}
-        </details>
+        </details>}
         {/* ── Copyright ── */}
         <p className="text-center font-body text-xs" style={{ color: "rgba(255,255,255,.22)" }}>
           © <TextField id="Footer_21">{copyrightYears}</TextField><TextField id="Footer_22"> Muslim Student Association at the University of Pittsburgh

@@ -10,9 +10,25 @@ export const productionPublic = import.meta.env.PROD && isPublicSiteOrigin(locat
   !new URLSearchParams(location.search).has("code") &&
   !/(?:access_token|error_description)=/.test(location.hash);
 
+let optInRequired: boolean | null = null;
+const preferenceListeners = new Set<() => void>();
+
+export function getOptInRequirement() { return optInRequired; }
+export function setOptInRequirement(required: boolean) {
+  if (required === optInRequired) return;
+  optInRequired = required;
+  preferenceListeners.forEach(listener => listener());
+}
+export function subscribeOptInRequirement(listener: () => void) {
+  preferenceListeners.add(listener);
+  return () => { preferenceListeners.delete(listener); };
+}
+
 export function consentGiven(key = consentKey) {
-  try { return localStorage.getItem(key) === "yes"; }
-  catch { return false; }
+  try {
+    const preference = localStorage.getItem(key);
+    return preference === "yes" || (preference === null && optInRequired === false);
+  } catch { return false; }
 }
 
 export function clarityPage(url: URL | Location) {

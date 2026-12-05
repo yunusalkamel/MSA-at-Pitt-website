@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { productionPublic } from "@/lib/analyticsPolicy";
+import { productionPublic, setOptInRequirement } from "@/lib/analyticsPolicy";
 
 const PublicAnalytics = lazy(() => import("./PublicAnalytics"));
-const defaults = {enabled:false,clarity:false,vercel:false,speed:false};
+const defaults = {enabled:false,clarity:false,vercel:false,speed:false,optInRequired:true};
 
 export default function AnalyticsGate() {
   const [settings,setSettings] = useState<typeof defaults>();
@@ -12,8 +12,12 @@ export default function AnalyticsGate() {
     const start = () => {
       if (!live) return;
       fetch("/api/reports").then(response => response.ok ? response.json() : defaults)
-        .then(value => { if (live) setSettings(value); })
-        .catch(() => { if (live) setSettings(defaults); });
+        .catch(() => defaults)
+        .then(value => {
+          if (!live) return;
+          setOptInRequirement(value.optInRequired !== false);
+          setSettings(value);
+        });
     };
     // Wait until the public page has rendered before requesting provider settings.
     const timer = window.setTimeout(() => {

@@ -1,4 +1,5 @@
 import { isPublicSiteOrigin } from "@/config/site";
+import { consentGiven } from "./analyticsPolicy";
 import { safePage } from "../../shared/traffic.js";
 let page: string | null = null,
   previous: string | null = null,
@@ -12,7 +13,7 @@ function send(event: string, eventKey?: string) {
     !page ||
     (document.visibilityState !== "visible" && event!=="page_exit" && event!=="reading_time") ||
     page !== measuredPath(location.pathname) ||
-    localStorage.getItem("msa-analytics") !== "yes"
+    !consentGiven()
   )
     return;
   const now = Date.now(),
@@ -127,7 +128,7 @@ function sendWithKey(event: string, id: string) {
 }
 export function trackStory(event: "story_open" | "story_complete", slug: string) {
   if (!import.meta.env.PROD || import.meta.env.VITE_OPTIONAL_ANALYTICS !== "true" ||
-      !isPublicSiteOrigin(location.origin) || localStorage.getItem("msa-analytics") !== "yes") return;
+      !isPublicSiteOrigin(location.origin) || !consentGiven()) return;
   visit(location.pathname);
   sendWithKey(event, slug);
 }
