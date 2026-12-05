@@ -104,7 +104,7 @@ function click(e: MouseEvent) {
     anchor.dataset.analyticsAction ||
     (/^(?:chat\.)?whatsapp\.com$|^wa\.me$/.test(host)
       ? "whatsapp_click"
-      : /^(?:www\.)?(instagram|facebook)\.com$/.test(host)
+      : /^(?:www\.)?(instagram|facebook|linkedin)\.com$/.test(host)
         ? "social_link_click"
         : /calendar\.google\.com|^webcal/.test(host)
           ? "calendar_click"
