@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
@@ -111,7 +112,7 @@ const Section = ({ icon: Icon, title, children, photo, delay = 0 }: {
     viewport={{ once: true, margin: "-40px" }}
     transition={{ duration: 0.45, delay }}
     id={topicId(title)}
-    className="scroll-mt-24 liquid-glass-hover p-4 md:p-8 rounded-2xl"
+    className="scroll-mt-24 liquid-glass-hover p-4 md:p-8 rounded-2xl audit-guide-section"
   >
     <div className="flex items-center gap-3 mb-4">
       <div className="gold-gradient w-10 h-10 rounded-xl flex items-center justify-center shadow-sm flex-shrink-0">
@@ -137,6 +138,7 @@ const Bullets = ({ items }: { items: string[] }) => (
 
 /* ── Page ── */
 const NewToPitt = () => {
+  const guideAudit = useAuditChange("guide-layout");
   usePageMeta({title: `New to Pitt | ${SITE_NAME}`});
   return (
   <Layout>
@@ -174,7 +176,7 @@ const NewToPitt = () => {
       <div className="absolute inset-0 texture-dots opacity-50" />
       
       <div className="max-w-4xl mx-auto relative z-10 space-y-4 md:space-y-6">
-        <details className="md:hidden rounded-xl border border-border px-4">
+        <details open={guideAudit ? true : undefined} className={guideAudit ? "audit-guide-topics rounded-xl border border-border px-4" : "md:hidden rounded-xl border border-border px-4"}>
           <summary className="cursor-pointer py-3 text-sm font-semibold">Jump to a topic</summary>
           <nav aria-label="Student guide topics" className="grid grid-cols-2 pb-2 text-sm">
             {["General Day-to-Day Tips", "Roommates & Dorms", "Halal Food", "Ramadan Tips", "Networking & Professional Growth", "Social Life & Community", "Commuters", "Sports & Recreation"].map(title => (

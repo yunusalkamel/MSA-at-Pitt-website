@@ -117,7 +117,7 @@ const Resources = () => {
         <div className="absolute bottom-1/4 left-0 w-80 h-80 rounded-full bg-secondary/[0.05] blur-[90px] pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          <div className="max-md:sr-only"><ContentScope id="Resources_21"><SectionHeading title="Your Resources" label="Everything You Need" /></ContentScope></div>
+          <div className="max-md:sr-only audit-resources-heading"><ContentScope id="Resources_21"><SectionHeading title="Your Resources" label="Everything You Need" /></ContentScope></div>
           <div className="resource-grid grid sm:grid-cols-2 lg:grid-cols-3">
             <CardOrder id="resources" items={[
               {title:resources[0].title, card:resourceCard(resources[0], 0)},

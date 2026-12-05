@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import { Picture, TextField, itemIdentity, ContentScope, Content } from "@/editor/content";
 import { motion, useMotionValue, useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, useContext } from "react";
@@ -102,6 +103,7 @@ const PartnerTile = ({ partner }: { partner: Partner }) => (
 );
 
 const PartnerLogos = () => {
+  const accessible = useAuditChange("home-partners");
   const partners = usePartners();
   const loop = [...partners, ...partners];
   const x = useMotionValue(0);
@@ -121,11 +123,11 @@ const PartnerLogos = () => {
     observer.observe(innerRef.current);
     measure();
     return () => observer.disconnect();
-  }, [partners.length]);
+  }, [partners.length, accessible]);
   const dragStartMotionX = useRef(0);
 
   useAnimationFrame((_, delta) => {
-    if (!visible || reducedMotion || isDragging.current || !innerRef.current) return;
+    if (accessible || !visible || reducedMotion || isDragging.current || !innerRef.current) return;
     const halfWidth = halfWidthRef.current;
     if (!halfWidth) return;
     let next = x.get() - (delta * SCROLL_SPEED) / 1000;
@@ -203,7 +205,7 @@ const PartnerLogos = () => {
       el.removeEventListener("touchend", onTouchEnd);
       el.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [x]);
+  }, [x, accessible]);
 
   return (
     <section className="py-10 md:py-14 overflow-hidden relative">
@@ -216,7 +218,11 @@ const PartnerLogos = () => {
         </TextField></p>
       </div>
 
-      <div
+      {accessible ? <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <div className="overflow-x-auto flex items-center gap-9 py-4" aria-label="Community partner links" tabIndex={0}>
+          {partners.map((p,i)=><ContentScope key={p.shortName} id={"PartnerLogos_7-" + itemIdentity(p, `${p.shortName}-${i}`)}><PartnerTile partner={p}/></ContentScope>)}
+        </div>
+      </div> : <div
         ref={containerRef}
         className="relative cursor-grab active:cursor-grabbing"
         style={{
@@ -246,7 +252,7 @@ const PartnerLogos = () => {
             <ContentScope key={`${p.shortName}-${i}`} id={"PartnerLogos_7-" + itemIdentity(p, `${p.shortName}-${i}`)}><PartnerTile key={`${p.shortName}-${i}`} partner={p} /></ContentScope>
           ))}
         </motion.div>
-      </div>
+      </div>}
     </section>
   );
 };

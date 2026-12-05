@@ -1,0 +1,95 @@
+.audit-preview-root { display: contents; }
+.audit-review { position:fixed; bottom:16px; right:16px; z-index:1000; color:#edf1f5; font:14px/1.4 system-ui,sans-serif; width:min(370px,calc(100vw - 32px)); pointer-events:none; }
+.audit-review button,.audit-review select,.audit-review input { pointer-events:auto; }
+.audit-review-launch,.audit-review-panel { pointer-events:auto; background:#162331; color:#f6f5ee; border:1px solid #d3bb79; box-shadow:0 6px 24px #0004; border-radius:12px; }
+.audit-review-launch { display:block; margin-left:auto; padding:11px 17px; font-weight:650; }
+.audit-review-panel { margin-bottom:10px; overflow:hidden; display:flex; flex-direction:column; max-height:min(73dvh,700px); }
+.audit-review-panel header{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid #ffffff20;}
+.audit-review-panel header strong{font-size:16px}.audit-review-panel header small{display:block;color:#d8c79e;font-size:12px}.audit-review-panel header button{font-size:25px;padding:0 6px}
+.audit-review-actions{display:flex;gap:6px;padding:10px 12px}.audit-review-actions button{flex:1;font-size:12px;font-weight:600;border:1px solid #ffffff3d;border-radius:6px;padding:7px 4px;background:#ffffff0a}
+.audit-page-select{display:flex;align-items:center;gap:10px;padding:0 12px 8px}.audit-page-select select{flex:1;background:#243647;border:1px solid #ffffff3d;border-radius:5px;padding:7px}
+.audit-show-all{padding:4px 12px 10px;font-size:12px;display:flex;gap:6px;align-items:center}
+.audit-review-list{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 10px;min-height:0}
+.audit-review-list h2{font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d8c79e;padding:9px 0 5px;position:sticky;top:0;background:#162331}
+.audit-review-option{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff16;padding:9px 0;cursor:pointer}
+.audit-review-option strong{font-size:13px}.audit-review-option small{display:block;font-size:11px;line-height:1.35;color:#c0cbd6;margin-top:2px}
+.audit-review-option input{appearance:none;flex:none;width:36px;height:21px;border-radius:20px;border:1px solid #8896a5;background:#647184;cursor:pointer;display:grid;align-items:center;padding:3px}
+.audit-review-option input:before{content:"";width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.audit-review-option input:checked{background:#a78632;border-color:#efdca9}.audit-review-option input:checked:before{justify-self:end}
+.audit-review :focus-visible{outline:2px solid #f2d68c;outline-offset:2px}
+
+/* Each treatment is keyed independently. Nothing applies without the preview attribute. */
+[data-audit-nav-contrast] .nav-pill::before,
+[data-audit-nav-contrast] .glass.nav-resources-menu { background-color:#f8f3eab8; }
+[data-audit-nav-contrast] .nav-pill a:not([aria-current]):not([class*="btn-"]):not([class*="text-jannah-mid"]) { color:#253544; }
+.dark [data-audit-nav-contrast] .nav-pill::before,
+.dark [data-audit-nav-contrast] .glass.nav-resources-menu { background-color:#152737bd; }
+.dark [data-audit-nav-contrast] .nav-pill a:not([aria-current]):not([class*="btn-"]):not([class*="text-jannah-mid"]) { color:#e8eaf0; }
+[data-audit-gold-contrast]:is([data-audit-page="/join"],[data-audit-page="/contact"]) .page-hero h1 .text-gradient-gold { background:none; -webkit-text-fill-color:currentColor; color:#80601a; }
+.dark [data-audit-gold-contrast]:is([data-audit-page="/join"],[data-audit-page="/contact"]) .page-hero h1 .text-gradient-gold { color:#e0c276; }
+[data-audit-utility-heroes]:is([data-audit-page="/resources"],[data-audit-page="/resources/new-to-pitt"],[data-audit-page="/resources/chaplain"],[data-audit-page="/resources/faq"],[data-audit-page="/board"],[data-audit-page="/join"],[data-audit-page="/contact"]) .page-hero .page-hero-kicker { display:none; }
+[data-audit-utility-heroes]:is([data-audit-page="/resources"],[data-audit-page="/resources/new-to-pitt"],[data-audit-page="/resources/chaplain"],[data-audit-page="/resources/faq"],[data-audit-page="/board"],[data-audit-page="/join"],[data-audit-page="/contact"]) .page-hero > :is(.gradient-mesh-gold,.gradient-mesh-warm), 
+[data-audit-utility-heroes] .resource-page-hero > .absolute > [class*="bg-gradient-to-"] { opacity:.3; }
+[data-audit-quiet-motion] main > :not([data-saved-section="hero"]) :is(.section-heading,.audit-focus-card,.audit-guide-section,.audit-contact-card,.prayer-card),
+[data-audit-quiet-motion] main :is(.section-padding,.section-padding-sm):not(.page-hero):not(:has(.hero-words)) > div > div[style*="opacity"]:not([class*="absolute"]):not([class*="fixed"]) { opacity:1!important;transform:none!important; }
+[data-audit-quiet-motion] .page-hero:not(.photo-page-hero) :is(h1,p)[style*="opacity"] { opacity:1!important;transform:none!important; }
+[data-audit-home-event-cards] .audit-carousel { mask-image:none!important;-webkit-mask-image:none!important; }
+[data-audit-home-event-cards] .audit-carousel-scroll { scroll-snap-type:x mandatory;height:auto; }
+[data-audit-home-event-cards] .audit-carousel-track { min-width:0;width:100%;padding-right:0; }
+[data-audit-home-event-cards] .audit-event-card { flex-basis:calc((100% - 1rem)/2);width:auto;scroll-snap-align:start;min-width:0; }
+@media(min-width:1300px){[data-audit-home-event-cards] .audit-event-card{flex-basis:calc((100% - 2rem)/3);padding:1rem}}
+[data-audit-home-event-cards] .audit-event-card :is(.w-14,.w-11) > span:last-child,
+[data-audit-home-event-cards] .audit-home-date > span:last-child {font-family:var(--font-body,system-ui),sans-serif;font-variant-numeric:tabular-nums;}
+.audit-carousel-arrow {border:1px solid hsl(var(--border));border-radius:8px;min-width:36px;min-height:36px;color:hsl(var(--foreground));background:hsl(var(--card));}
+[data-audit-home-calendar-cta] :is(.audit-duplicate-calendar,.audit-calendar-eyebrow) {display:none;}
+[data-audit-home-pillar-cards] .audit-focus-card,
+[data-audit-about-cards] .audit-about-focus .glass-card-hover { background:transparent;box-shadow:none;border:0;padding:0;backdrop-filter:none; }
+[data-audit-home-pillar-cards] .audit-focus-card > .gold-gradient,
+[data-audit-about-cards] .audit-about-focus .community-card-photo + div,
+[data-audit-about-cards] .audit-about-focus .section-heading > .eyebrow {display:none;}
+[data-audit-home-pillar-cards] .audit-focus-card .community-card-photo,
+[data-audit-about-cards] .audit-about-focus .community-card-photo {margin-bottom:14px;}
+[data-audit-home-cta] :is(.audit-cta-extra,[data-audit-cta-secondary]) {display:none!important}
+[data-audit-home-cta] [data-saved-section="get-involved"] h2 {font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.25}
+[data-audit-about-quote] .audit-about-quote {display:none}
+[data-audit-events-card-framing][data-audit-page="/events"] main :is(.glass-card-strong,.liquid-glass-hover,.glass-card) {box-shadow:none;background:hsl(var(--card) / .68);border:1px solid hsl(var(--border) / .75);backdrop-filter:none;}
+[data-audit-prayer-labels] .audit-jummah-heading .eyebrow,
+[data-audit-prayer-labels][data-audit-page="/resources/prayer"] main h2 + :is(.gold-gradient,.bg-secondary) {display:none;}
+[data-audit-prayer-cards] .prayer-card {border:1px solid hsl(var(--border) / .75);background:hsl(var(--card) / .68);box-shadow:none;backdrop-filter:none; }
+[data-audit-prayer-cards] .prayer-card:hover {box-shadow:none;transform:none}
+[data-audit-resources-heading] .audit-resources-heading {display:none;}
+@media(min-width:768px){
+  [data-audit-resources-details] .resource-tile[data-back] h3 {transform:none;}
+  [data-audit-resources-details] .resource-tile .tile-detail {position:static;opacity:1;visibility:visible;transform:none;margin-top:.45rem;}
+  [data-audit-resources-details] .resource-tile .tile-description {display:block;-webkit-line-clamp:unset;overflow:visible;}
+  [data-audit-resources-details] .resource-tile{min-height:19rem;height:auto;}
+  [data-audit-resources-details] .resource-tile[data-back]::after{opacity:0;}
+  [data-audit-resources-details] .resource-tile::before{background:linear-gradient(to bottom,transparent 0%,#0c20244d 22%,#0a2024df 56%,#091a1ef7 100%);}
+}
+[data-audit-guide-layout] .audit-guide-section{background:none;box-shadow:none;backdrop-filter:none;border:0;border-top:1px solid hsl(var(--border));border-radius:0;padding:1.5rem 0;}
+[data-audit-guide-layout] .audit-guide-section > div:first-child > .gold-gradient{display:none;}
+[data-audit-guide-layout] .audit-guide-section p,[data-audit-guide-layout] .audit-guide-section li{font-size:.95rem;line-height:1.65;}
+[data-audit-guide-layout] .audit-guide-topics{background:hsl(var(--card) / .7);}
+@media(min-width:768px){[data-audit-guide-layout] .audit-guide-topics nav{grid-template-columns:repeat(3,minmax(0,1fr));}}
+[data-audit-chaplain-booking] [data-audit-booking-placeholder]{display:none;}
+[data-audit-chaplain-services] .audit-chaplain-services{grid-template-columns:1fr;gap:0;}
+@media(min-width:768px){[data-audit-chaplain-services] .audit-chaplain-services{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;}}
+[data-audit-chaplain-services] .audit-chaplain-services > .liquid-glass-hover,
+[data-audit-chaplain-services] .audit-chaplain-services .liquid-glass-hover {background:none;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;padding:1rem 0;backdrop-filter:none;}
+[data-audit-chaplain-services] .audit-chaplain-services .liquid-glass-hover > span:first-child{display:none;}
+[data-audit-chaplain-services] .audit-chaplain-services .liquid-glass-hover > p{font-size:.9rem;}
+[data-audit-board-colors] .audit-board-role{background:#e8ecee;color:#233c4e;white-space:normal;overflow:visible;text-overflow:clip;}
+[data-audit-board-colors] :is([data-node-id="president"],[data-node-id="secretary"],[data-node-id="ext-vp"],[data-node-id="int-vp"],[data-node-id="biz-mgr"]) .audit-board-role{background:#e8dcb9;color:#5b4514;}
+.dark [data-audit-board-colors] .audit-board-role{background:#2c3c4a;color:#e4edf4;}
+.dark [data-audit-board-colors] :is([data-node-id="president"],[data-node-id="secretary"],[data-node-id="ext-vp"],[data-node-id="int-vp"],[data-node-id="biz-mgr"]) .audit-board-role{background:#594b2e;color:#f0dc9c;}
+[data-audit-board-colors] [data-node-id] p{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;}
+[data-audit-board-colors][data-audit-page="/board"] main > div .glass-card {box-shadow:none;background:transparent;border:0;}
+[data-audit-gallery-labels] :is(.audit-album-pill,.audit-gallery-eyebrow){display:none!important;}
+[data-audit-gallery-overlays] .audit-gallery-shade{background:linear-gradient(to top,rgba(0,0,0,.83) 0%,rgba(0,0,0,.42) 24%,transparent 58%);}
+[data-audit-gallery-overlays] .audit-gallery-hover-shade{display:none;}
+[data-audit-join-order] .audit-join-number{display:none;}
+[data-audit-join-order] .join-step{gap:0;border-top:1px solid hsl(var(--border));padding-top:1.25rem;}
+[data-audit-join-benefits] .join-community-card > div:first-of-type:has(svg){display:none;}
+[data-audit-join-benefits] .join-community-card{box-shadow:none;border:1px solid hsl(var(--border));}
+[data-audit-contact-layout] .audit-contact-card{padding:1.25rem;gap:.9rem;box-shadow:none;backdrop-filter:none;border:1px solid hsl(var(--border));background:hsl(var(--card) / .68);}
+[data-audit-contact-layout] .audit-contact-card > div:first-child:has(>svg){display:none;}

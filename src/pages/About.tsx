@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import CardOrder from "@/editor/CardOrder";
 import { useContext } from "react";
 import { PhotoPageHero } from "@/components/PhotoPageHero";
@@ -24,6 +25,7 @@ const imanCards = [
 ];
 
 const About = () => {
+  const missionAudit = useAuditChange("about-mission");
   const { editing } = useContext(Content);
   usePageMeta({
     title: "About | MSA at Pitt",
@@ -84,9 +86,9 @@ const About = () => {
                 The MSA at Pitt is one of the University of Pittsburgh's largest and most active student organizations. We host everything from weekly halaqahs and Friday Jummah to TopGolf outings, Eid celebrations, and iftars that fill entire halls.
               </TextField></p>
               <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_14">
-                Our events draw hundreds of students each semester, and <strong>everyone is welcome.</strong>
+                {missionAudit ? <>Our events are open to <strong>everyone.</strong></> : <>Our events draw hundreds of students each semester, and <strong>everyone is welcome.</strong></>}
               </TextField></p>
-              <div className="relative group mt-6">
+              <div className="relative group mt-6 audit-about-quote">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-[var(--radius)] opacity-20 group-hover:opacity-35 transition-opacity duration-500 blur-sm" />
                 <div className="relative liquid-glass rounded-[var(--radius)] p-5">
                   <p className="font-display text-foreground font-semibold text-lg italic leading-relaxed"><TextField id="About_15">
@@ -120,7 +122,7 @@ const About = () => {
         <div className="absolute inset-0 texture-dots opacity-50 pointer-events-none" />
         <div className="absolute top-0 left-1/3 w-96 h-64 rounded-full bg-secondary/[0.06] blur-[100px] pointer-events-none" />
 
-        <div className="main-page-inner relative z-10">
+        <div className="main-page-inner relative z-10 audit-about-focus">
           <ContentScope id="About_18"><SectionHeading title="What We Do" label="Our Focus Areas" center={false} /></ContentScope>
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             {/* Left — Cultivate Community */}

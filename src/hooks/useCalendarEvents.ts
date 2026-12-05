@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useAuditChange } from "@/design/audit-state";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { parseStartMinutes } from "@/components/events/calendar-utils";
 import type { MSAEvent } from "@/data/events";
 import { fetchEventsFromCalendar } from "@/services/eventsApi";
 import { formatSiteCopy } from "@/lib/siteCopy";
@@ -49,7 +51,12 @@ function fetchShared() {
   return pending;
 }
 
+export function cleanEventBlurb(value: string) {
+  return value.split(/\n+/).filter(line => !/^\s*(?:more details (?:coming soon|to come)[.!]?|(?:#[\w-]+\s*)+)\s*$/i.test(line)).join("\n").trim();
+}
 export function useCalendarEvents() {
+  const chron = useAuditChange("event-order");
+  const clean = useAuditChange("event-copy");
   const [events, setEvents] = useState<MSAEvent[]>(() => readCache()?.events.map(formatEventCopy) ?? []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -99,5 +106,9 @@ export function useCalendarEvents() {
     };
   }, [load]);
 
-  return { events, loading, error, lastSyncedAt, refresh: load };
+  const displayed = useMemo(() => {
+    const list = clean ? events.map(event => ({ ...event, shortBlurb: cleanEventBlurb(event.shortBlurb ?? "") })) : events;
+    return chron ? [...list].sort((a,b)=>a.startDate.localeCompare(b.startDate) || parseStartMinutes(a)-parseStartMinutes(b)) : list;
+  }, [events, chron, clean]);
+  return { events: displayed, loading, error, lastSyncedAt, refresh: load };
 }
