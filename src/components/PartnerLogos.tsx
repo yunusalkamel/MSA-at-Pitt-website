@@ -109,6 +109,8 @@ const PartnerLogos = () => {
   const x = useMotionValue(0);
   const isDragging = useRef(false);
   const didDrag = useRef(false);
+  const hovering = useRef(false);
+  const focused = useRef(false);
   const innerRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const visible = useInView(containerRef);
@@ -127,7 +129,7 @@ const PartnerLogos = () => {
   const dragStartMotionX = useRef(0);
 
   useAnimationFrame((_, delta) => {
-    if (accessible || !visible || reducedMotion || isDragging.current || !innerRef.current) return;
+    if (accessible || !visible || reducedMotion || isDragging.current || hovering.current || focused.current || !innerRef.current) return;
     const halfWidth = halfWidthRef.current;
     if (!halfWidth) return;
     let next = x.get() - (delta * SCROLL_SPEED) / 1000;
@@ -137,18 +139,24 @@ const PartnerLogos = () => {
 
   // Pointer events for desktop
   const handlePointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType === "touch") return; // handled by touch listeners below
+    if (e.pointerType === "touch" || e.button !== 0) return; // touch has its own swipe handlers
     isDragging.current = true;
     didDrag.current = false;
     dragStartClientX.current = e.clientX;
     dragStartMotionX.current = x.get();
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // Let ordinary clicks target the original anchor. Capturing at pointerdown
+    // retargets pointerup/click to the marquee and prevents link activation.
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (e.pointerType === "touch" || !isDragging.current || !innerRef.current) return;
     const delta = e.clientX - dragStartClientX.current;
-    if (Math.abs(delta) > 6) didDrag.current = true;
+    if (!didDrag.current) {
+      if (Math.abs(delta) <= 6) return;
+      didDrag.current = true;
+      // Capture only after a deliberate horizontal drag.
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
     const halfWidth = halfWidthRef.current;
     if (!halfWidth) return;
     let next = dragStartMotionX.current + delta;
@@ -230,17 +238,27 @@ const PartnerLogos = () => {
           WebkitMaskImage: "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
           touchAction: "pan-y",
         }}
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") hovering.current = true; }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={stopDrag}
         onPointerCancel={() => { isDragging.current = false; didDrag.current = false; }}
-        onPointerLeave={() => { isDragging.current = false; }}
+        onPointerLeave={(e) => {
+          hovering.current = false;
+          if (!e.currentTarget.hasPointerCapture?.(e.pointerId)) isDragging.current = false;
+        }}
+        onFocusCapture={() => { focused.current = true; }}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focused.current = false;
+        }}
+        onDragStart={(e) => e.preventDefault()}
         onClickCapture={(e) => {
-          if (didDrag.current) {
+          // Keyboard activation has detail=0 and is never a drag.
+          if (didDrag.current && e.detail !== 0) {
             e.preventDefault();
             e.stopPropagation();
-            didDrag.current = false;
           }
+          didDrag.current = false;
         }}
       >
         <motion.div
