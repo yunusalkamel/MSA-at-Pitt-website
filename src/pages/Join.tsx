@@ -194,7 +194,7 @@ const Join = () => {
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="space-y-0">
-            <CardOrder id="join-steps" ignoreSavedOrder={attendanceFirst} items={attendanceFirst ? [...steps.slice(1), steps[0]] : steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
+            <CardOrder id="join-steps" items={attendanceFirst ? [...steps.slice(1), steps[0]] : steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
                 key={step.num}
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}

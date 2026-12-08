@@ -61,9 +61,45 @@ export const AuditContext = createContext<AuditChoices>({});
 export const useAudit = () => useContext(AuditContext);
 export const useAuditChange = (id: AuditId) => Boolean(useAudit()[id]);
 export const auditDefaults = (enabled: boolean): AuditChoices => Object.fromEntries(auditIds.map(id => [id, enabled]));
-declare const __SITE_DATASET__: "production" | "preview";
-export function auditPreviewAvailable() {
-  if (typeof window === "undefined" || /^\/(?:admin|owner)(?:\/|$)/.test(window.location.pathname)) return false;
-  return (typeof __SITE_DATASET__ !== "undefined" && __SITE_DATASET__ === "preview") ||
-    (import.meta.env.DEV && new URLSearchParams(window.location.search).has("audit"));
-}
+
+// Owner-approved comparison selection. Fixed at build time; no visitor storage or overrides.
+export const publishedAuditChoices = Object.freeze({
+  "nav-contrast": false,
+  "gold-contrast": true,
+  "quiet-motion": false,
+  "utility-heroes": true,
+  "event-order": true,
+  "event-copy": true,
+  "home-stats": false,
+  "home-event-cards": true,
+  "home-story-copy": false,
+  "home-calendar-cta": false,
+  "home-pillar-copy": true,
+  "home-pillar-cards": false,
+  "home-partners": false,
+  "home-cta": false,
+  "about-mission": true,
+  "about-quote": true,
+  "about-cards": false,
+  "events-redundancy": true,
+  "events-card-framing": true,
+  "prayer-labels": true,
+  "prayer-cards": true,
+  "resources-heading": true,
+  "resources-details": false,
+  "resources-copy": true,
+  "guide-layout": true,
+  "chaplain-booking": false,
+  "chaplain-services": true,
+  "faq-copy": true,
+  "faq-feedback": false,
+  "board-colors": false,
+  "gallery-labels": true,
+  "gallery-overlays": true,
+  "join-order": true,
+  "join-registration": true,
+  "join-benefits": true,
+  "join-end-cta": true,
+  "contact-copy": true,
+  "contact-layout": true
+}) satisfies Readonly<Record<AuditId, boolean>>;

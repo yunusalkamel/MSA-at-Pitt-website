@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import AnalyticsGate from "@/components/AnalyticsGate";
 import AppLoader from "@/components/AppLoader";
 
-import { AuditPreview } from "./design/audit-preview";
+import { SiteRefinements } from "./design/site-refinements";
 import SiteContent, { adminPath } from "./editor/SiteContent";
 
 const Owner = lazy(() => import("./editor/Owner"));
@@ -36,7 +36,7 @@ const App = () => (
   <BrowserRouter basename={adminPath ? "/admin" : "/"}>
           <SiteContent>
           <ThemeProvider>
-          <AuditPreview>
+          <SiteRefinements>
           <ScrollToTop />
           <Suspense fallback={<AppLoader />}>
             <Routes>
@@ -62,7 +62,7 @@ const App = () => (
             </Routes>
           </Suspense>
           <AnalyticsGate/>
-          </AuditPreview>
+          </SiteRefinements>
           </ThemeProvider>
           </SiteContent>
   </BrowserRouter>

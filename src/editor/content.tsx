@@ -89,7 +89,7 @@ export function TextField({
   const revised = useContext(EditorialCopy);
   const audit = useAudit();
   const replacement = typeof children === "string" ? auditReplacement(id, children, audit) : undefined;
-  if (replacement !== undefined) return <>{replacement}</>;
+  if (replacement !== undefined) children = replacement;
   if (typeof children === "string") children = formatSiteCopy(revised ? editorialText(children) : children);
   if (typeof children !== "string" && typeof children !== "number")
     return <>{children}</>;

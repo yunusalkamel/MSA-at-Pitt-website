@@ -376,7 +376,7 @@ const Index = () => {
                           <Icon className="text-primary-foreground" size={20} />
                         </div>
                         <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Index_72">{pillar.title}</TextField></h3>
-                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed">{copyPillars && /brotherhood|sisterhood/i.test(pillar.title) ? "Brothers’ and sisters’ socials, sports, study sessions and outings throughout the semester." : <TextField id="Index_73">{pillar.description}</TextField>}</p>
+                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Index_73">{copyPillars && /brotherhood|sisterhood/i.test(pillar.title) ? "Brothers’ and sisters’ socials, sports, study sessions and outings throughout the semester." : pillar.description}</TextField></p>
                       </motion.div></CardCopies>
                     );
                   })}

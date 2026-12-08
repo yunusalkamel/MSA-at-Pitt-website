@@ -148,8 +148,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       environment();
-      const comparison = process.env.VERCEL_ENV === "preview" && req.query?.auditBaseline === "1";
-      const doc = await createClient(comparison ? {...config, dataset: "production"} : config).getDocument(documentId);
+      const doc = await createClient(config).getDocument(documentId);
       const fields = publicFields(JSON.parse(doc?.fieldsJson || "{}"));
       res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=600");
       return res.json({

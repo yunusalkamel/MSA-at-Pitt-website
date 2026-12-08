@@ -124,7 +124,7 @@ const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
             className="overflow-hidden"
           >
             <div className="px-5 md:px-6 pb-5 md:pb-6 pt-1 font-body text-muted-foreground text-sm md:text-base leading-relaxed">
-              {answer !== item.a ? answer : <TextField id="FAQ_11">{item.a}</TextField>}
+              <TextField id="FAQ_11">{answer}</TextField>
             </div>
           </motion.div>
         )}
