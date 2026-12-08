@@ -140,24 +140,26 @@ const Footer = () => {
           </p>
         </div>
 
-        {productionPublic && optInRequirement !== null && <details className="text-center text-sm mb-4"><summary>Analytics preferences</summary>
-          {productionPublic && <button onClick={()=>{
+        {/* ── Copyright ── */}
+        <p className="text-center font-body text-xs" style={{ color: "rgba(255,255,255,.22)" }}>
+          © <TextField id="Footer_21">{copyrightYears}</TextField><TextField id="Footer_22"> Muslim Student Association at the University of Pittsburgh
+        </TextField></p>
+        {productionPublic && optInRequirement !== null && <details className="footer-privacy text-center mt-1" style={{ color: "rgba(255,255,255,.65)" }}><summary className="inline-block cursor-pointer text-xs underline underline-offset-4">Privacy settings</summary>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-2 mb-3 text-xs">
+          {productionPublic && <button className="underline underline-offset-4 min-h-8" onClick={()=>{
             const enabled=consentGiven();
             localStorage.setItem(consentKey,enabled?"no":"yes");
             if(enabled){localStorage.removeItem("msa-visitor");sessionStorage.removeItem("msa-visit");sessionStorage.removeItem("msa-last");}
             location.reload();
           }}>{consentGiven()?"Turn off optional analytics":"Allow optional analytics"}</button>}
-          {productionPublic && <button className="ml-3" onClick={()=>{
+          {productionPublic && <button className="underline underline-offset-4 min-h-8" onClick={()=>{
             const enabled = consentGiven(clarityConsentKey);
             localStorage.setItem(clarityConsentKey,enabled?"no":"yes");
             if(enabled) window.clarity?.("consentv2",{analytics_Storage:"denied",ad_Storage:"denied"});
             location.reload();
           }}>{consentGiven(clarityConsentKey)?"Turn off session recordings":"Allow session recordings"}</button>}
+          </div>
         </details>}
-        {/* ── Copyright ── */}
-        <p className="text-center font-body text-xs" style={{ color: "rgba(255,255,255,.22)" }}>
-          © <TextField id="Footer_21">{copyrightYears}</TextField><TextField id="Footer_22"> Muslim Student Association at the University of Pittsburgh
-        </TextField></p>
       </div>
     </footer>
   );

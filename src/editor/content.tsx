@@ -1,3 +1,5 @@
+import { useAudit } from "@/design/audit-state";
+import { auditReplacement } from "@/design/audit-copy";
 import { CardOrderContext } from "./CardOrder";
 import type { DesignField } from "@/design/useDesign";
 import type { Focal, VisualPage, SiteMenus, VisualCollection } from "./visual-model";
@@ -85,6 +87,9 @@ export function TextField({
   const key = useField(id),
     { fields, editing } = useContext(Content);
   const revised = useContext(EditorialCopy);
+  const audit = useAudit();
+  const replacement = typeof children === "string" ? auditReplacement(id, children, audit) : undefined;
+  if (replacement !== undefined) children = replacement;
   if (typeof children === "string") children = formatSiteCopy(revised ? editorialText(children) : children);
   if (typeof children !== "string" && typeof children !== "number")
     return <>{children}</>;

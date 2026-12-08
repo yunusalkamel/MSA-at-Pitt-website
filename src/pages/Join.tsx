@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import CardOrder from "@/editor/CardOrder";
 import { PageHero } from "@/components/PageHero";
 import { LinkField, Picture, TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
@@ -77,6 +78,9 @@ const whatHappensNext = [
 const STORAGE_KEY = "msa-joined";
 
 const Join = () => {
+  const attendanceFirst = useAuditChange("join-order");
+  const hideConfirmation = useAuditChange("join-registration");
+  const eventEnd = useAuditChange("join-end-cta");
   usePageMeta({
     title: "Join the MSA | MSA at Pitt",
     description: "Come to an MSA at Pitt event. Browse upcoming gatherings, get updates, or fill out the optional membership form.",
@@ -100,7 +104,7 @@ const Join = () => {
     <Layout names={["Membership form", "Page introduction", "Ways to join", "Find your people", "What to expect", "Get in touch"]}>
       {/* Post-join welcome banner */}
       <AnimatePresence>
-        {showBanner && (
+        {!hideConfirmation && showBanner && (
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -190,7 +194,7 @@ const Join = () => {
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="space-y-0">
-            <CardOrder id="join-steps" items={steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
+            <CardOrder id="join-steps" items={attendanceFirst ? [...steps.slice(1), steps[0]] : steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
                 key={step.num}
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
@@ -198,12 +202,12 @@ const Join = () => {
                 transition={{ duration: 0.42, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
-                {i < steps.length - 1 && (
+                {!attendanceFirst && i < steps.length - 1 && (
                   <div className="absolute left-[1.35rem] top-[4.5rem] bottom-0 w-px bg-gradient-to-b from-primary/30 to-primary/5" />
                 )}
 
                 <div className="join-step flex">
-                  <div className="flex-shrink-0 w-11 h-11 rounded-full liquid-glass flex items-center justify-center relative z-10">
+                  <div className="audit-join-number flex-shrink-0 w-11 h-11 rounded-full liquid-glass flex items-center justify-center relative z-10">
                     <span className="font-mono text-xs font-bold text-primary/80 tracking-wider"><TextField id="Join_10">{step.num}</TextField></span>
                   </div>
 
@@ -218,7 +222,7 @@ const Join = () => {
                         <LinkField fieldId="join-step-link" href={step.href} target="_blank" rel="noopener noreferrer" className="btn-premium">
                           <TextField id="Join_13">{step.cta}</TextField> <ArrowRight size={15} />
                         </LinkField>
-                        {!joined && step.num === "01" && (
+                        {!hideConfirmation && !joined && step.num === "01" && (
                           <button
                             type="button"
                             onClick={handleJoined}
@@ -227,7 +231,7 @@ const Join = () => {
                             <CheckCircle2 size={15} /><TextField id="Join_14"> I've submitted it
                           </TextField></button>
                         )}
-                        {joined && step.num === "01" && (
+                        {!hideConfirmation && joined && step.num === "01" && (
                           <span className="inline-flex items-center gap-2 text-sm text-jannah-mid dark:text-msa-gold font-body font-semibold self-center">
                             <CheckCircle2 size={15} aria-hidden="true" /><TextField id="Join_15"> Registered
                           </TextField></span>
@@ -319,14 +323,14 @@ const Join = () => {
                 Come whenever you can, insha’Allah. The membership form is optional.
               </TextField></p>
             </div>
-            <LinkField fieldId="join-register"
+            {eventEnd ? <Link to="/events" className="btn-premium flex-shrink-0">See upcoming events <ArrowRight size={15}/></Link> : <LinkField fieldId="join-register"
               href={LINKS.registrationForm}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-premium flex-shrink-0"
             ><TextField id="Join_27">
               Optional membership form </TextField><ArrowRight size={15} />
-            </LinkField>
+            </LinkField>}
           </motion.div>
         </div>
       </section>

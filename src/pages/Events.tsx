@@ -1,3 +1,4 @@
+import { useAuditChange } from "@/design/audit-state";
 import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import { useSearchParams } from "react-router-dom";
 import EventDetailSheet from "@/components/events/EventDetailSheet";
@@ -40,6 +41,7 @@ const RelativeTime = ({ at }: { at: number }) => {
 };
 
 const Events = () => {
+  const noRepeat = useAuditChange("events-redundancy");
   usePageMeta({
     title: "Events | MSA at Pitt",
     description: "Halaqahs, iftars, socials, and more. Subscribe once, never miss a moment.",
@@ -79,7 +81,7 @@ const Events = () => {
 
   // Keep the live event cards after the calendar so their arrival cannot push it down.
   const ComingUpBlock = upcoming.length > 0 && (
-    <section data-saved-treatment className="section-padding main-page-section warm-surface-deep relative overflow-hidden">
+    <section data-saved-treatment hidden={noRepeat} className="section-padding main-page-section warm-surface-deep relative overflow-hidden">
       <div className="absolute inset-0 gradient-section-gold-soft opacity-70" />
       <div className="main-page-inner relative z-10">
         <div className="flex items-center gap-3 mb-6">
@@ -243,7 +245,7 @@ const Events = () => {
         </div>
       </section>
 
-      {upcoming.length > 0 && <SectionDivider />}
+      {upcoming.length > 0 && !noRepeat && <SectionDivider />}
       <TextField id="Events_6"><TextField id="Events_16">{ComingUpBlock}</TextField></TextField>
 
       {/* ── Closing — Hadith on gathering for remembrance ── */}

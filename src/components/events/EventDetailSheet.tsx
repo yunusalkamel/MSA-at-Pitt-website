@@ -1,3 +1,5 @@
+import { cleanEventBlurb } from "@/hooks/useCalendarEvents";
+import { useAuditChange } from "@/design/audit-state";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
@@ -13,6 +15,7 @@ interface Props {
 }
 
 const EventDetailSheet = ({ event, onClose }: Props) => {
+  const clean = useAuditChange("event-copy");
   if (!event) return null;
 
   const location = cleanPunctuation(event.location ?? "").trim() || "Location to be announced";
@@ -27,7 +30,8 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
   const calendarUrl = event.addToCalendarUrl || event.googleCalendarUrl || event.calendarFallbackUrl || LINKS.googleCalendarSubscribe;
   const attendance = attendanceInfo(event);
 
-  const cleanBlurb = (event.description || event.shortBlurb)?.replace(/#\w+/g, "").trim();
+  const rawBlurb = event.description || event.shortBlurb || "";
+  const cleanBlurb = (clean ? cleanEventBlurb(rawBlurb) : rawBlurb).replace(/#\w+/g, "").trim();
 
   return (
     <DialogPrimitive.Root open={!!event} onOpenChange={(open) => { if (!open) onClose(); }}>
