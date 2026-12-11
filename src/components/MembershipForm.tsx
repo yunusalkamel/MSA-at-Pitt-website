@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useLocation } from "react-router-dom";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { membershipQuestions, membershipViewUrl } from "../../shared/membership-form.js";
+import "./membership-form.css";
+
+declare const __SITE_DATASET__: string;
+const preview = import.meta.env.DEV || (typeof __SITE_DATASET__ !== "undefined" && __SITE_DATASET__ === "preview");
+
+const required = <span className="membership-required" aria-hidden="true">*</span>;
+function ShortAnswer({ question, autoComplete, maxLength }: { question: "name" | "email" | "phone"; autoComplete: string; maxLength: number }) {
+  const q = membershipQuestions[question];
+  return <div className="membership-field">
+    <label htmlFor={"membership-" + question}>{q.label} {required}</label>
+    <input id={"membership-" + question} name={question} type={q.type} required autoComplete={autoComplete} maxLength={maxLength} />
+  </div>;
+}
+function Choices({ question, className = "" }: { question: "year" | "mainGroup" | "groups" | "newsletter" | "instagram"; className?: string }) {
+  const q = membershipQuestions[question];
+  return <fieldset className={"membership-field " + className}>
+    <legend>{q.label} {q.required && required}</legend>
+    <div className={"membership-options " + (q.type === "checkbox" ? "membership-checkboxes" : "")}>
+      {q.options.map(option => <label key={option} className="membership-option">
+        <input type={q.type} name={question} value={option} required={q.type === "radio" && q.required} />
+        <span>{option.replace("oppurtunities", "opportunities")}</span>
+      </label>)}
+    </div>
+  </fieldset>;
+}
+
+export default function MembershipForm() {
+  const [status, setStatus] = useState<"idle" | "sending" | "received" | "invalid" | "unconfirmed">("idle");
+  const pending = useRef(false);
+  const [fallback, setFallback] = useState(false);
+  const { hash } = useLocation();
+  const management = /^\/admin(?:\/|$)/i.test(window.location.pathname);
+  const demo = preview || management;
+  const messageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (hash === "#membership-form") {
+      const frame = requestAnimationFrame(() => document.getElementById("membership-form")?.scrollIntoView({ block: "start" }));
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [hash]);
+  useEffect(() => {
+    if (status === "received" || status === "unconfirmed" || status === "invalid") messageRef.current?.focus({ preventScroll: true });
+  }, [status]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current || status === "received" || status === "unconfirmed") return;
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const body = Object.fromEntries(Object.keys(membershipQuestions).map(key => [key, key === "groups" ? values.getAll(key) : String(values.get(key) || "")]));
+    if (demo) { form.reset(); setStatus("received"); return; }
+    pending.current = true;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/membership", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, website: String(values.get("website") || "") }),
+        credentials: "same-origin", cache: "no-store", referrerPolicy: "no-referrer",
+      });
+      if (response.ok && (await response.json()).received === true) {
+        form.reset();
+        setStatus("received");
+        return;
+      }
+      if (response.status === 400) { setStatus("invalid"); return; }
+    } catch { /* Retain answers when a response couldn't be confirmed. */ }
+    finally { pending.current = false; }
+    setStatus("unconfirmed");
+  }
+
+  return <section id="membership-form" className="membership-section" aria-labelledby="membership-title" data-clarity-mask="true">
+    <div className="membership-intro">
+      <h2 id="membership-title" className="font-display text-3xl md:text-4xl font-bold">Membership form</h2>
+      <p>Register if you’d like to be counted as an MSA member and receive updates. You do not need to register to attend events.</p>
+      <p className="membership-privacy">Your answers go to the MSA board through our existing registration form. We do not save your answers on this website. Fields marked <span className="membership-required">*</span> are required.</p>
+    </div>
+    <div className="membership-panel">
+      {status === "received" ? <div className="membership-confirmation" ref={messageRef} tabIndex={-1} role="status">
+        <CheckCircle2 size={26} aria-hidden="true" />
+        <h3>{demo ? "Preview complete" : "Registration received."}</h3>
+        <p>{demo ? "No information was sent to the real registration form." : "Thank you for registering with the MSA at Pitt. We hope to see you at the next event!"}</p>
+        <button type="button" className="membership-text-link" onClick={() => setStatus("idle")}>Submit another registration</button>
+      </div> : <form className="membership-form" onSubmit={submit} onChange={() => { if (status === "invalid") setStatus("idle"); }}>
+        <ShortAnswer question="name" autoComplete="name" maxLength={200} />
+        <Choices question="year" />
+        <div className="membership-contact-fields">
+          <ShortAnswer question="email" autoComplete="email" maxLength={320} />
+          <ShortAnswer question="phone" autoComplete="tel" maxLength={80} />
+        </div>
+        <Choices question="mainGroup" />
+        <Choices question="groups" />
+        <Choices question="newsletter" />
+        <Choices question="instagram" />
+        <div className="membership-field">
+          <label htmlFor="membership-suggestions">{membershipQuestions.suggestions.label}</label>
+          <textarea id="membership-suggestions" name="suggestions" maxLength={3000} rows={4} placeholder="Optional" />
+        </div>
+        <div className="membership-trap" aria-hidden="true"><label htmlFor="membership-website">Website</label><input id="membership-website" name="website" tabIndex={-1} autoComplete="off" /></div>
+        {status === "invalid" && <div role="alert" tabIndex={-1} ref={messageRef} className="membership-error">Please check your required answers and try again.</div>}
+        {status === "unconfirmed" && <div role="alert" tabIndex={-1} ref={messageRef} className="membership-error">Google did not confirm your registration. Your answers are still here. To avoid duplicate entries, check with the board if necessary. You can also use the original form below.</div>}
+        <button type="submit" className="btn-premium membership-submit" disabled={status === "sending" || status === "unconfirmed"}>{status === "sending" ? "Submitting…" : "Submit membership form"} <ArrowRight size={16} aria-hidden="true" /></button>
+      </form>}
+      {demo && <p className="membership-preview-note">Preview only. No registration information is submitted.</p>}
+      {!demo && status !== "received" && <div className="membership-fallback">
+        <button type="button" className="membership-text-link" aria-expanded={fallback} onClick={() => setFallback(v => !v)}>{fallback ? "Hide" : "Use"} the original Google form</button>
+        {fallback && <iframe title="Original MSA registration form" src={membershipViewUrl + "?embedded=true"} referrerPolicy="no-referrer" loading="lazy" width="100%" height="1250" />}
+      </div>}
+    </div>
+  </section>;
+}

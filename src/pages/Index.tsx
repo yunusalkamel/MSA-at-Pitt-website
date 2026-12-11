@@ -243,7 +243,7 @@ const Index = () => {
                 </div>
               </div>
             </div>
-            <div className="polish-event-aside w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
+            <div className="w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
               <p className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"><TextField id="Index_48">See all events</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
               <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>

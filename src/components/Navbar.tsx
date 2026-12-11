@@ -4,7 +4,6 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowRight, ChevronDown, Moon, Sun } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useTheme } from "@/contexts/ThemeContext";
-import { usePolish } from "@/design/polish-state";
 import { useDesign } from "@/design/useDesign";
 import { mainMenu, resourceMenu } from "@/data/siteMenus";
 import { visualKey } from "@/editor/visual-model";
@@ -31,7 +30,6 @@ const prefetchRoute = (path: string) => {
 
 const Navbar = () => {
   const design = useDesign();
-  const immediateNav = usePolish("navigation-motion");
   const phone = useIsMobile();
   const reducedMotion = useReducedMotion();
   const menus = useContext(Content).fields[visualKey.menus];
@@ -138,9 +136,9 @@ const Navbar = () => {
       {/* Floating pill */}
       <div className="nav-shell">
         <motion.div
-          initial={phone || reducedMotion || immediateNav ? false : { y: -16, opacity: 0 }}
+          initial={phone || reducedMotion ? false : { y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: immediateNav ? .16 : .5, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="nav-pill pointer-events-auto w-full rounded-2xl"
           data-scrolled={scrolled || undefined}
         >

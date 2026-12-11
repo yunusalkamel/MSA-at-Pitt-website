@@ -7,8 +7,8 @@ import { useChaplainDetails } from "@/hooks/useChaplainDetails";
 import { PageHero } from "@/components/PageHero";
 import { TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
 import { useState } from "react";
-import { PreviewPhoto } from "@/design/PolishPreview";
-import { usePolish } from "@/design/polish-state";
+import { EditorialPhoto } from "@/design/EditorialPhoto";
+import { publishedPolishChoices } from "@/design/published-polish";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
@@ -84,7 +84,7 @@ const FALLBACK_FAQS: FAQItem[] = [
 
 const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
   const [open, setOpen] = useState(false);
-  const crisp = usePolish("faq-motion");
+  const crisp = publishedPolishChoices["faq-motion"];
   const direct = useAuditChange("faq-copy");
   let answer = item.a;
   if (/anonymous|feedback|suggestions/i.test(item.q)) answer = <>Send suggestions or concerns through our <Link className="text-primary underline underline-offset-2" to="/contact#feedback">anonymous feedback form</Link>. No sign-in is required.</>;
@@ -203,7 +203,7 @@ const FAQ = () => {
       <SectionDivider />
 
       <section className="section-padding-sm gradient-section-gold-soft">
-        <PreviewPhoto id="faq-photo" photo="riverside-breakfast" />
+        <EditorialPhoto fieldId="faq-community-photo" photo="riverside-breakfast" />
         <div className="max-w-2xl mx-auto">
           <div className="glass-card-strong glass-glow p-8 md:p-12">
             <ContentScope id="FAQ_19"><ArabicVerse

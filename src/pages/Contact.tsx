@@ -1,4 +1,3 @@
-import { PreviewPhoto } from "@/design/PolishPreview";
 import { PageHero } from "@/components/PageHero";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
@@ -201,7 +200,6 @@ const Contact = () => {
             <LinkField fieldId="Contact_destination_2" href={`mailto:${LINKS.email}`} className="text-primary hover:underline"><TextField id="Contact_22">{LINKS.email}</TextField></LinkField>
           </p>
         </div>
-        <PreviewPhoto id="contact-photo" photo="hall-conversation" />
         <FeedbackForm />
       </section>
 

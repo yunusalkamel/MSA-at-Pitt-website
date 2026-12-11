@@ -4,7 +4,6 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import AnalyticsGate from "@/components/AnalyticsGate";
 import AppLoader from "@/components/AppLoader";
 
-import PolishPreview from "./design/PolishPreview";
 import { SiteRefinements } from "./design/site-refinements";
 import SiteContent, { adminPath } from "./editor/SiteContent";
 
@@ -39,7 +38,6 @@ const App = () => (
   <BrowserRouter basename={adminPath ? "/admin" : "/"}>
           <SiteContent>
           <ThemeProvider>
-          <PolishPreview>
           <SiteRefinements>
           <ScrollToTop />
           <Suspense fallback={<AppLoader />}>
@@ -70,7 +68,6 @@ const App = () => (
           </Suspense>
           <AnalyticsGate/>
           </SiteRefinements>
-          </PolishPreview>
           </ThemeProvider>
           </SiteContent>
   </BrowserRouter>

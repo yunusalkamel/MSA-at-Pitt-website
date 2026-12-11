@@ -1,0 +1,41 @@
+/* Selected refinements only. Unselected colors, shadows and motion remain untouched. */
+[data-polish-verse-framing] main :is(.glass-card-strong,.glass-card).glass-glow,
+[data-polish-home-story-frame] .polish-home-story-frame,
+[data-polish-about-story-frame] .polish-about-story-frame,
+[data-polish-home-subscribe] .polish-home-subscribe,
+[data-polish-home-pillars][data-audit-page="/"] .audit-focus-card,
+[data-polish-about-pillars] .audit-about-focus .content-card,
+[data-polish-events-calendar] .polish-calendar-frame,
+[data-polish-prayer-rooms] .polish-prayer-room,
+[data-polish-prayer-rooms-local] .polish-masjid-row,
+[data-polish-guide-note] .polish-guide-note,
+[data-polish-chaplain-frame] .polish-chaplain-frame,
+[data-polish-board-frame] .polish-board-frame {
+  background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important;
+}
+[data-polish-verse-framing] main :is(.glass-card-strong,.glass-card).glass-glow { border-top: 1px solid hsl(var(--border)) !important; border-bottom: 1px solid hsl(var(--border)) !important; padding: 1.3rem 0 !important; }
+[data-polish-verse-framing] main .glass-glow::before { display:none; }
+[data-polish-home-story-frame] .group:has(> .polish-home-story-frame) > [class*="blur"],
+[data-polish-about-story-frame] .group:has(> .polish-about-story-frame) > [class*="blur"] { display: none; }
+[data-polish-home-story-frame] .polish-home-story-frame, [data-polish-about-story-frame] .polish-about-story-frame { padding: 0 !important; }
+[data-polish-home-story-frame] .polish-home-story-frame img, [data-polish-about-story-frame] .polish-about-story-frame img { border-radius: 12px !important; }
+[data-polish-home-subscribe] .polish-home-subscribe { --tw-ring-shadow: 0 0 #0000 !important; border-block: 1px solid hsl(var(--border)) !important; padding-inline: 0 !important; }
+[data-polish-home-pillars][data-audit-page="/"] .audit-focus-card, [data-polish-about-pillars] .audit-about-focus .content-card { padding: 0 !important; }
+[data-polish-home-pillars] .audit-focus-card > :is(.gold-gradient,[class*="bg-gradient-to-br"]),
+[data-polish-about-pillars] .audit-about-focus .community-card-photo + div { width: 25px; height: 25px; color: var(--gold-text); background: none !important; box-shadow: none !important; margin-bottom: 7px; justify-content: flex-start; }
+[data-polish-about-pillars] .audit-about-focus .community-card-photo + div svg { color: var(--gold-text); width: 19px; height: 19px; }
+[data-polish-home-welcome] .welcome-path article { background: transparent !important; border: 0 !important; padding: 12px 0 !important; border-top: 1px solid hsl(var(--border)) !important; border-radius: 0 !important; }
+[data-polish-home-welcome] .welcome-path article + article { border-top-color: hsl(var(--secondary) / .6) !important; }
+[data-polish-events-calendar] .polish-calendar-frame { padding-inline: 0 !important; }
+[data-polish-prayer-rooms] .polish-prayer-room, [data-polish-prayer-rooms-local] .polish-masjid-row { border-bottom: 1px solid hsl(var(--border)) !important; padding-inline: 0 !important; }
+[data-polish-guide-note] .polish-guide-note { border-inline-start: 2px solid hsl(var(--primary)) !important; }
+[data-polish-chaplain-frame] .polish-chaplain-frame > div > div:first-child { background: transparent !important; padding-inline: 0; }
+[data-polish-chaplain-frame] .polish-chaplain-frame > div > div:last-child { padding-right: 0; }
+[data-polish-faq-rows] .polish-faq-row { border: 0 !important; border-bottom: 1px solid hsl(var(--border)) !important; border-radius: 0 !important; }
+[data-polish-faq-rows] .polish-faq-row > button { background: transparent; padding-inline: 3px; }
+[data-polish-faq-rows] .polish-faq-row > div > div { padding-inline: 3px; }
+[data-polish-board-frame] .polish-board-frame { padding-inline: 0 !important; }
+@media(max-width:767px) { [data-polish-chaplain-frame] .polish-chaplain-frame > div > div:last-child { padding-inline: 0; } }
+.polish-editorial-photo { width: min(100%, 740px); margin: 30px auto; }
+.polish-editorial-photo img { display:block; width: 100%; height: auto; aspect-ratio: 2.3; object-fit: cover; border-radius: 12px; }
+.polish-editorial-photo figcaption { font-size: .78rem; line-height: 1.4; color: hsl(var(--muted-foreground)); padding-top: 8px; }
