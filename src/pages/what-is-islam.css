@@ -163,3 +163,19 @@
   .islam-track-switch small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .islam-question summary svg { transition: none; } }
+
+/* Four chapters at a glance; reading controls remain compact and sticky. */
+.islam-welcome-actions { margin-bottom: 5px; }
+.islam-optional-link { margin: 0 auto 26px; }
+.islam-optional-link .islam-action { font-size: .85rem; min-height: 38px; font-weight: 550; color: var(--guide-muted); }
+.islam-chapter-list { max-width: 1000px; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 18px; }
+.islam-chapter-list button { grid-template-columns: auto 1fr; align-items: start; gap: 7px 10px; padding: 15px 3px; }
+.islam-chapter-list button > svg { grid-column: 2; width: 15px; height: 15px; }
+.islam-chapter-list small { font-size: .78rem; }
+.islam-chapter-number { font-size: 1.3rem; }
+@media(max-width: 850px) { .islam-chapter-list { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 480px) {
+  .islam-chapter-list { grid-template-columns: 1fr; }
+  .islam-chapter-list button { grid-template-columns: auto 1fr auto; align-items: center; }
+  .islam-chapter-list button > svg { grid-column: auto; }
+}

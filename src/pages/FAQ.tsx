@@ -83,14 +83,13 @@ const FALLBACK_FAQS: FAQItem[] = [
 const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
   const [open, setOpen] = useState(false);
   const direct = useAuditChange("faq-copy");
-  const accurateFeedback = useAuditChange("faq-feedback");
   let answer = item.a;
-  if (accurateFeedback && /anonymous|feedback|suggestions/i.test(item.q)) answer = <>Send suggestions or concerns through our <a className="text-primary underline underline-offset-2" href={LINKS.anonymousFeedback} target="_blank" rel="noopener noreferrer">anonymous feedback form</a>.</>;
+  if (/anonymous|feedback|suggestions/i.test(item.q)) answer = <>Send suggestions or concerns through our <Link className="text-primary underline underline-offset-2" to="/contact#feedback">anonymous feedback form</Link>. No sign-in is required.</>;
   else if (direct) {
     if (/have to be muslim|non.muslim/i.test(item.q)) answer = "No. Everyone is welcome at MSA events.";
     else if (/active|attendance requirement|commitment/i.test(item.q)) answer = "There is no attendance requirement. Come to events whenever you can.";
     else if (/brand new|first event|someone new/i.test(item.q)) answer = <>Weekly halaqahs and socials are a good place to start. <Link to="/events" className="underline text-primary">See upcoming events.</Link></>;
-    else if (/shahada|exploring islam|revert/i.test(item.q)) answer = <>Yes. You are welcome to attend. Visit <Link to="/resources" className="underline text-primary">Revert Resources</Link> or <Link to="/resources/chaplain" className="underline text-primary">contact the chaplain</Link>.</>;
+    else if (/shahada|exploring islam|revert/i.test(item.q)) answer = <>Yes. You are welcome to attend. Visit <Link to="/resources/new-to-islam" className="underline text-primary">New to Islam guide</Link> or <Link to="/resources/chaplain" className="underline text-primary">contact the chaplain</Link>.</>;
     else if (/commuter/i.test(item.q)) answer = <>Yes. Come to events when you can. The <Link to="/resources/new-to-pitt" className="underline text-primary">student guide</Link> includes parking and campus resources.</>;
   }
 

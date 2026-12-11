@@ -8,6 +8,8 @@ const photos = {
   "/resources": ["resources", "Students making cards together on campus"],
   "/resources/prayer": ["prayer-campus", "Students praying outdoors on campus"],
   "/resources/new-to-pitt": ["student-guide", "Students gathered on the lawn at Pitt"],
+  "/resources/new-to-islam": ["new-to-islam", "Students in the William Pitt Union reflection room"],
+  "/resources/khutbah-guide": ["khutbah-guide", "A speaker at an MSA gathering beside the river"],
   "/resources/chaplain": ["chaplain-landscape", "University Chaplain Imam Muhammad Patel"],
   "/resources/faq": ["faq", "Two students in Pitt MSA sweatshirts by the river"],
   "/join": ["join", "Members of Pitt MSA together outside"],

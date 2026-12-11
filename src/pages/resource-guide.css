@@ -1,0 +1,55 @@
+.reading-guide {
+  --reading-gold: var(--gold-text, #8a6a1f);
+  --reading-line: hsl(var(--border));
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: calc(var(--nav-offset) + clamp(24px, 4vw, 52px)) var(--gutter) clamp(48px, 7vw, 88px);
+  color: hsl(var(--foreground));
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+.dark .reading-guide { --reading-gold: #e5c477; }
+.reading-guide-heading { padding-bottom: 28px; border-bottom: 1px solid var(--reading-line); }
+.reading-guide-back { display: inline-flex; align-items: center; gap: 7px; color: var(--reading-gold); font-size: .85rem; font-weight: 650; margin-bottom: 18px; }
+.reading-guide h1, .reading-guide h2 { font-family: var(--font-display), Georgia, serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
+.reading-guide h1 { font-size: clamp(2.7rem, 5vw, 4.65rem); }
+.reading-guide-heading > p { max-width: 70ch; margin-top: 14px; font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.7; color: hsl(var(--muted-foreground)); }
+.reading-guide-layout { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.reading-guide-toc { position: sticky; top: calc(var(--nav-offset) + 18px); padding-top: 26px; }
+.reading-guide-toc > p, .reading-guide-number { font-size: .75rem; color: var(--reading-gold); text-transform: uppercase; letter-spacing: .12em; font-weight: 750; }
+.reading-guide-toc ol { display: grid; gap: 1px; margin-top: 12px; }
+.reading-guide-toc a { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; font-size: .9rem; line-height: 1.35; }
+.reading-guide-toc a span { color: var(--reading-gold); font-variant-numeric: tabular-nums; font-size: .76rem; }
+.reading-guide-chapter { padding-block: 30px; border-bottom: 1px solid var(--reading-line); scroll-margin-top: calc(var(--nav-offset) + 20px); }
+.reading-guide-chapter h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); margin: 5px 0 14px; }
+.reading-guide-chapter h3 { font-weight: 700; font-size: 1.07rem; margin: 20px 0 8px; }
+.reading-guide-chapter :is(p, li, dd), .reading-guide-sources { line-height: 1.73; font-size: .98rem; color: hsl(var(--muted-foreground)); }
+.reading-guide-chapter p + p { margin-top: 10px; }
+.reading-guide-chapter strong { color: hsl(var(--foreground)); font-weight: 700; }
+.reading-guide-chapter ul:not(.guide-checklist), .reading-guide-chapter ol { padding-left: 1.25rem; margin: 12px 0; }
+.reading-guide-chapter ul:not(.guide-checklist) { list-style: disc; }
+.reading-guide-chapter ol { list-style: decimal; }
+.reading-guide-chapter li + li { margin-top: 6px; }
+.guide-inline-link { display: inline; color: var(--reading-gold); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.guide-inline-link svg { display: inline-block; vertical-align: -.12em; }
+.reading-guide a:hover { color: var(--reading-gold); }
+.guide-quote { border-inline-start: 2px solid var(--reading-gold); padding: 12px 18px; margin: 18px 0; background: hsl(var(--muted) / .42); }
+.guide-quote .guide-arabic { color: var(--reading-gold); font: 400 clamp(1.5rem, 3vw, 2rem)/1.85 Amiri, Georgia, serif; }
+.guide-transliteration { font-style: italic; }
+.guide-quote .guide-copy { margin-top: 12px; }
+.guide-checklist { margin: 13px 0; display: grid; gap: 4px; }
+.guide-checklist label { display: flex; align-items: start; gap: 10px; padding: 6px 0; cursor: pointer; }
+.guide-checklist input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--reading-gold); flex-shrink: 0; }
+.guide-checklist input:checked + span { text-decoration: line-through; opacity: .7; }
+.guide-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
+.guide-tool button, .guide-copy { color: var(--reading-gold); font-size: .88rem; font-weight: 650; border: 1px solid var(--reading-line); padding: 9px 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; }
+.guide-tool button:hover, .guide-copy:hover { border-color: var(--reading-gold); }
+.reading-guide-sources { margin-top: 22px; font-size: .85rem; }
+.reading-guide-end { display: flex; gap: 14px 24px; flex-wrap: wrap; padding-top: 22px; }
+.reading-guide :focus-visible { outline: 2px solid var(--reading-gold); outline-offset: 3px; }
+@media(max-width: 700px) {
+  .reading-guide-layout { display: block; }
+  .reading-guide-toc { position: relative; top: auto; padding-block: 18px; border-bottom: 1px solid var(--reading-line); }
+  .reading-guide-toc ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; margin-top: 6px; }
+  .reading-guide-toc a { padding: 9px 0; font-size: .82rem; }
+  .reading-guide-chapter { padding-block: 24px; }
+}
