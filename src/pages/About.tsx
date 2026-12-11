@@ -105,7 +105,7 @@ const About = () => {
             </motion.div>
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-br from-primary via-secondary to-primary rounded-3xl opacity-30 group-hover:opacity-45 transition-opacity duration-500 blur-sm" />
-              <div className="relative glass-card p-3">
+              <div className="polish-about-story-frame relative glass-card p-3">
                 <Picture fieldId="About_10" src={communityPhoto("craft-table").src} sizes="(width < 768px) 90vw, 470px" alt="MSA community" className="rounded-2xl w-full object-cover aspect-[4/3]" loading="lazy" width={1280} height={854} />
               </div>
             </div>

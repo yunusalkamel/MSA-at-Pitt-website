@@ -184,7 +184,7 @@ const Prayer = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.06 }}
-                className="liquid-glass-hover prayer-card rounded-2xl"
+                className="polish-prayer-room liquid-glass-hover prayer-card rounded-2xl"
               >
                 <div className={i === 3 ? undefined : "prayer-photo-row"}>
                 <div className="prayer-venue-copy">
@@ -235,7 +235,7 @@ const Prayer = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                data-mosque-side={i===0?"left":"right"} className="liquid-glass-hover prayer-card rounded-2xl"
+                data-mosque-side={i===0?"left":"right"} className="polish-masjid-row liquid-glass-hover prayer-card rounded-2xl"
               >
                 <div className="mosque-information"><h3 className="font-display text-lg font-bold text-foreground mb-1"><LinkField fieldId="mosque-website" href={i===0?"https://icp-pgh.org":"https://attawheed.org"}><TextField id="Prayer_37">{m.name}</TextField> <ExternalLink size={13} aria-hidden="true" /></LinkField></h3>
                 <p className="text-sm text-primary font-semibold mb-3"><TextField id="Prayer_38">{m.distance}</TextField></p>

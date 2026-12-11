@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Instagram, ExternalLink, ArrowRight, CheckCircle2, Users, Calendar, Heart, MessageCircle, Sparkles } from "lucide-react";
+import MembershipForm from "@/components/MembershipForm";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
 import SectionDivider from "@/components/SectionDivider";
@@ -22,7 +23,7 @@ const steps = [
     headline: "Optional membership form",
     copy: "Fill out the form if you’d like to be counted as a member. You can come to events without joining.",
     cta: "Open membership form",
-    href: LINKS.registrationForm,
+    href: "#membership-form",
   },
   {
     num: "02",
@@ -219,7 +220,7 @@ const Join = () => {
 
                     {"cta" in step && step.cta && (
                       <div className="flex flex-col sm:flex-row items-start gap-3">
-                        <LinkField fieldId="join-step-link" href={step.href} target="_blank" rel="noopener noreferrer" className="btn-premium">
+                        <LinkField fieldId="join-step-link" href={step.href} fixedDestination={step.num === "01"} target={step.num === "01" ? undefined : "_blank"} rel={step.num === "01" ? undefined : "noopener noreferrer"} className="btn-premium">
                           <TextField id="Join_13">{step.cta}</TextField> <ArrowRight size={15} />
                         </LinkField>
                         {!hideConfirmation && !joined && step.num === "01" && (
@@ -262,6 +263,7 @@ const Join = () => {
               </motion.div></CardCopies>)}</CardOrder>
           </div>
         </div>
+        <div className="relative z-10"><MembershipForm /></div>
       </section>
 
       {/* Topic change: Steps → What happens next */}
@@ -324,9 +326,7 @@ const Join = () => {
               </TextField></p>
             </div>
             {eventEnd ? <Link to="/events" className="btn-premium flex-shrink-0">See upcoming events <ArrowRight size={15}/></Link> : <LinkField fieldId="join-register"
-              href={LINKS.registrationForm}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#membership-form" fixedDestination
               className="btn-premium flex-shrink-0"
             ><TextField id="Join_27">
               Optional membership form </TextField><ArrowRight size={15} />

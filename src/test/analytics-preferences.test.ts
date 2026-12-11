@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { clarityConsentKey, consentGiven, consentKey, setOptInRequirement } from "@/lib/analyticsPolicy";
+import { clarityPage, clarityConsentKey, consentGiven, consentKey, setOptInRequirement } from "@/lib/analyticsPolicy";
 import { startClarity } from "@/lib/clarity";
 import { visit, trackStory } from "@/lib/traffic";
 
@@ -71,4 +71,11 @@ it("sends page views and story interactions by default, and stops after opting o
   visit("/events");
   trackStory("story_complete", "test-story");
   expect(requests).toHaveBeenCalledTimes(2);
+});
+
+it("does not record the membership form", () => {
+  expect(clarityPage(new URL("https://msaatpitt.org/join#membership-form"))).toBe(false);
+  window.history.replaceState(null, "", "/join");
+  startClarity();
+  expect(window.clarity).toBeUndefined();
 });

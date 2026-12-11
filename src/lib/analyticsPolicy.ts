@@ -32,7 +32,7 @@ export function consentGiven(key = consentKey) {
 }
 
 export function clarityPage(url: URL | Location) {
-  return !!safePage(url.pathname) && safePage(url.pathname) !== "/gallery/album" && ![...new URLSearchParams(url.search).keys()].some(key =>
+  return !!safePage(url.pathname) && !["/gallery/album", "/join"].includes(safePage(url.pathname) || "") && ![...new URLSearchParams(url.search).keys()].some(key =>
     /^(?:code|token|access_token|id_token|email|password|error_description)$/i.test(key)) &&
     !/(?:access_token|error_description)=/.test(url.hash);
 }

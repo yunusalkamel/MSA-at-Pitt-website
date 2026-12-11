@@ -1,3 +1,4 @@
+import { EditorialPhoto } from "@/design/EditorialPhoto";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -33,6 +34,7 @@ export function ResourceGuide({ title, description, chapters, intro, sources }: 
         <h1>{title}</h1>
         <p>{description}</p>
         {intro}
+        {title === "Khutbah guide" && <EditorialPhoto fieldId="khutbah-speaker-photo" photo="river-speaker" />}
       </header>
       <div className="reading-guide-layout">
         <nav aria-label="Guide contents" className="reading-guide-toc">
