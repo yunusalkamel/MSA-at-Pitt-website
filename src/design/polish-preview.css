@@ -1,0 +1,122 @@
+/* This stylesheet is present only on the separate design-review branch.
+   Every treatment is independently reversible, including in dark mode. */
+html.dark[data-polish-dark-surfaces] {
+  --card: 205 22% 11%; --popover: 205 23% 12%; --muted: 202 20% 15%;
+  --muted-foreground: 207 13% 69%; --accent: 199 22% 18%; --border: 200 18% 25%; --input: 202 18% 20%;
+  --glass-bg: rgba(25,37,42,.61); --glass-bg-strong: rgba(25,37,42,.85); --glass-border: rgba(169,181,170,.16);
+}
+html.dark[data-polish-dark-surfaces] .site-refinements :is(.liquid-glass,.liquid-glass-strong,.liquid-glass-hover):not(.home-stats *) {
+  background-color: rgba(25,37,42,.72); border-color: rgba(169,181,170,.19);
+}
+html.dark[data-polish-dark-navigation] .nav-pill::before, html.dark[data-polish-dark-navigation] .glass.nav-resources-menu {
+  background: linear-gradient(155deg,#b2c7c923,#22353b3d); background-color: #17282bb8; border-color: #a9bbb32f;
+}
+html.dark[data-polish-dark-navigation] [data-saved-footer] footer { background: #142427 !important; }
+html.dark[data-polish-dark-navigation] .mobile-nav-close { background: #25383d; }
+
+html[data-polish-layered-shadows] { --polish-shadow: 0 1px 2px #2d271b0d, 0 3px 7px -3px #2d271b18, 0 13px 30px -18px #2d271b33, inset 0 1px 0 #fff8; --polish-floating: 0 2px 4px #18232812, 0 10px 26px -10px #18232832, 0 22px 44px -22px #1823282c, inset 0 1px 0 #fff9; }
+html.dark[data-polish-layered-shadows] { --polish-shadow: 0 1px 2px #0005, 0 5px 12px -5px #0006, 0 13px 30px -18px #0009, inset 0 1px 0 #d5e7df15; --polish-floating: 0 2px 4px #0005, 0 8px 24px -8px #0008, 0 20px 40px -20px #0009, inset 0 1px 0 #d5e7df22; }
+html[data-polish-layered-shadows] .site-refinements main :is(.glass-card,.glass-card-strong,.glass-card-hover,.liquid-glass,.liquid-glass-hover,.liquid-glass-strong,.resource-tile):not(.home-stats *, .home-hero *, .daily-prayers *, .audit-focus-card, .audit-about-focus *, a, button, span) { box-shadow: var(--polish-shadow); }
+html[data-polish-layered-shadows] .nav-pill::before, html[data-polish-layered-shadows] .glass.nav-resources-menu { box-shadow: var(--polish-floating); }
+html[data-polish-layered-shadows] .nav-pill[data-scrolled]::before { box-shadow: var(--polish-floating); }
+html[data-polish-hover-motion] main :is(.glass-card-hover,.liquid-glass-hover,.content-card):not(.home-hero *, .home-stats *) { transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+html[data-polish-hover-motion] main :is(.glass-card-hover,.liquid-glass-hover,.content-card):hover { transform: none !important; }
+html[data-polish-hover-motion] .site-refinements :is(.btn-premium,.btn-premium-secondary):hover { transform: none; }
+html[data-polish-hover-motion] :is(.btn-premium,.btn-premium-secondary) { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+
+/* Ordinary informational entrances, not the storytelling hero or interactive panels. */
+html[data-polish-card-motion] :is(.audit-focus-card,.audit-contact-card,.prayer-card,.audit-guide-section,.join-community-card,.polish-chaplain-frame,.polish-board-frame,[data-audit-page="/"] .polish-home-subscribe) { opacity: 1 !important; transform: none !important; }
+html[data-polish-card-motion] [data-saved-section="our-story"] .grid > [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+html[data-polish-utility-motion] [data-audit-page]:not([data-audit-page="/"]) .page-hero:not(.photo-page-hero) :is(h1,p)[style*="opacity"],
+html[data-polish-utility-motion] .photo-page-hero-copy { opacity: 1 !important; transform: none !important; }
+html[data-polish-event-sheet-motion] :is(.polish-event-overlay,.polish-event-sheet) { animation-duration: 160ms !important; animation-timing-function: cubic-bezier(.2,.75,.25,1) !important; }
+@media(min-width:640px) { html[data-polish-event-sheet-motion] .polish-event-sheet { --tw-enter-scale: .99; --tw-exit-scale: .99; } }
+html[data-polish-resources-motion] .resource-tile { --resource-motion: 460ms cubic-bezier(.22,.68,.24,1); }
+html[data-polish-resources-motion] .resource-tile .tile-info > svg { transform: none !important; transition: opacity 200ms ease; }
+html[data-polish-gallery-motion] [data-audit-page="/gallery"] main :is(img,[class*="group-hover:scale"]):not(.recap-viewer *) { transform: none !important; transition: opacity 180ms ease, outline-color 180ms ease; }
+
+/* Flatten only the explicitly selected decorative frames. */
+html[data-polish-verse-framing] main :is(.glass-card-strong,.glass-card).glass-glow,
+html[data-polish-home-event-aside] .polish-event-aside,
+html[data-polish-home-story-frame] .polish-home-story-frame,
+html[data-polish-about-story-frame] .polish-about-story-frame,
+html[data-polish-home-subscribe] .polish-home-subscribe,
+html[data-polish-home-pillars] [data-audit-page="/"] .audit-focus-card,
+html[data-polish-about-pillars] .audit-about-focus .content-card,
+html[data-polish-events-calendar] .polish-calendar-frame,
+html[data-polish-prayer-rooms] .polish-prayer-room,
+html[data-polish-prayer-rooms-local] .polish-masjid-row,
+html[data-polish-resources-actions] .polish-resource-actions,
+html[data-polish-guide-note] .polish-guide-note,
+html[data-polish-chaplain-frame] .polish-chaplain-frame,
+html[data-polish-board-frame] .polish-board-frame,
+html[data-polish-join-cta] .polish-join-cta,
+html[data-polish-contact-methods] .audit-contact-card {
+  background: transparent !important; box-shadow: none !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 0 !important;
+}
+html[data-polish-verse-framing] main :is(.glass-card-strong,.glass-card).glass-glow { border-top: 1px solid hsl(var(--border)) !important; border-bottom: 1px solid hsl(var(--border)) !important; padding: 1.3rem 0 !important; }
+html[data-polish-verse-framing] main .glass-glow::before { display:none; }
+html[data-polish-home-story-frame] .group:has(> .polish-home-story-frame) > [class*="blur"],
+html[data-polish-about-story-frame] .group:has(> .polish-about-story-frame) > [class*="blur"] { display: none; }
+html[data-polish-home-story-frame] .polish-home-story-frame, html[data-polish-about-story-frame] .polish-about-story-frame { padding: 0 !important; }
+html[data-polish-home-story-frame] .polish-home-story-frame img, html[data-polish-about-story-frame] .polish-about-story-frame img { border-radius: 12px !important; }
+html[data-polish-home-event-aside] .polish-event-aside { border-inline-start: 1px solid hsl(var(--border)) !important; }
+html[data-polish-home-subscribe] .polish-home-subscribe { --tw-ring-shadow: 0 0 #0000 !important; border-block: 1px solid hsl(var(--border)) !important; padding-inline: 0 !important; }
+html[data-polish-home-pillars] [data-audit-page="/"] .audit-focus-card, html[data-polish-about-pillars] .audit-about-focus .content-card { padding: 0 !important; }
+html[data-polish-home-pillars] .audit-focus-card > :is(.gold-gradient,[class*="bg-gradient-to-br"]),
+html[data-polish-about-pillars] .audit-about-focus .community-card-photo + div { width: 25px; height: 25px; color: var(--gold-text); background: none !important; box-shadow: none !important; margin-bottom: 7px; justify-content: flex-start; }
+html[data-polish-about-pillars] .audit-about-focus .community-card-photo + div svg { color: var(--gold-text); width: 19px; height: 19px; }
+html[data-polish-home-welcome] .welcome-path article { background: transparent !important; border: 0 !important; padding: 12px 0 !important; border-top: 1px solid hsl(var(--border)) !important; border-radius: 0 !important; }
+html[data-polish-home-welcome] .welcome-path article + article { border-top-color: hsl(var(--secondary) / .6) !important; }
+html[data-polish-events-calendar] .polish-calendar-frame { padding-inline: 0 !important; }
+html[data-polish-prayer-rooms] .polish-prayer-room,
+html[data-polish-prayer-rooms-local] .polish-masjid-row { border-bottom: 1px solid hsl(var(--border)) !important; padding-inline: 0 !important; }
+html[data-polish-resources-actions] .polish-resource-actions, html[data-polish-join-cta] .polish-join-cta { border-top: 1px solid hsl(var(--border)) !important; padding-inline: 0 !important; }
+html[data-polish-guide-note] .polish-guide-note { border-inline-start: 2px solid hsl(var(--primary)) !important; }
+html[data-polish-chaplain-frame] .polish-chaplain-frame > div > div:first-child { background: transparent !important; padding-inline: 0; }
+html[data-polish-chaplain-frame] .polish-chaplain-frame > div > div:last-child { padding-right: 0; }
+html[data-polish-faq-rows] .polish-faq-row { border: 0 !important; border-bottom: 1px solid hsl(var(--border)) !important; border-radius: 0 !important; }
+html[data-polish-faq-rows] .polish-faq-row > button { background: transparent; padding-inline: 3px; }
+html[data-polish-faq-rows] .polish-faq-row > div > div { padding-inline: 3px; }
+html[data-polish-board-frame] .polish-board-frame { padding-inline: 0 !important; }
+html[data-polish-join-photo-cards] .join-community-card { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0; }
+html[data-polish-join-photo-cards] .join-community-card > img { border-radius: 12px; }
+html[data-polish-contact-methods] .audit-contact-card { padding: 16px 2px !important; border-top: 1px solid hsl(var(--border)) !important; }
+@media(max-width:767px) { html[data-polish-event-aside] .polish-event-aside { border-inline-start: 0; } html[data-polish-chaplain-frame] .polish-chaplain-frame > div > div:last-child { padding-inline: 0; } }
+
+/* Five real-photo suggestions; never added to the production site. */
+.polish-photo-suggestion { width: min(100%, 740px); margin: 30px auto; }
+.polish-photo-suggestion img { display:block; width: 100%; height: auto; aspect-ratio: 2.3; object-fit: cover; border-radius: 12px; }
+.polish-photo-suggestion figcaption { font-size: .78rem; line-height: 1.4; color: hsl(var(--muted-foreground)); padding-top: 8px; }
+.polish-photo-suggestion figcaption span { color: var(--gold-text); font-weight: 650; }
+.dark .polish-photo-suggestion figcaption span { color: #e5c477; }
+
+/* Comparison controls deliberately look distinct from the public site. */
+.polish-panel { position: fixed; z-index: 90; bottom: 76px; right: 14px; width: min(360px,calc(100vw - 28px)); border: 1px solid hsl(var(--border)); border-radius: 13px; background: hsl(var(--background)); color: hsl(var(--foreground)); box-shadow: 0 3px 10px #0002,0 16px 48px #0003; font-family: system-ui,sans-serif; font-size: 13px; }
+.polish-panel-toggle { display: flex; gap: 9px; width: 100%; padding: 12px 13px; align-items: center; text-align: left; font-weight: 700; min-height: 46px; }
+.polish-panel-toggle span { flex: 1; } .polish-panel-toggle small { color: hsl(var(--muted-foreground)); margin-left: 5px; font-weight: 500; font-size: 11px; }
+.polish-panel-open { padding: 0 13px 13px; }
+.polish-panel-note { color: hsl(var(--muted-foreground)); font-size: 11.5px; line-height: 1.55; margin: 8px 0; }
+.polish-panel-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.polish-panel-actions button { color: hsl(var(--foreground)); background: hsl(var(--card)); display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 7px 9px; border: 1px solid hsl(var(--border)); border-radius: 7px; font-weight: 650; font-size: 11.5px; }
+.polish-panel-actions button:hover { border-color: hsl(var(--primary)); }
+.polish-all { display: flex; align-items: center; gap: 7px; margin: 10px 0 7px; font-size: 12px; }
+.polish-panel input[type=checkbox] { width: 17px; height: 17px; accent-color: #96731e; flex-shrink: 0; }
+.polish-page-links { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 7px; margin-bottom: 7px; scrollbar-width: thin; }
+.polish-page-links a { padding: 5px 7px; border-radius: 5px; border: 1px solid hsl(var(--border)); white-space: nowrap; font-size: 11.5px; }
+.polish-page-links a[aria-current] { color: hsl(var(--background)); background: hsl(var(--foreground)); }
+.polish-panel-scroll { max-height: min(48vh,420px); overflow: auto; scrollbar-width: thin; padding-right: 4px; }
+.polish-panel-scroll details { border-top: 1px solid hsl(var(--border)); }
+.polish-panel-scroll summary { cursor: pointer; padding: 10px 0; font-weight: 750; }
+.polish-panel-scroll summary a { text-decoration: underline; text-underline-offset: 3px; }
+.polish-panel-scroll fieldset { min-width: 0; padding: 6px 0; border: 0; }
+.polish-panel-scroll legend { font-size: 10px; color: hsl(var(--muted-foreground)); font-weight: 650; text-transform: uppercase; letter-spacing: .07em; }
+.polish-check { cursor: pointer; display: flex; gap: 8px; align-items: start; padding: 8px 0; }
+.polish-check span { min-width: 0; } .polish-check strong { display:block; font-size: 12.5px; line-height: 1.3; }
+.polish-check small { display: block; font-size: 11px; line-height: 1.45; color: hsl(var(--muted-foreground)); margin-top: 3px; }
+.polish-panel :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+@media(max-width:600px) { .polish-panel { bottom: 12px; right: 8px; width: min(330px,calc(100vw - 16px)); } .polish-panel-scroll { max-height: 32dvh; } }
+@media (prefers-reduced-motion:no-preference) {
+  html[data-polish-prayer-motion] [data-audit-page="/resources/prayer"] .prayer-pulse::after { animation: polish-prayer-pulse 1.8s ease-out 1; }
+  @keyframes polish-prayer-pulse { from { opacity: .32; transform: scale(.95); } to { opacity: 0; transform: scale(1.38); } }
+}

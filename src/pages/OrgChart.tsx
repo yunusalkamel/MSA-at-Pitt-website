@@ -1,3 +1,4 @@
+import { PreviewPhoto } from "@/design/PolishPreview";
 import { PageHero } from "@/components/PageHero";
 import { ContentScope, TextField } from "@/editor/content";
 import { motion } from "framer-motion";
@@ -46,7 +47,8 @@ const BoardPage = () => {
 
       <section className="section-padding !pt-6">
         <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="glass-card rounded-2xl p-6 md:p-10">
+          <PreviewPhoto id="board-photo" photo="meeting" />
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="polish-board-frame glass-card rounded-2xl p-6 md:p-10">
             <OrgChart />
           </motion.div>
         </div>

@@ -124,7 +124,7 @@ const Index = () => {
           <div className="grid md:grid-cols-2 gap-7 md:gap-16 items-center">
             <motion.div initial={animateIntro && { opacity: 0, x: -24 }} whileInView={animateIntro ? { opacity: 1, x: 0 } : undefined} viewport={{ once: true }} transition={{ duration: 0.55 }} className="relative group">
               <div className="absolute -inset-1.5 bg-gradient-to-br from-primary/30 via-secondary/15 to-primary/20 opacity-40 group-hover:opacity-60 transition-opacity duration-500 blur-sm" style={{ borderRadius: '22px' }} />
-              <div className="relative liquid-glass p-3" style={{ borderRadius: '20px' }}>
+              <div className="polish-home-story-frame relative liquid-glass p-3" style={{ borderRadius: '20px' }}>
                 <ContentScope id="Index_18"><SanityImage
                   source={cms?.communityImage}
                   fallbackSrc={communityPhoto("gala-portraits").src}
@@ -243,7 +243,7 @@ const Index = () => {
                 </div>
               </div>
             </div>
-            <div className="w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
+            <div className="polish-event-aside w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
               <p className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"><TextField id="Index_48">See all events</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
               <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>
@@ -320,7 +320,7 @@ const Index = () => {
       <section className="section-padding relative overflow-hidden">
         <div className="absolute inset-0 gradient-section-emerald-soft" />
         <div className="max-w-4xl mx-auto px-4 relative z-10">
-          <div className="liquid-glass-strong rounded-3xl p-6 md:p-10 text-center ring-1 ring-jannah-mid/20 shadow-[0_4px_40px_rgba(20,128,102,0.12)]">
+          <div className="polish-home-subscribe liquid-glass-strong rounded-3xl p-6 md:p-10 text-center ring-1 ring-jannah-mid/20 shadow-[0_4px_40px_rgba(20,128,102,0.12)]">
             <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-3 audit-calendar-eyebrow"><TextField id="Index_53">Never miss an event</TextField></p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-3"><TextField id="Index_54">
               Subscribe once to </TextField><span className="text-gradient-gold italic"><TextField id="Index_55">stay in sync.</TextField></span>

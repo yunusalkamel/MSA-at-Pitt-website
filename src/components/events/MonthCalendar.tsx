@@ -102,7 +102,7 @@ const MonthView = ({
   };
 
   return (
-    <div className="glass-card-strong p-4 md:p-6 rounded-2xl">
+    <div className="polish-calendar-frame glass-card-strong p-4 md:p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-5 gap-2">
         <button onClick={onPrev} aria-label="Previous month"
           className="glass-card w-9 h-9 flex items-center justify-center hover:border-primary/30 transition-colors rounded-xl flex-shrink-0">
@@ -243,7 +243,7 @@ const MobileMonthView = ({
   while (cells.length % 7 !== 0) cells.push(null);
 
   return (
-    <div className="glass-card-strong p-3 rounded-2xl">
+    <div className="polish-calendar-frame glass-card-strong p-3 rounded-2xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-3 gap-2">
         <button onClick={onPrev} aria-label="Previous month"
@@ -398,7 +398,7 @@ const WeekView = ({
   };
 
   return (
-    <div className="glass-card-strong p-4 rounded-2xl">
+    <div className="polish-calendar-frame glass-card-strong p-4 rounded-2xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-4 gap-2">
         <button onClick={onPrevWeek} aria-label="Previous week"

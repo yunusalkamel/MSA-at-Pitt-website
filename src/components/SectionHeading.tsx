@@ -1,5 +1,6 @@
 import { TextField } from "@/editor/content";
 import { useAuditChange } from "@/design/audit-state";
+import { usePolish } from "@/design/polish-state";
 import { motion } from "framer-motion";
 
 interface SectionHeadingProps {
@@ -12,12 +13,13 @@ interface SectionHeadingProps {
 
 const SectionHeading = ({ label, title, subtitle, center = true, className = "" }: SectionHeadingProps) => {
   const quiet = useAuditChange("quiet-motion");
+  const gentle = usePolish("heading-motion");
   return (
     <motion.div
-      initial={quiet ? false : { opacity: 0, y: 16 }}
+      initial={quiet ? false : gentle ? { opacity: 0 } : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
+      transition={{ duration: gentle ? .18 : .45 }}
       className={`section-heading mb-6 md:mb-8 ${center ? "text-center" : ""} ${className}`}
     >
       {label && (

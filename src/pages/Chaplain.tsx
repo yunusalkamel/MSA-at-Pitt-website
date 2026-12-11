@@ -51,7 +51,7 @@ const Chaplain = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="glass-card-strong rounded-2xl overflow-hidden"
+          className="polish-chaplain-frame glass-card-strong rounded-2xl overflow-hidden"
         >
           <div className="grid md:grid-cols-[280px_1fr] gap-0">
             <div className="flex items-center justify-center bg-secondary/5 p-4 md:p-5">
