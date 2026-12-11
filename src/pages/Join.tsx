@@ -312,7 +312,7 @@ const Join = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.35, duration: 0.45 }}
-            className="mt-10 glass-card-strong rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6"
+            className="polish-join-cta mt-10 glass-card-strong rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6"
           >
             <div className="w-12 h-12 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
               <CheckCircle2 size={22} className="text-primary" />

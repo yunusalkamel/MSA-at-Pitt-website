@@ -7,6 +7,8 @@ import { useChaplainDetails } from "@/hooks/useChaplainDetails";
 import { PageHero } from "@/components/PageHero";
 import { TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
 import { useState } from "react";
+import { PreviewPhoto } from "@/design/PolishPreview";
+import { usePolish } from "@/design/polish-state";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
@@ -82,6 +84,7 @@ const FALLBACK_FAQS: FAQItem[] = [
 
 const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
   const [open, setOpen] = useState(false);
+  const crisp = usePolish("faq-motion");
   const direct = useAuditChange("faq-copy");
   let answer = item.a;
   if (/anonymous|feedback|suggestions/i.test(item.q)) answer = <>Send suggestions or concerns through our <Link className="text-primary underline underline-offset-2" to="/contact#feedback">anonymous feedback form</Link>. No sign-in is required.</>;
@@ -95,10 +98,10 @@ const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={crisp ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.04 }}
-      className="border border-border/50 rounded-2xl overflow-hidden"
+      transition={{ delay: crisp ? 0 : index * 0.04 }}
+      className="polish-faq-row border border-border/50 rounded-2xl overflow-hidden"
     >
       <button
         onClick={() => setOpen((v) => !v)}
@@ -119,7 +122,7 @@ const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: "easeInOut" }}
+            transition={{ duration: crisp ? .14 : .22, ease: "easeInOut" }}
             className="overflow-hidden"
           >
             <div className="px-5 md:px-6 pb-5 md:pb-6 pt-1 font-body text-muted-foreground text-sm md:text-base leading-relaxed">
@@ -200,6 +203,7 @@ const FAQ = () => {
       <SectionDivider />
 
       <section className="section-padding-sm gradient-section-gold-soft">
+        <PreviewPhoto id="faq-photo" photo="riverside-breakfast" />
         <div className="max-w-2xl mx-auto">
           <div className="glass-card-strong glass-glow p-8 md:p-12">
             <ContentScope id="FAQ_19"><ArabicVerse

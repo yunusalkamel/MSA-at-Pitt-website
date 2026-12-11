@@ -226,7 +226,7 @@ const NewToPitt = () => {
 
         <ContentScope id="NewToPitt_28"><Section icon={Users} title="Social Life & Community" photo="/photos/community/rink-group.webp" delay={0.25}>
           <ContentScope id="NewToPitt_29"><Bullets items={socialLife} /></ContentScope>
-          <div className="liquid-glass p-4 mt-4 border-l-2 border-primary/30">
+          <div className="polish-guide-note liquid-glass p-4 mt-4 border-l-2 border-primary/30">
             <p className="text-sm text-foreground italic leading-relaxed"><TextField id="NewToPitt_30">
               "A man is upon the religion of his best friend, so let one of you look at whom he befriends."
             </TextField></p>

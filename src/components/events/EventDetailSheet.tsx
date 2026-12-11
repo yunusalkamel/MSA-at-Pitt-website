@@ -37,11 +37,11 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
     <DialogPrimitive.Root open={!!event} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogPrimitive.Portal>
         {/* Backdrop */}
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="polish-event-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content — bottom sheet on mobile, centered modal on sm+ */}
         <DialogPrimitive.Content
-          className="fixed z-50 bg-background shadow-2xl outline-none
+          className="polish-event-sheet fixed z-50 bg-background shadow-2xl outline-none
             bottom-0 left-0 right-0 rounded-t-3xl rounded-b-none max-h-[92dvh] overflow-y-auto
             sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2
             sm:max-w-lg sm:w-full sm:rounded-2xl sm:max-h-[90dvh]

@@ -146,7 +146,7 @@ const Resources = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-10 liquid-glass-hover p-5 sm:p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6"
+            className="polish-resource-actions mt-10 liquid-glass-hover p-5 sm:p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6"
           >
             <div>
               <p className="font-display text-lg font-bold text-foreground mb-1"><TextField id="Resources_43">Stay Connected</TextField></p>
