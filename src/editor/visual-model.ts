@@ -84,7 +84,7 @@ export type VisualCollection = { kind: "collection"; type: CollectionType; items
 export const builtInPages: Record<string, string> = {
   "/": "Home", "/about": "About", "/events": "Events", "/gallery": "Gallery",
   "/join": "Join", "/contact": "Contact", "/resources": "Resources",
-  "/resources/new-to-pitt": "New to Pitt", "/resources/prayer": "Prayer",
+  "/resources/new-to-pitt": "New to Pitt", "/resources/new-to-islam": "New to Islam", "/resources/khutbah-guide": "Khutbah guide", "/resources/prayer": "Prayer",
   "/resources/chaplain": "Chaplain",
   "/resources/faq": "FAQ", "/board": "Board",
 };

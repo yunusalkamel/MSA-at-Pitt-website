@@ -1,0 +1,24 @@
+.feedback-section { margin-top: 36px; padding-top: 30px; scroll-margin-top: calc(var(--nav-offset) + 16px); border-top: 1px solid hsl(var(--border)); }
+.feedback-inner { max-width: 1024px; margin-inline: auto; display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(22px,5vw,65px); align-items: start; }
+.feedback-panel { min-width: 0; }
+.feedback-form { display: grid; gap: 10px; }
+.feedback-form label { font: 650 .94rem/1.5 var(--font-body), sans-serif; }
+.feedback-form label:not(:first-child) { margin-top: 8px; }
+.feedback-form select, .feedback-form textarea { width: 100%; background: hsl(var(--card)); color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); border-radius: 10px; font: 400 1rem/1.5 var(--font-body), sans-serif; padding: 12px; }
+.feedback-form select { min-height: 46px; }
+.feedback-form textarea { resize: vertical; min-height: 140px; }
+.feedback-form :is(select,textarea):focus { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
+.feedback-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.feedback-submit { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.feedback-submit span { color: hsl(var(--muted-foreground)); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.feedback-submit button:disabled { opacity: .55; cursor: not-allowed; }
+.feedback-inline-link { font-size: .84rem; text-decoration: underline; text-underline-offset: 3px; color: var(--gold-text,hsl(var(--foreground))); min-height: 40px; }
+.dark .feedback-inline-link { color: #e5c477; }
+.feedback-fallback { margin-top: 8px; }
+.feedback-fallback iframe { border: 1px solid hsl(var(--border)); border-radius: 10px; margin-top: 8px; background: #fff; }
+.feedback-error { font-size: .88rem; line-height: 1.6; color: hsl(var(--foreground)); border-left: 2px solid hsl(var(--primary)); padding-left: 10px; }
+.feedback-success { display: grid; gap: 10px; padding: 18px 0; }
+.feedback-success svg { color: hsl(var(--primary)); }
+.feedback-success h3 { font-weight: 700; font-size: 1.15rem; }
+.feedback-success button { justify-self: start; }
+@media(max-width: 720px) { .feedback-inner { grid-template-columns: 1fr; } }

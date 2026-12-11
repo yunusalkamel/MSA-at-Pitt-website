@@ -107,6 +107,14 @@
       "destination": "/resources/new-to-pitt.html"
     },
     {
+      "source": "/resources/new-to-islam",
+      "destination": "/resources/new-to-islam.html"
+    },
+    {
+      "source": "/resources/khutbah-guide",
+      "destination": "/resources/khutbah-guide.html"
+    },
+    {
       "source": "/resources/chaplain",
       "destination": "/resources/chaplain.html"
     },
@@ -165,6 +173,11 @@
     {
       "source": "/prayer-times",
       "destination": "/resources/prayer",
+      "permanent": true
+    },
+    {
+      "source": "/khutbah-guide",
+      "destination": "/resources/khutbah-guide",
       "permanent": true
     }
   ]

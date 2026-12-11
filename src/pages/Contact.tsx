@@ -2,6 +2,7 @@ import { PageHero } from "@/components/PageHero";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
 import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar, Instagram } from "lucide-react";
+import FeedbackForm from "@/components/FeedbackForm";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
 import ArabicVerse from "@/components/ArabicVerse";
@@ -186,7 +187,7 @@ const Contact = () => {
                 </TextField></p>
               </div>
               <div className="mt-auto">
-                <LinkField fieldId="contact-feedback-form" href={LINKS.anonymousFeedback} target="_blank" rel="noopener noreferrer"
+                <LinkField fieldId="contact-feedback-form" href="#feedback" fixedDestination
                   className="btn-premium text-sm px-5 py-2.5 w-full justify-center"><TextField id="Contact_20">
                   Leave Feedback </TextField><ArrowRight size={14} />
                 </LinkField>
@@ -199,6 +200,7 @@ const Contact = () => {
             <LinkField fieldId="Contact_destination_2" href={`mailto:${LINKS.email}`} className="text-primary hover:underline"><TextField id="Contact_22">{LINKS.email}</TextField></LinkField>
           </p>
         </div>
+        <FeedbackForm />
       </section>
 
       {/* Closing — Quran 41:34 (repel evil with what is better) fits Contact (communication context) */}

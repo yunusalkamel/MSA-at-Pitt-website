@@ -21,6 +21,8 @@ const FAQ = lazy(() => import("./pages/FAQ.tsx"));
 const Prayer = lazy(() => import("./pages/Prayer.tsx"));
 const Chaplain = lazy(() => import("./pages/Chaplain.tsx"));
 const OrgChart = lazy(() => import("./pages/OrgChart.tsx"));
+const NewToIslam = lazy(() => import("./pages/NewToIslam.tsx"));
+const KhutbahGuide = lazy(() => import("./pages/KhutbahGuide.tsx"));
 const WhatIsIslam = lazy(() => import("./pages/WhatIsIslam.tsx"));
 const VisualPage = lazy(() => import("./pages/VisualPage.tsx"));
 
@@ -50,6 +52,9 @@ const App = () => (
               <Route path="/contact" element={<Contact />} />
               <Route path="/resources" element={<Resources />} />
               <Route path="/resources/new-to-pitt" element={<NewToPitt />} />
+              <Route path="/resources/new-to-islam" element={<NewToIslam />} />
+              <Route path="/resources/khutbah-guide" element={<KhutbahGuide />} />
+              <Route path="/khutbah-guide" element={<Navigate to="/resources/khutbah-guide" replace />} />
               <Route path="/resources/prayer-locations" element={<Navigate to="/resources/prayer" replace />} />
               <Route path="/resources/prayer-times" element={<Navigate to="/resources/prayer" replace />} />
               <Route path="/resources/prayer" element={<Prayer />} />

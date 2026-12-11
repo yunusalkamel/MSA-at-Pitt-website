@@ -86,6 +86,7 @@ function NextSteps({ openScriptures, optional }: { openScriptures: () => void; o
         <h3>Keep reading</h3>
         <p>Read the Quran, explore the teaching of Islam, or look at how Muslims understand earlier scriptures.</p>
         <div className="islam-actions">
+          <Link className="islam-action" to="/resources/new-to-islam">New to Islam guide <ArrowRight size={16} aria-hidden="true" /></Link>
           <a className="islam-action" href="https://quran.com/" target="_blank" rel="noopener noreferrer">Read the Quran <ExternalLinkMark /></a>
           <a className="islam-action" href="https://yaqeeninstitute.org/" target="_blank" rel="noopener noreferrer">Yaqeen Institute <ExternalLinkMark /></a>
           {!optional && <button type="button" className="islam-action" onClick={openScriptures}>Earlier scriptures <ArrowRight size={16} aria-hidden="true" /></button>}
@@ -110,7 +111,7 @@ const chapterDescriptions = [
   "Common questions and ways to continue",
 ];
 
-function Welcome({ goTo }: { goTo: (id: string) => void }) {
+function Welcome({ goTo, resume }: { goTo: (id: string) => void; resume: string | null }) {
   return (
     <div className="islam-welcome">
       <p lang="ar" dir="rtl" className="islam-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
@@ -118,8 +119,9 @@ function Welcome({ goTo }: { goTo: (id: string) => void }) {
       <p className="islam-intro">{coreGuide[0].description} Read at your own pace. There is no prior knowledge required.</p>
       <div className="islam-welcome-actions">
         <button type="button" className="btn-premium islam-main-action" onClick={() => goTo("basics")}>Begin <ArrowRight size={18} aria-hidden="true" /></button>
-        <button type="button" className="islam-action" onClick={() => goTo("s-why")}>Explore earlier scriptures <ArrowRight size={15} aria-hidden="true" /></button>
+        {resume && <button type="button" className="islam-action" onClick={() => goTo(resume)}>Continue reading <ArrowRight size={15} aria-hidden="true" /></button>}
       </div>
+      <p className="islam-optional-link"><button type="button" className="islam-action" onClick={() => goTo("s-why")}>Optional: earlier scriptures <ArrowRight size={15} aria-hidden="true" /></button></p>
       <div className="islam-chapter-list" aria-label="Guide chapters">
         {coreGuide.slice(1).map((step, index) => <button type="button" key={step.id} onClick={() => goTo(step.id)}>
           <span className="islam-chapter-number">{String(index + 1).padStart(2, "0")}</span>
@@ -154,6 +156,17 @@ export default function WhatIsIslam() {
   const previousStep = useRef(step.id);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
+  const [resume, setResume] = useState<string | null>(() => {
+    try {
+      const saved = localStorage.getItem("msa-islam-guide-step");
+      return saved && saved !== "welcome" && guideTracks.some(t => t.steps.some(s => s.id === saved)) ? saved : null;
+    } catch { return null; }
+  });
+  useEffect(() => {
+    if (step.id === "welcome") return;
+    setResume(step.id);
+    try { localStorage.setItem("msa-islam-guide-step", step.id); } catch { /* Optional device storage. */ }
+  }, [step.id]);
 
   const goTo = (id: string) => {
     setCopyStatus("");
@@ -242,7 +255,7 @@ export default function WhatIsIslam() {
         </div>
 
         <article ref={readingRef} className={`islam-reading ${isWelcome ? "islam-reading-welcome" : ""}`} aria-labelledby="guide-title" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onTouchCancel={() => { touchStart.current = null; }}>
-          {isWelcome ? <Welcome goTo={goTo} /> : <>
+          {isWelcome ? <Welcome goTo={goTo} resume={resume} /> : <>
             <header className="islam-step-header">
               <h1 id="guide-title" tabIndex={-1}>{step.title}</h1>
               <p className="islam-intro">{step.description}</p>

@@ -42,16 +42,15 @@ const resources = [
     icon: Moon, emoji: "🌙", title: "Revert Resources",
     desc: "Just taken your shahada, or exploring Islam? This guide was made with you in mind.",
     backDesc: "Step-by-step guidance for new Muslims, from learning how to pray, to finding a supportive community, to understanding the basics of Islamic practice.",
-    ctas: [{ label: "Explore", href: "https://revert-resources.carrd.co/", internal: false }],
+    ctas: [{ label: "Read the guide", href: "/resources/new-to-islam", internal: true }],
     gradient: "from-[#14345A] to-[#11233C]",
   },
   {
     icon: MessageSquare, emoji: "💬", title: "Anonymous Suggestions",
     desc: "Have feedback for the MSA board? Share it anonymously. We read every response.",
-    backDesc: "Your voice matters. Completely anonymous, no login required. A trusted sister on the board reads responses from the sisters-only form.",
+    backDesc: "Share suggestions or concerns with the board. No login is required.",
     ctas: [
-      { label: "General Form", href: "https://docs.google.com/forms/d/e/1FAIpQLSf4Mxrk2dXPCS5v9pu0HIAjrc0D7fEoXaAinYgqZ-Qfi_2oig/viewform?usp=sharing", internal: false },
-      { label: "Sisters Form", href: "#sisters-form-placeholder", internal: false, secondary: true },
+      { label: "Leave feedback", href: "/contact#feedback", internal: true },
     ],
     gradient: "from-[#8A6212] to-[var(--gold-muted)]",
   },
@@ -131,6 +130,14 @@ const Resources = () => {
               {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
               ...resources.slice(1).map((resource,index)=>({title:resource.title,card:resourceCard(resource,index+1)})),
             ]} identity={item=>item.title} label={item=>item.title}>{item=>item.card}</CardOrder>
+          </div>
+
+          <div className="mt-9 border-t border-border/70 pt-5">
+            <h2 className="font-display text-2xl font-bold mb-3">Islamic guides</h2>
+            <div className="divide-y divide-border/60">
+              <Link to="/resources/new-to-islam" className="flex items-center justify-between gap-3 py-3 group"><span><strong className="font-semibold">New to Islam</strong><span className="block text-sm text-muted-foreground mt-1">Shahada, daily prayer and finding community.</span></span><span className="text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span></Link>
+              <Link to="/resources/khutbah-guide" className="flex items-center justify-between gap-3 py-3 group"><span><strong className="font-semibold">Khutbah guide</strong><span className="block text-sm text-muted-foreground mt-1">A preparation checklist, outline, Arabic passages and topic ideas.</span></span><span className="text-primary group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span></Link>
+            </div>
           </div>
 
           {/* Bottom action row — calendar subscriptions + linktree */}

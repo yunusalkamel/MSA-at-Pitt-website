@@ -39,6 +39,14 @@ describe("unlisted Islam guide", () => {
     expect(screen.getByText("Step 1 of 7")).toBeInTheDocument();
   });
 
+  it("offers a saved reading position when returning to the welcome", () => {
+    localStorage.setItem("msa-islam-guide-step", "god");
+    renderGuide();
+    fireEvent.click(screen.getByRole("button", { name: "Continue reading" }));
+    expect(screen.getByTestId("guide-hash")).toHaveTextContent("#god");
+    localStorage.removeItem("msa-islam-guide-step");
+  });
+
   it("supports scripture tab navigation and inline questions", () => {
     renderGuide("#god/origin");
     const region = screen.getByRole("region", { name: "Why does the universe exist?" });
