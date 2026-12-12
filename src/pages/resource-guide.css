@@ -53,3 +53,59 @@
   .reading-guide-toc a { padding: 9px 0; font-size: .82rem; }
   .reading-guide-chapter { padding-block: 24px; }
 }
+
+.new-to-islam-guide {
+  --guide-accent: #146354;
+  --guide-wash: #e8f1e8;
+  --guide-blue: #e8efff;
+  --guide-blue-text: #193d75;
+  --guide-blue-note: #35547f;
+}
+.dark .new-to-islam-guide {
+  --guide-accent: #a4ddc1;
+  --guide-wash: #1d3434;
+  --guide-blue: #dfe9ff;
+}
+.new-to-islam-guide .reading-guide-back,
+.new-to-islam-guide .reading-guide-number,
+.new-to-islam-guide .reading-guide-toc a span { color: var(--guide-accent); }
+.new-to-islam-guide .guide-quote {
+  background: var(--guide-wash);
+  border: 0;
+  border-radius: 12px;
+  padding: 16px clamp(16px, 3vw, 24px);
+}
+.islam-starting-resources { margin-top: clamp(24px, 4vw, 36px); }
+.islam-starting-resources h2 { margin-bottom: 14px; font-size: 1.5rem; }
+.islam-resource-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(12px, 2.4vw, 24px);
+}
+.islam-yaqeen-link {
+  background: var(--guide-blue);
+  color: var(--guide-blue-text);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 7px;
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 12px;
+}
+.islam-yaqeen-link img { width: min(170px, 75%); height: auto; margin-bottom: 6px; }
+.islam-yaqeen-link strong { display: flex; align-items: center; gap: 7px; font-size: 1rem; }
+.islam-yaqeen-link span { color: var(--guide-blue-note); font-size: .9rem; }
+.new-to-islam-guide .islam-yaqeen-link:hover { color: var(--guide-blue-text); text-decoration: underline; text-underline-offset: 4px; }
+.islam-resource-list { border-block: 1px solid var(--reading-line); display: grid; }
+.islam-resource-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  line-height: 1.35;
+}
+.islam-resource-list a + a { border-top: 1px solid var(--reading-line); }
+.islam-resource-list svg { color: var(--guide-accent); }
+.islam-resource-list small { display: block; color: hsl(var(--muted-foreground)); margin-top: 4px; }
+@media (max-width: 700px) { .islam-resource-links { grid-template-columns: 1fr; } }

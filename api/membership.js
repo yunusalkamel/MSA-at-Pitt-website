@@ -1,7 +1,9 @@
 import { isSiteOrigin } from "../shared/site-origin.js";
-import { membershipQuestions, membershipResponseUrl } from "../shared/membership-form.js";
+import { membershipQuestions, membershipResponseUrl, pittEmailPattern } from "../shared/membership-form.js";
 import { confirmedResponse } from "./feedback.js";
 
+const pittEmail = new RegExp("^" + pittEmailPattern + "$");
+const legacyGroupOptions = [...membershipQuestions.groups.options.slice(0, 2), "Service groupchat (Volunteer oppurtunities)"];
 const maxLength = { name: 200, email: 320, phone: 80, suggestions: 3000 };
 
 export function membershipBody(body) {
@@ -10,23 +12,32 @@ export function membershipBody(body) {
   for (const [key, question] of Object.entries(membershipQuestions)) {
     const field = "entry." + question.entry;
     const value = body[key];
-    if (question.type === "checkbox") {
-      if (!Array.isArray(value) || value.length > question.options.length ||
-          new Set(value).size !== value.length || value.some(v => !question.options.includes(v))) return null;
-      for (const option of question.options) if (value.includes(option)) params.append(field, option);
+    if (key === "groups" && Array.isArray(value)) {
+      // A previously loaded version of the site posted an array.
+      if (new Set(value).size !== value.length || value.some(option => !legacyGroupOptions.includes(option))) return null;
+      for (const option of legacyGroupOptions.slice(0, 2)) {
+        if (value.includes(option)) params.append(field, option);
+      }
       params.append(field + "_sentinel", "");
       continue;
     }
     if (typeof value !== "string") return null;
-    const answer = value.trim();
+    let answer = value.trim();
     if (question.required && !answer) return null;
     if (question.type === "radio") {
-      if (!question.options.includes(answer)) return null;
+      if (key === "year" && answer === "Grad School") answer = "Grad School / Other";
+      if (answer && !question.options.includes(answer)) return null;
       params.append(field + "_sentinel", "");
     } else if (answer.length > maxLength[key]) return null;
-    if (key === "email" && !/^[^\s@]+@[^\s@]+$/.test(answer)) return null;
+    if (key === "email" && !pittEmail.test(answer)) return null;
+    // Match the currently published Google Form's existing option values.
+    if (key === "year" && answer === "Grad School / Other") answer = "Grad School";
+    if (key === "groups" && answer === "Neither") answer = "";
     if (answer) params.append(field, answer);
   }
+  // The linked form still requires a newsletter answer. With no opt-in, send No.
+  params.set("entry.661673493", "No");
+  params.set("entry.661673493_sentinel", "");
   return params;
 }
 

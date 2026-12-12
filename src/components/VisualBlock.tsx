@@ -1,3 +1,4 @@
+import { SocialBrandIcon } from "./SocialBrandIcon";
 import { Link } from "react-router-dom";
 import { Picture, TextField, ContentScope, LinkField } from "@/editor/content";
 import { presentationProps } from "./VisualSections";
@@ -5,7 +6,7 @@ import type { VisualBlock as Block } from "@/editor/visual-model";
 
 export function VisualLink({ url, children, className }: { url: string; children: React.ReactNode; className?: string }) {
   if (url.startsWith("/") && !url.startsWith("//")) return <Link to={url} className={className}>{children}</Link>;
-  return <a href={url} className={className}>{children}</a>;
+  return <a href={url} className={className}><SocialBrandIcon href={url} />{children}</a>;
 }
 
 export default function VisualBlock({ block }: { block: Block }) {

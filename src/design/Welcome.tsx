@@ -25,6 +25,7 @@ export function WelcomePath() {
           <p>Get the next event announcement or register as a member.</p>
           <LinkField
             fieldId="WelcomeWhatsApp"
+            className="welcome-social-link"
             href={LINKS.whatsappAnnouncements}
           >
             Join announcements <ExternalLinkMark />

@@ -1,10 +1,11 @@
 import { Component, type ReactNode } from "react";
 import { LINKS } from "@/config/links";
+import { SocialBrandIcon } from "./SocialBrandIcon";
 
 const contacts = [
   ["WhatsApp announcements", LINKS.whatsappAnnouncements],
   ["Instagram", LINKS.instagram],
-  ["Join on ExperiencePitt", LINKS.experiencePittJoin],
+  ["Membership form", "/join#membership-form"],
   ["Linktree", LINKS.linktree],
   ["Email MSA at Pitt", `mailto:${LINKS.email}`],
 ] as const;
@@ -26,7 +27,7 @@ export default class SiteErrorBoundary extends Component<{ children: ReactNode }
         <button type="button" className="btn-premium mt-5 min-h-11" onClick={() => window.location.reload()}>Reload page</button>
         <ul className="mt-5 grid gap-1 sm:grid-cols-2">
           {contacts.map(([label, href]) => <li key={href}>
-            <a href={href} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{label}</a>
+            <a href={href} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"><SocialBrandIcon href={href} />{label}</a>
           </li>)}
         </ul>
       </section>

@@ -6,7 +6,7 @@ import { LinkField } from "@/editor/content";
 import { TextField, itemIdentity, ContentScope } from "@/editor/content";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ChevronDown, Instagram, RefreshCw } from "lucide-react";
+import { ArrowRight, ChevronDown, RefreshCw } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import Layout from "@/components/Layout";
 import ArabicVerse from "@/components/ArabicVerse";
@@ -138,7 +138,7 @@ const Events = () => {
           {error && sourceEvents.length === 0 && (
             <div className="mb-5 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Events_7">
               Events are taking a moment to load. Check </TextField>
-              <LinkField fieldId="Events_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary font-semibold hover:underline"><Instagram size={13} aria-hidden="true" />@msa.at.pitt</LinkField><TextField id="Events_8"> on Instagram for this week.</TextField>
+              <LinkField fieldId="Events_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary font-semibold hover:underline">@msa.at.pitt</LinkField><TextField id="Events_8"> on Instagram for this week.</TextField>
             </div>
           )}
 

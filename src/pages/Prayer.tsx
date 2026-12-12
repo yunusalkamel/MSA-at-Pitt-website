@@ -3,7 +3,7 @@ import { SITE_NAME } from "../../shared/brand.js";
 import { LinkField, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Building2, Landmark, ExternalLink, Instagram } from "lucide-react";
+import { MapPin, Building2, Landmark, ExternalLink } from "lucide-react";
 import Layout from "@/components/Layout";
 import SectionDivider from "@/components/SectionDivider";
 import SectionHeading from "@/components/SectionHeading";
@@ -146,12 +146,9 @@ const Prayer = () => {
                 <p className="text-muted-foreground text-sm mt-2"><TextField id="Prayer_23">Arrive a few minutes early for the khutbah. Check this week’s location before heading over.</TextField></p>
                 <div className="jummah-socials">
                   <LinkField fieldId="Prayer_destination_1" className="jummah-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
-                    <Instagram aria-hidden="true" size={15} /> <TextField id="Prayer_25">Instagram Stories</TextField>
+                    <TextField id="Prayer_25">Instagram Stories</TextField>
                   </LinkField>
                   <LinkField fieldId="Prayer_destination_2" className="jummah-whatsapp" href={LINKS.whatsappAnnouncements} target="_blank" rel="noopener noreferrer">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15" fill="currentColor">
-                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.4A8.2 8.2 0 1 1 12 20.2ZM9 7c-.5 0-1.2.7-1.2 1.8 0 1.7 1.6 3.7 3.2 4.9 1.4 1 3.2 1.6 4.2 1.3.9-.3 1.5-1.3 1.5-1.8 0-.2-.2-.3-.4-.4l-1.8-.8c-.3-.1-.5 0-.6.1l-.7.9c-.2.2-.4.2-.7.1a6.2 6.2 0 0 1-3-2.6c-.1-.2 0-.4.1-.5.2-.2.5-.6.5-.8.1-.2 0-.4 0-.6l-.8-1.6C9.2 7 9.1 7 9 7Z" />
-                    </svg>
                     <TextField id="Prayer_27">WhatsApp Announcements</TextField>
                   </LinkField>
                 </div>

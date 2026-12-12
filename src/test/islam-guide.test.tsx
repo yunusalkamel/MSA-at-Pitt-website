@@ -23,6 +23,7 @@ describe("unlisted Islam guide", () => {
     expect(resolveGuideLocation("#god/order")).toMatchObject({ stepIndex: 2, sectionId: "order" });
     expect(resolveGuideLocation("#unknown").step.id).toBe("welcome");
     expect(sitemapPaths()).not.toContain("/what-is-islam");
+    expect(sitemapPaths()).not.toContain("/resources/khutbah-guide");
     expect(safePage("/what-is-islam")).toBeNull();
   });
 

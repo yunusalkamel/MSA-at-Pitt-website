@@ -3,9 +3,8 @@ import CardOrder from "@/editor/CardOrder";
 import { PageHero } from "@/components/PageHero";
 import { LinkField, Picture, TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useState, useEffect } from "react";
-import { Instagram, ExternalLink, ArrowRight, CheckCircle2, Users, Calendar, Heart, MessageCircle, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ExternalLink, ArrowRight, CheckCircle2, Users, Calendar, Heart, MessageCircle } from "lucide-react";
 import MembershipForm from "@/components/MembershipForm";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
@@ -15,16 +14,8 @@ import patternImg from "@/assets/geometric-tile.svg";
 import { LINKS } from "@/config/links";
 import { communityPhoto, type PhotoId } from "@/data/communityPhotos";
 import { usePageMeta } from "@/lib/usePageMeta";
-import { readLocal, writeLocal } from "@/lib/browserStorage";
 
 const steps = [
-  {
-    num: "01",
-    headline: "Optional membership form",
-    copy: "Fill out the form if you’d like to be counted as a member. You can come to events without joining.",
-    cta: "Open membership form",
-    href: "#membership-form",
-  },
   {
     num: "02",
     headline: "Stay in the loop.",
@@ -76,56 +67,15 @@ const whatHappensNext = [
   },
 ];
 
-const STORAGE_KEY = "msa-joined";
-
 const Join = () => {
   const attendanceFirst = useAuditChange("join-order");
-  const hideConfirmation = useAuditChange("join-registration");
-  const eventEnd = useAuditChange("join-end-cta");
   usePageMeta({
     title: "Join the MSA | MSA at Pitt",
-    description: "Come to an MSA at Pitt event. Browse upcoming gatherings, get updates, or fill out the optional membership form.",
+    description: "Come to an MSA at Pitt event. Browse upcoming gatherings, get updates, or register as a member.",
   });
   const prefersReduced = useReducedMotion();
-  const [joined, setJoined] = useState(false);
-  const [showBanner, setShowBanner] = useState(false);
-
-  useEffect(() => {
-    if (readLocal(STORAGE_KEY) === "true") setJoined(true);
-  }, []);
-
-  const handleJoined = () => {
-    writeLocal(STORAGE_KEY, "true");
-    setJoined(true);
-    setShowBanner(true);
-    setTimeout(() => setShowBanner(false), 6000);
-  };
-
   return (
-    <Layout names={["Membership form", "Page introduction", "Ways to join", "Find your people", "What to expect", "Get in touch"]}>
-      {/* Post-join welcome banner */}
-      <AnimatePresence>
-        {!hideConfirmation && showBanner && (
-          <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-full max-w-lg px-4"
-          >
-            <div className="liquid-glass-strong rounded-2xl px-6 py-4 flex items-center gap-4 shadow-xl border border-primary/20">
-              <div className="w-10 h-10 rounded-full gold-gradient flex items-center justify-center flex-shrink-0">
-                <Sparkles size={18} className="text-primary-foreground" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-display font-bold text-foreground text-base leading-tight"><TextField id="Join_1">Alhamdulillah, you're in!</TextField></p>
-                <p className="font-satoshi text-muted-foreground text-sm mt-0.5"><TextField id="Join_2">See you at the next event.</TextField></p>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+    <Layout names={["Page introduction", "Membership form", "Ways to join", "Find your people", "What to expect", "Get in touch"]}>
       {/* Hero */}
       <PageHero className="join-hero relative overflow-x-hidden text-center">
         <div className="absolute inset-0 pointer-events-none">
@@ -164,27 +114,14 @@ const Join = () => {
           </TextField></motion.p>
 
           <div className="join-hero-actions flex flex-wrap justify-center">
-            <Link to="/events" className="btn-premium text-sm px-5 py-2.5"><TextField id="join-visit">See upcoming events</TextField><ArrowRight size={15}/></Link>
-            <a href="#join-options" className="btn-premium-secondary text-sm px-5 py-2.5"><TextField id="join-options-link">Membership and updates</TextField></a>
+            <a href="#membership-form" className="btn-premium text-sm px-5 py-2.5">Register as a member <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
-          {/* Soft visual bridge — eyebrow + ornament — pulls Step 01 closer */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55 }}
-            className="flex flex-col items-center gap-2"
-          >
-            <div className="flex items-center gap-3 w-32">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-primary/35" />
-              <div className="w-1 h-1 rounded-full bg-primary/55" />
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-primary/35" />
-            </div>
-            <p className="font-body text-[11px] uppercase tracking-[0.22em] text-jannah-mid dark:text-msa-gold/70 font-semibold"><TextField id="Join_8">
-              Come to your first event
-            </TextField></p>
-          </motion.div>
         </div>
       </PageHero>
+
+      <div className="section-padding-sm">
+        <MembershipForm />
+      </div>
 
       {/* Steps — pulled in tight to the hero */}
       <section id="join-options" className="join-steps section-padding relative overflow-hidden">
@@ -195,7 +132,7 @@ const Join = () => {
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="space-y-0">
-            <CardOrder id="join-steps" items={attendanceFirst ? [...steps.slice(1), steps[0]] : steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
+            <CardOrder id="join-steps" items={steps} identity={item=>item.num} label={item=>item.headline}>{(step,i) => (<CardCopies key={step.num} id={"Join_9-" + itemIdentity(step, step.num)}><motion.div
                 key={step.num}
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
@@ -220,30 +157,16 @@ const Join = () => {
 
                     {"cta" in step && step.cta && (
                       <div className="flex flex-col sm:flex-row items-start gap-3">
-                        <LinkField fieldId="join-step-link" href={step.href} fixedDestination={step.num === "01"} target={step.num === "01" ? undefined : "_blank"} rel={step.num === "01" ? undefined : "noopener noreferrer"} className="btn-premium">
-                          <TextField id="Join_13">{step.cta}</TextField> <ArrowRight size={15} />
+                        <LinkField fieldId="join-step-link" href={step.href} target="_blank" rel="noopener noreferrer" className="btn-premium">
+                          <TextField id="Join_13">{step.cta}</TextField>
                         </LinkField>
-                        {!hideConfirmation && !joined && step.num === "01" && (
-                          <button
-                            type="button"
-                            onClick={handleJoined}
-                            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-body font-semibold sm:self-center"
-                          >
-                            <CheckCircle2 size={15} /><TextField id="Join_14"> I've submitted it
-                          </TextField></button>
-                        )}
-                        {!hideConfirmation && joined && step.num === "01" && (
-                          <span className="inline-flex items-center gap-2 text-sm text-jannah-mid dark:text-msa-gold font-body font-semibold self-center">
-                            <CheckCircle2 size={15} aria-hidden="true" /><TextField id="Join_15"> Registered
-                          </TextField></span>
-                        )}
                       </div>
                     )}
                     {"links" in step && step.links && (
                       <div className="flex flex-col sm:flex-row gap-3">
                         {step.links.map((c) => (
                           <ContentScope key={c.label} id={"Join_16-" + itemIdentity(c, c.label)}><LinkField fieldId="join-community-link" key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className={c.href.startsWith("mailto:") ? "inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 hover:text-primary" : "btn-premium-secondary text-sm px-5 py-2.5"}>
-                            {c.href === LINKS.instagram && <Instagram size={15} aria-hidden="true" />}<TextField id="Join_17">{c.label}</TextField>
+                            <TextField id="Join_17">{c.label}</TextField>
                           </LinkField></ContentScope>
                         ))}
                       </div>
@@ -251,7 +174,7 @@ const Join = () => {
                     {step.socials && (
                       <div className="flex flex-wrap gap-3">
                         <LinkField fieldId="join-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-5 py-2.5">
-                          <Instagram size={15} /><TextField id="Join_18"> Instagram
+                          <TextField id="Join_18"> Instagram
                         </TextField></LinkField>
                         <LinkField fieldId="join-linktree" href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-5 py-2.5">
                           <ExternalLink size={15} /><TextField id="Join_19"> Linktree
@@ -263,7 +186,6 @@ const Join = () => {
               </motion.div></CardCopies>)}</CardOrder>
           </div>
         </div>
-        <div className="relative z-10"><MembershipForm /></div>
       </section>
 
       {/* Topic change: Steps → What happens next */}
@@ -322,15 +244,10 @@ const Join = () => {
             <div className="flex-1 text-center md:text-left">
               <p className="font-display text-xl font-bold text-foreground mb-1"><TextField id="Join_25">See you at the next event.</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Join_26">
-                Come whenever you can, insha’Allah. The membership form is optional.
+                Come whenever you can, insha’Allah.
               </TextField></p>
             </div>
-            {eventEnd ? <Link to="/events" className="btn-premium flex-shrink-0">See upcoming events <ArrowRight size={15}/></Link> : <LinkField fieldId="join-register"
-              href="#membership-form" fixedDestination
-              className="btn-premium flex-shrink-0"
-            ><TextField id="Join_27">
-              Optional membership form </TextField><ArrowRight size={15} />
-            </LinkField>}
+            <Link to="/events" className="btn-premium flex-shrink-0">See upcoming events <ArrowRight size={15} aria-hidden="true" /></Link>
           </motion.div>
         </div>
       </section>

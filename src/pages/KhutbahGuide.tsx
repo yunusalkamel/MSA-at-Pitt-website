@@ -43,6 +43,6 @@ const chapters: GuideChapter[] = [
   { id: "review", title: "Review your sources", content: <><p>Check verse numbers, Arabic pronunciation, hadith authenticity, and the context of any quotations. Do not present your own interpretation as an established religious ruling. Ask the <GuideLink to="/resources/chaplain">university chaplain</GuideLink> if you are unsure.</p><CopyButton value={outline} label="Copy the full outline" /></> },
 ];
 export default function KhutbahGuide() {
-  usePageMeta({ title: "Khutbah guide | MSA at Pitt", description: "A step-by-step preparation guide for student Jummah khateebs, with an outline, checklist and references." });
+  usePageMeta({ title: "Khutbah guide | MSA at Pitt", description: "A step-by-step preparation guide for student Jummah khateebs, with an outline, checklist and references.", noindex: true });
   return <ResourceGuide title="Khutbah guide" description="For students preparing to deliver a Friday khutbah. Follow the outline, check the sources and practice before Jummah." chapters={chapters} sources={<p>Structure adapted from the <Source href="https://cmumsa.org/khutbah-guide">CMU MSA khutbah guide</Source>. The passages and references above are provided for study, not as a substitute for instruction from a qualified imam.</p>} />;
 }

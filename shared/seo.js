@@ -8,7 +8,6 @@ export const SEO_PAGES = {
   "/resources/prayer": { label:"Prayer at Pitt", title:"Prayer at Pitt | Prayer Times, Campus Rooms & Jummah | Pitt MSA", description:"Find daily prayer times, Friday Jummah, campus prayer rooms and nearby mosques for Muslim students at the University of Pittsburgh in Oakland, Pittsburgh." },
   "/resources/new-to-pitt": { label:"New to Pitt", title:"Muslim Student Guide to Pitt | Prayer, Halal Food & Campus Life", description:"New to the University of Pittsburgh? Explore the Pitt MSA guide to Muslim student life, including prayer rooms, halal food, Ramadan and finding community." },
   "/resources/new-to-islam": { label:"New to Islam", title:"New to Islam | Muslim Student Association at Pitt", description:"A practical guide for new Muslims and students exploring Islam: shahada, prayer, basic beliefs and finding community at Pitt." },
-  "/resources/khutbah-guide": { label:"Khutbah guide", title:"Khutbah Guide | Muslim Student Association at Pitt", description:"Prepare a Friday khutbah with this step-by-step guide for student khateebs, including a checklist, outline and Islamic references." },
   "/resources/chaplain": { label:"University Chaplain", title:"Muslim Chaplain at Pitt | Imam Muhammad Patel | Pitt MSA", description:"Meet University Chaplain Imam Muhammad Patel. Find spiritual guidance, naseeha, office hours and support for Muslim students at the University of Pittsburgh." },
   "/resources/faq": { label:"Frequently Asked Questions", title:"Pitt MSA FAQ | Joining, Prayer & Muslim Student Life", description:"Questions about Pitt MSA? Learn how to join the Muslim Student Association, attend events, find campus prayer spaces and connect with students at Pitt." },
   "/join": { label:"Join", title:"Join Pitt MSA | University of Pittsburgh Muslim Student Association", description:"Join the Muslim Student Association at the University of Pittsburgh. Find membership, announcements and ways to meet Muslim students through faith and community." },
@@ -41,13 +40,15 @@ export function publicPath(path) {
 export function scheduled(item, now = Date.now()) {
   return !item.hidden && (!item.starts || Date.parse(item.starts) <= now) && (!item.ends || Date.parse(item.ends) > now);
 }
+const unlistedGuides = new Set(["/what-is-islam", "/resources/khutbah-guide"]);
+
 export function sitemapPaths(fields = {}, albums = [], now = Date.now()) {
   const paths = new Set(Object.keys(SEO_PAGES));
   let managedAlbums = false;
   for (const [key,item] of Object.entries(fields)) {
     if (item?.kind === "page") {
       const path = item.path || key.replace(/^shared\/visual\/page\//,"");
-      if (!publicPath(path)) continue;
+      if (!publicPath(path) || unlistedGuides.has(canonicalPath(path))) continue;
       if ((item.visibility && item.visibility !== "published") || !scheduled(item,now)) paths.delete(path);
       else if (!item.path || item.visibility === "published") paths.add(canonicalPath(path));
     }

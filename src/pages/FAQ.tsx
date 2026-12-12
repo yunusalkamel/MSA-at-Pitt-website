@@ -50,7 +50,7 @@ const FALLBACK_FAQS: FAQItem[] = [
   },
   {
     q: "I just took my shahada / I'm exploring Islam. Is MSA for me?",
-    a: (<>Absolutely. We have revert resources specifically designed for people in your situation. You'll find a supportive community here. <Link to="/resources" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_2">Check out Revert Resources</TextField></Link> on our Resources page.</>),
+    a: (<>Absolutely. Our <Link to="/resources/new-to-islam" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_2">New to Islam guide</TextField></Link> covers the basics and ways to find support at Pitt.</>),
   },
   {
     q: "Where can I pray on campus?",

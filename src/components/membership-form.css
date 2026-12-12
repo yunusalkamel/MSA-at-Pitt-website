@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr);
   gap: clamp(26px,5vw,64px);
   max-width: 1024px;
-  margin: clamp(36px,6vw,62px) auto 0;
+  margin-inline: auto;
   padding-top: clamp(24px,4vw,38px);
   border-top: 1px solid hsl(var(--border));
 }
@@ -28,7 +28,6 @@
 .membership-field :is(input,textarea):focus-visible, .membership-text-link:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
 .membership-contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
 .membership-options { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-.membership-checkboxes { display: grid; gap: 3px; }
 .membership-option { display: flex; align-items: center; gap: 9px; min-height: 42px; cursor: pointer; font-size: .94rem; line-height: 1.4; }
 .membership-option input { width: 18px; height: 18px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
 .membership-option input:checked + span { font-weight: 650; }

@@ -39,3 +39,4 @@
 .polish-editorial-photo { width: min(100%, 740px); margin: 30px auto; }
 .polish-editorial-photo img { display:block; width: 100%; height: auto; aspect-ratio: 2.3; object-fit: cover; border-radius: 12px; }
 .polish-editorial-photo figcaption { font-size: .78rem; line-height: 1.4; color: hsl(var(--muted-foreground)); padding-top: 8px; }
+.welcome-social-link > svg:first-child { margin-inline-end: .35em; }

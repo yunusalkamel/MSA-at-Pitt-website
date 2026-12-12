@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { membershipQuestions, membershipViewUrl } from "../../shared/membership-form.js";
+import { membershipQuestions, membershipViewUrl, pittEmailPattern } from "../../shared/membership-form.js";
 import "./membership-form.css";
 
 declare const __SITE_DATASET__: string;
@@ -12,17 +12,20 @@ function ShortAnswer({ question, autoComplete, maxLength }: { question: "name" |
   const q = membershipQuestions[question];
   return <div className="membership-field">
     <label htmlFor={"membership-" + question}>{q.label} {required}</label>
-    <input id={"membership-" + question} name={question} type={q.type} required autoComplete={autoComplete} maxLength={maxLength} />
+    <input id={"membership-" + question} name={question} type={q.type} required autoComplete={autoComplete} maxLength={maxLength}
+      pattern={question === "email" ? pittEmailPattern : undefined}
+      aria-describedby={question === "email" ? "membership-email-hint" : undefined} />
+    {question === "email" && <small id="membership-email-hint" className="text-muted-foreground">Use your @pitt.edu address.</small>}
   </div>;
 }
-function Choices({ question, className = "" }: { question: "year" | "mainGroup" | "groups" | "newsletter" | "instagram"; className?: string }) {
+function Choices({ question }: { question: "year" | "mainGroup" | "groups" | "instagram" }) {
   const q = membershipQuestions[question];
-  return <fieldset className={"membership-field " + className}>
+  return <fieldset className="membership-field">
     <legend>{q.label} {q.required && required}</legend>
-    <div className={"membership-options " + (q.type === "checkbox" ? "membership-checkboxes" : "")}>
+    <div className="membership-options">
       {q.options.map(option => <label key={option} className="membership-option">
-        <input type={q.type} name={question} value={option} required={q.type === "radio" && q.required} />
-        <span>{option.replace("oppurtunities", "opportunities")}</span>
+        <input type="radio" name={question} value={option} required={q.required} />
+        <span>{option}</span>
       </label>)}
     </div>
   </fieldset>;
@@ -51,7 +54,7 @@ export default function MembershipForm() {
     if (pending.current || status === "received" || status === "unconfirmed") return;
     const form = event.currentTarget;
     const values = new FormData(form);
-    const body = Object.fromEntries(Object.keys(membershipQuestions).map(key => [key, key === "groups" ? values.getAll(key) : String(values.get(key) || "")]));
+    const body = Object.fromEntries(Object.keys(membershipQuestions).map(key => [key, String(values.get(key) || "")]));
     if (demo) { form.reset(); setStatus("received"); return; }
     pending.current = true;
     setStatus("sending");
@@ -75,7 +78,7 @@ export default function MembershipForm() {
   return <section id="membership-form" className="membership-section" aria-labelledby="membership-title" data-clarity-mask="true">
     <div className="membership-intro">
       <h2 id="membership-title" className="font-display text-3xl md:text-4xl font-bold">Membership form</h2>
-      <p>Register if you’d like to be counted as an MSA member and receive updates. You do not need to register to attend events.</p>
+      <p>Register with the MSA at Pitt using your Pitt email. The board uses it to add you to our university club roster. Anyone can attend our events.</p>
       <p className="membership-privacy">Your answers go to the MSA board through our existing registration form. We do not save your answers on this website. Fields marked <span className="membership-required">*</span> are required.</p>
     </div>
     <div className="membership-panel">
@@ -93,7 +96,6 @@ export default function MembershipForm() {
         </div>
         <Choices question="mainGroup" />
         <Choices question="groups" />
-        <Choices question="newsletter" />
         <Choices question="instagram" />
         <div className="membership-field">
           <label htmlFor="membership-suggestions">{membershipQuestions.suggestions.label}</label>
