@@ -46,6 +46,15 @@
       ]
     },
     {
+      "source": "/resources/khutbah-guide/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/photos/recaps/banquet-for-gaza/:path*",
       "headers": [
         {
@@ -109,10 +118,6 @@
     {
       "source": "/resources/new-to-islam",
       "destination": "/resources/new-to-islam.html"
-    },
-    {
-      "source": "/resources/khutbah-guide",
-      "destination": "/resources/khutbah-guide.html"
     },
     {
       "source": "/resources/chaplain",

@@ -1,3 +1,4 @@
+import { SocialBrandIcon } from "./SocialBrandIcon";
 import { TextField } from "@/editor/content";
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
@@ -59,7 +60,7 @@ const TodayJummah = () => {
             </p>
             <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5 truncate">
-                <MapPin size={11} className="text-secondary/70 flex-shrink-0" />
+                {location ? <MapPin size={11} className="text-secondary/70 flex-shrink-0" /> : <SocialBrandIcon href={LINKS.instagram} size={13} />}
                 <span className="truncate"><TextField id="TodayJummah_4">{location || "Check Instagram for the location"}</TextField></span>
               </span>
             </div>

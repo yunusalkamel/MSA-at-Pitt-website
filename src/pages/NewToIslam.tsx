@@ -1,5 +1,6 @@
 import { ResourceGuide, GuideLink, Source, type GuideChapter } from "./ResourceGuide";
 import { usePageMeta } from "@/lib/usePageMeta";
+import { BookOpen, ArrowUpRight } from "lucide-react";
 
 const chapters: GuideChapter[] = [
   { id: "shahada", title: "Becoming Muslim", content: <>
@@ -32,11 +33,35 @@ const chapters: GuideChapter[] = [
   </> },
   { id: "keep-learning", title: "Keep learning", content: <>
     <p>Try a small, consistent reading routine. Begin with Al-Fatihah, the short surahs at the end of the Quran, and the life of Prophet Muhammad ﷺ. A teacher can help you understand the context of what you read.</p>
-    <p>For further reading, use <Source href="https://quran.com/">Quran.com</Source> and the <Source href="https://revert-resources.carrd.co/">additional revert resources</Source> previously shared by the MSA.</p>
   </> },
 ];
 
+function StartingResources() {
+  return <section className="islam-starting-resources" aria-labelledby="islam-starting-resources-title">
+    <h2 id="islam-starting-resources-title">Helpful resources</h2>
+    <div className="islam-resource-links">
+      <a className="islam-yaqeen-link" href="https://yaqeeninstitute.org/series/five-pillars-of-islam">
+        <img src="/photos/brand/yaqeen-institute.svg" alt="Yaqeen Institute" width="2021" height="294" />
+        <strong>Five Pillars Made Plain <ArrowUpRight size={16} aria-hidden="true" /></strong>
+        <span>A short video series on the core practices of Islam.</span>
+      </a>
+      <div className="islam-resource-list">
+        <a href="https://quran.com/">
+          <BookOpen size={20} aria-hidden="true" />
+          <span><strong>Quran.com</strong><small>Read a translation or listen to recitation.</small></span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <a href="https://revert-resources.carrd.co/">
+          <BookOpen size={20} aria-hidden="true" />
+          <span><strong>More resources for new Muslims</strong><small>Explore a collection of beginner guides.</small></span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>;
+}
+
 export default function NewToIslam() {
   usePageMeta({ title: "New to Islam | MSA at Pitt", description: "A practical guide to becoming Muslim, daily prayers, Islamic beliefs and finding community at Pitt." });
-  return <ResourceGuide title="New to Islam" description="A practical starting point for new Muslims and anyone interested in learning about Islam. Take it one step at a time." chapters={chapters} sources={<p>References: <Source href="https://quran.com/5/6">Quran 5:6 (wudu)</Source>, <Source href="https://quran.com/4/103">4:103 (prayer)</Source>, <Source href="https://sunnah.com/muslim:8a">Sahih Muslim 8a</Source>. For personal religious guidance, speak with the chaplain.</p>} />;
+  return <ResourceGuide className="new-to-islam-guide" title="New to Islam" description="Learn how to take the shahada, start praying, and find people at Pitt who can help along the way." chapters={chapters} intro={<StartingResources />} sources={<p>References: <Source href="https://quran.com/5/6">Quran 5:6 (wudu)</Source>, <Source href="https://quran.com/4/103">4:103 (prayer)</Source>, <Source href="https://sunnah.com/muslim:8a">Sahih Muslim 8a</Source>. For personal religious guidance, speak with the chaplain.</p>} />;
 }

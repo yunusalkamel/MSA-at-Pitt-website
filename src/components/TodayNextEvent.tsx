@@ -1,3 +1,4 @@
+import { SocialBrandIcon } from "./SocialBrandIcon";
 import { TextField } from "@/editor/content";
 import { useState, useEffect, useMemo } from "react";
 import { ArrowRight } from "lucide-react";
@@ -69,7 +70,7 @@ const TodayNextEvent = () => {
   }, [calEvents, resources, mins]);
 
   if (!next) return calError && !calEvents.length ? (
-    <p role="status">Events are taking a moment to load. Check <a href={LINKS.instagram}>@msa.at.pitt</a> on Instagram for this week.</p>
+    <p role="status">Events are taking a moment to load. Check <a href={LINKS.instagram} className="inline-flex items-center gap-1"><SocialBrandIcon href={LINKS.instagram} size={13} />@msa.at.pitt</a> on Instagram for this week.</p>
   ) : null;
   const confirmOnInstagram = next.id === "__jummah_sanity__" && !next.location;
   const destination = confirmOnInstagram ? LINKS.instagram
@@ -114,7 +115,7 @@ const TodayNextEvent = () => {
                 <TextField id="TodayNextEvent_3">{next.title}</TextField>
               </p>
               <p className="font-body text-[11px] text-accent-foreground/55 mt-0.5 truncate">
-                <TextField id="TodayNextEvent_4">{timeDisplay}</TextField>{next.location ? ` · ${next.location}` : confirmOnInstagram ? " · Check Instagram for the location" : ""}
+                <TextField id="TodayNextEvent_4">{timeDisplay}</TextField>{next.location ? ` · ${next.location}` : confirmOnInstagram && <> · <SocialBrandIcon href={LINKS.instagram} size={12} /> Check Instagram for the location</>}
               </p>
             </div>
             <ArrowRight

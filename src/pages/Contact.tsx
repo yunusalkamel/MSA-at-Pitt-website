@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/PageHero";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
-import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar, Instagram } from "lucide-react";
+import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar } from "lucide-react";
 import FeedbackForm from "@/components/FeedbackForm";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
@@ -160,7 +160,7 @@ const Contact = () => {
                   Email us </TextField><ArrowRight size={14} />
                 </LinkField>
                 <LinkField fieldId="contact-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"
-                  className="btn-premium-secondary text-sm px-5 py-2.5 justify-center"><Instagram size={15} aria-hidden="true" /><TextField id="Contact_17">
+                  className="btn-premium-secondary text-sm px-5 py-2.5 justify-center"><TextField id="Contact_17">
                   Instagram DM</TextField>
                 </LinkField>
               </div>

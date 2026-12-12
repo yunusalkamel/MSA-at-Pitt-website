@@ -11,7 +11,7 @@ it("keeps all community links available when React rendering fails", () => {
     const view = render(<SiteErrorBoundary><Broken /></SiteErrorBoundary>);
     expect(view.getByRole("heading", { name: "This page couldn’t load" })).toBeVisible();
     expect(view.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
-      LINKS.whatsappAnnouncements, LINKS.instagram, LINKS.experiencePittJoin, LINKS.linktree, `mailto:${LINKS.email}`,
+      LINKS.whatsappAnnouncements, LINKS.instagram, "/join#membership-form", LINKS.linktree, `mailto:${LINKS.email}`,
     ]);
   } finally { report.mockRestore(); }
 });

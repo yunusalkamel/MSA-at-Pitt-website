@@ -9,7 +9,6 @@ export const publicPages = [
   "/resources/faq",
   "/resources/new-to-pitt",
   "/resources/new-to-islam",
-  "/resources/khutbah-guide",
   "/resources/prayer",
   "/resources/prayer-times",
   "/resources/prayer-locations",

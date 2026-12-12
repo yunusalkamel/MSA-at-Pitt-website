@@ -17,8 +17,8 @@ export function Source({ href, children }: { href: string; children: ReactNode }
   return <a className="guide-inline-link" href={href} target="_blank" rel="noopener noreferrer">{children} <ExternalLinkMark /></a>;
 }
 
-export function ResourceGuide({ title, description, chapters, intro, sources }: {
-  title: string; description: string; chapters: GuideChapter[]; intro?: ReactNode; sources?: ReactNode;
+export function ResourceGuide({ title, description, chapters, intro, sources, className }: {
+  title: string; description: string; chapters: GuideChapter[]; intro?: ReactNode; sources?: ReactNode; className?: string;
 }) {
   const { hash } = useLocation();
   useEffect(() => {
@@ -28,7 +28,7 @@ export function ResourceGuide({ title, description, chapters, intro, sources }: 
     }
   }, [hash]);
   return <Layout names={[title]}>
-    <div className="reading-guide">
+    <div className={className ? "reading-guide " + className : "reading-guide"}>
       <header className="reading-guide-heading">
         <Link className="reading-guide-back" to="/resources"><ArrowLeft size={16} aria-hidden="true" /> Resources</Link>
         <h1>{title}</h1>

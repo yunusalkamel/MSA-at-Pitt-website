@@ -4,9 +4,9 @@ import { membershipResponseUrl, membershipQuestions } from "../../shared/members
 
 const origin = "https://msaatpitt.org";
 const answers = {
-  name: "Example Student", year: "Junior", email: "example@example.edu", phone: "555-0100",
-  mainGroup: "No", groups: ["Brothers groupchat", "Service groupchat (Volunteer oppurtunities)"],
-  newsletter: "Yes", instagram: "No", suggestions: "Example for a mocked test",
+  name: "Example Student", year: "Junior", email: "example@pitt.edu", phone: "555-0100",
+  mainGroup: "No", groups: "Brothers groupchat",
+  instagram: "No", suggestions: "Example for a mocked test",
 };
 function response() {
   return { code: 200, setHeader: vi.fn(), json: vi.fn(), status(code: number) { this.code = code; return this; } };
@@ -15,25 +15,29 @@ const request = { method: "POST", headers: { origin, "content-type": "applicatio
 beforeEach(() => { vi.stubEnv("VERCEL_ENV", "production"); vi.stubEnv("SITE_ORIGIN", origin); });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 describe("membership form handoff", () => {
-  it("maps all nine answers to the existing form, including multiple checkbox answers", () => {
-    expect(Object.keys(membershipQuestions)).toHaveLength(9);
+  it("maps the revised answers to the existing form without opting anyone into the newsletter", () => {
+    expect(Object.keys(membershipQuestions)).toHaveLength(8);
     const data = membershipBody(answers)!;
     expect(data.get("entry.854408468")).toBe(answers.name);
     expect(data.get("entry.755116893")).toBe("Junior");
     expect(data.get("entry.1182020542")).toBe(answers.email);
     expect(data.get("entry.1570210186")).toBe(answers.phone);
     expect(data.get("entry.1087881364")).toBe("No");
-    expect(data.getAll("entry.6192314")).toEqual(answers.groups);
-    expect(data.get("entry.661673493")).toBe("Yes");
+    expect(data.getAll("entry.6192314")).toEqual([answers.groups]);
+    expect(data.get("entry.661673493")).toBe("No");
     expect(data.get("entry.697986772")).toBe("No");
     expect(data.get("entry.1595409905")).toBe(answers.suggestions);
-    expect(membershipBody({ ...answers, groups: [], suggestions: "" })?.getAll("entry.6192314")).toEqual([]);
+    expect(membershipBody({ ...answers, groups: "Neither", suggestions: "" })?.getAll("entry.6192314")).toEqual([]);
   });
   it("rejects missing required answers, invalid options, and honeypot input", () => {
-    for (const key of ["name", "year", "email", "phone", "mainGroup", "newsletter", "instagram"]) expect(membershipBody({ ...answers, [key]: "" })).toBeNull();
+    for (const key of ["name", "year", "email", "phone", "mainGroup", "instagram"]) expect(membershipBody({ ...answers, [key]: "" })).toBeNull();
     expect(membershipBody({ ...answers, year:"Unknown" })).toBeNull();
     expect(membershipBody({ ...answers, groups:["Other"] })).toBeNull();
     expect(membershipBody({ ...answers, email:"not an email" })).toBeNull();
+    expect(membershipBody({ ...answers, email:"example@example.edu" })).toBeNull();
+    expect(membershipBody({ ...answers, email:"example@PITT.EDU" })).toBeTruthy();
+    expect(membershipBody({ ...answers, year:"Grad School / Other" })?.get("entry.755116893")).toBe("Grad School");
+    expect(membershipBody({ ...answers, groups:["Sisters groupchat", "Service groupchat (Volunteer oppurtunities)"] })?.getAll("entry.6192314")).toEqual(["Sisters groupchat"]);
     expect(membershipBody({ ...answers, website:"spam" })).toBeNull();
   });
   it("sends only to the exact original form endpoint and requires confirmed receipt", async () => {

@@ -15,6 +15,7 @@ import {
 import { useLocation } from "react-router-dom";
 import { sanityImageSrcSet } from "@/lib/sanityImageVariants";
 import { formatSiteCopy } from "@/lib/siteCopy";
+import { SocialBrandIcon } from "@/components/SocialBrandIcon";
 
 export type Run = {
   text: string;
@@ -131,12 +132,11 @@ export function LinkField({
   if(fallback && !editing && !props.href && field?.kind!=="link") return <>{fallback}</>;
   const replacedChaplainEmail = field?.kind === "link" && field.url.toLowerCase() === "mailto:imam@pitt.edu" &&
     (fieldId === "Chaplain_destination_1" || fieldId === "Resources_destination_3");
+  const href = !fixedDestination && field?.kind === "link" && !replacedChaplainEmail ? field.url : props.href;
   return (
-    <a
-      {...props}
-      href={!fixedDestination && field?.kind === "link" && !replacedChaplainEmail ? field.url : props.href}
-      data-edit-link={editing && !fixedDestination ? key : undefined}
-    />
+    <a {...props} href={href} data-edit-link={editing && !fixedDestination ? key : undefined}>
+      <SocialBrandIcon href={href} />{props.children}
+    </a>
   );
 }
 export function Picture({

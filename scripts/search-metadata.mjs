@@ -25,7 +25,7 @@ export function pageHtml(html,path,origin,preview=false) {
   if(page) tags.push(`<link rel="canonical" href="${escapeXml(canonicalUrl(origin,path))}" />`, `<script type="application/ld+json">${JSON.stringify(searchGraph(origin,path)).replace(/</g,"\\u003c")}</script>`);
   const links=Object.entries(SEO_PAGES).map(([url,metadata])=>`<a href="${url}">${escapeXml(metadata.label)}</a>`).join(" · ");
   // A useful fallback for visitors without JavaScript, not a bot-specific response.
-  const fallback=`<noscript><main><h1>${escapeXml(page?.label === "Home" ? SITE_NAME : page?.label || SITE_NAME)}</h1><p>${escapeXml(page?.description || SEO_PAGES["/"].description)}</p><nav aria-label="Site pages">${links}</nav><p><a href="mailto:msa.at.pitt@gmail.com">Contact Pitt MSA</a></p></main></noscript>`;
+  const fallback=`<noscript><main><h1>${escapeXml(page?.label === "Home" ? SITE_NAME : page?.label || SITE_NAME)}</h1><p>${escapeXml(page?.description || SEO_PAGES["/"].description)}</p><nav aria-label="Site pages">${links}</nav><p><a href="mailto:msa.at.pitt@gmail.com">Contact the MSA at Pitt</a></p></main></noscript>`;
   return result.replace("</head>",tags.join("\n")+"\n</head>").replace("</body>",fallback+"\n</body>");
 }
 export function robotsText(origin,preview=false) {

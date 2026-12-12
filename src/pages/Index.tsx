@@ -412,7 +412,7 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <Link to="/events" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Find an event </TextField><ArrowRight size={16} /></Link>
               <LinkField fieldId="Index_destination_8" data-audit-cta-secondary="" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">
-                <Instagram size={15} /><TextField id="Index_79"> Follow on Instagram
+                <TextField id="Index_79"> Follow on Instagram
               </TextField></LinkField>
             </div>
           </motion.div>
