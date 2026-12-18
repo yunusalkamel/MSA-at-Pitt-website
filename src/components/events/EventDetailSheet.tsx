@@ -80,6 +80,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
           <div className="p-6 pt-4">
             {/* Tags */}
             <div className="flex flex-wrap gap-1.5 mb-3 pr-8">
+              {event.isPast && <span className="rounded-md bg-muted px-2 py-1 text-xs font-semibold">Past event</span>}
               {event.tags.map((tag) => (
                 <span key={tag} className={getTagChipClass(getEventTier(event), event.isPast)}>
                   {tag}

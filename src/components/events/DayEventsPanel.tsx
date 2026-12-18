@@ -102,6 +102,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
                   <h5 className={`font-semibold text-sm md:text-base leading-snug break-words
                     ${isFeatured && !isPast ? "text-primary-foreground" : isPast ? "text-foreground/85" : "text-foreground"}`}>
                     {event.title}
+                    {isPast && <span className="ml-2 text-xs text-muted-foreground">Past event</span>}
                   </h5>
                 </div>
 

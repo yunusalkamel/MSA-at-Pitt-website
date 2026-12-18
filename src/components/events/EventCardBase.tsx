@@ -160,7 +160,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className={`group relative ${isPast ? "opacity-90" : ""}`}
+      className="group relative"
     >
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/15 via-transparent to-secondary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-[1px]" />
 
@@ -196,6 +196,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {event.tags.length > 3 && <span className="text-[10px] text-muted-foreground/70 flex items-center">+{event.tags.length - 3}</span>}
             </div>
 
+            {isPast && <p className="mb-1 text-xs font-semibold text-muted-foreground">Past event</p>}
             <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-1.5 leading-snug line-clamp-1"><Link to={detailsUrl}>{event.title}</Link></h3>
             <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{linkifyText(event.shortBlurb)}</p>
 

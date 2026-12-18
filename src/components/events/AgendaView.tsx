@@ -90,9 +90,9 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
         ${liveSignature
           ? "gold-gradient border border-primary/40 shadow-md hover:opacity-95"
           : pastSignature
-          ? "border border-primary/30 bg-primary/[0.05] opacity-90 hover:opacity-100"
+          ? "border border-primary/30 bg-primary/[0.05] hover:bg-primary/10"
           : mutedPast
-          ? "bg-muted/30 border border-border/20 hover:bg-muted/50 opacity-90"
+          ? "bg-muted/30 border border-border/20 hover:bg-muted/50"
           : "liquid-glass-hover"
         }`}
     >
@@ -115,6 +115,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
             <span className="truncate">{cleanPunctuation(event.location)}</span>
           </span>
         </div>
+        {isPast && <span className="agenda-attendance">Past event</span>}
         {!isPast && attendanceLabel && <span className="agenda-attendance">{attendanceLabel}</span>}
       </div>
       <div className="agenda-tags flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">

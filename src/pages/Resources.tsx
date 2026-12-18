@@ -34,7 +34,7 @@ const resources = [
     icon: Heart, emoji: "💚", title: "Wellness Resources",
     desc: "Mental health and wellness resources for students.",
     backDesc: "Counseling services, crisis hotlines, stress management and self-care resources.",
-    ctas: [{ label: "View Resources", href: "/resources#support", internal: true }],
+    ctas: [{ label: "See student support", href: "#support", internal: true }],
     gradient: "from-[#0A5C46] to-[#148066]",
   },
   {
@@ -57,10 +57,10 @@ const resources = [
 
 const FlipCard = ({ resource, index }: { resource: typeof resources[0]; index: number }) => {
   const mobile = useIsMobile();
-  const actions=resource.ctas.filter(cta=>!cta.href.startsWith("#")).map(cta=><ContentScope key={cta.label} id={(cta.internal?(mobile?"Resources_4-":"Resources_14-"):(mobile?"Resources_6-":"Resources_16-"))+itemIdentity(cta,cta.label)}>
+  const actions=resource.ctas.map(cta=><ContentScope key={cta.label} id={(cta.internal?(mobile?"Resources_4-":"Resources_14-"):(mobile?"Resources_6-":"Resources_16-"))+itemIdentity(cta,cta.label)}>
           {cta.internal?<Link to={cta.href}><TextField id={mobile?"Resources_5":"Resources_15"}>{cta.label}</TextField> →</Link>:<LinkField fieldId={mobile?"Resources_destination_1":"Resources_destination_2"} href={cta.href} target="_blank" rel="noopener noreferrer"><TextField id={mobile?"Resources_7":"Resources_17"}>{cta.label}</TextField> <ExternalLinkMark /></LinkField>}
         </ContentScope>);
-    return <ResourceTile label={resource.title}
+    return <ResourceTile label={resource.title} detailsVisible={resource.ctas[0]?.href === "#support"}
       title={<TextField id={mobile?"Resources_1":"Resources_8"}>{resource.title}</TextField>}
       summary={<TextField id={mobile ? "Resources_2" : "Resources_9"}>{resource.desc}</TextField>}
       detailTitle={<><span aria-hidden="true"><TextField id="Resources_11">{resource.emoji}</TextField></span> <TextField id="Resources_12">{resource.title}</TextField></>}
@@ -147,7 +147,7 @@ const Resources = () => {
               <p><strong>In crisis?</strong> Call <a href="tel:988?oai_link_source=model_response_hotline">988</a> or text <a href="sms:988?oai_link_source=model_response_hotline">988</a> to reach the Suicide &amp; Crisis Lifeline in the U.S.</p>
               <p><strong>Campus counseling.</strong> Call <a href="tel:+14126487930">412-648-7930</a> or check <a href="https://studentaffairs.pitt.edu/counseling/services">Pitt’s University Counseling Center</a> for drop-in hours.</p>
               <p><strong>Spiritual support.</strong> <Link to="/resources/chaplain">Contact Imam Muhammad Patel</Link> for a conversation or visit during office hours. {officeHours}</p>
-              <a className="inline-block" href="https://docs.google.com/document/d/1WLQeRHtyrLR3upxWgGZJ_cnE6mGxyU9u-6iROcgSvVY/edit?usp=sharing">More wellness resources (Google Doc)</a>
+              <a className="btn-premium mt-2 min-h-11 justify-center" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/document/d/1WLQeRHtyrLR3upxWgGZJ_cnE6mGxyU9u-6iROcgSvVY/edit?usp=sharing">Open the Wellness Resources Google Doc</a>
             </div>
           </section>
         </div>

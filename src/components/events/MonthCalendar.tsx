@@ -43,6 +43,7 @@ const EventChip = ({
       className={`w-full min-w-0 rounded-md px-1.5 sm:px-2 py-1.5 text-left overflow-hidden cursor-pointer
         ${chipStyle} hover:opacity-85 transition-opacity duration-150 ${compact ? "min-h-[36px]" : "min-h-[46px]"}`}
     >
+      {isPast && <span className="mb-1 block text-xs font-medium text-muted-foreground">Past</span>}
       <div className="font-semibold leading-tight line-clamp-2 [overflow-wrap:anywhere] text-xs">{event.title}</div>
       <div className="mt-1 text-xs leading-tight">{getTimeOnly(event.timeLabel).replace(/:00\b/g, "")}</div>
     </button>
