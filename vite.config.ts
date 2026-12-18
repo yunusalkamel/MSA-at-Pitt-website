@@ -54,6 +54,7 @@ export default defineConfig({
           };
           const routes = {
             "/": graph([asset("Index"), layout]),
+            "/events": graph([asset("Events"), layout]),
             "/resources/prayer": graph([asset("Prayer"), layout]),
             "/gallery": graph([asset("Gallery"), layout, asset("RecapStories")]),
           };

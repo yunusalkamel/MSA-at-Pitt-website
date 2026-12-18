@@ -39,7 +39,7 @@ const About = () => {
       />
 
       {/* Mission + Who We Are — same topic, no divider needed */}
-      <section className="section-padding main-page-section gradient-mesh-warm relative overflow-hidden">
+      <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 texture-dots pointer-events-none" />
 
         <div className="main-page-inner relative z-10">
@@ -104,7 +104,7 @@ const About = () => {
       <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 steps-surface pointer-events-none" />
         <div className="absolute inset-0 texture-dots opacity-50 pointer-events-none" />
-        <div className="absolute top-0 left-1/3 w-96 h-64 rounded-full bg-secondary/[0.06] blur-[100px] pointer-events-none" />
+
 
         <div className="main-page-inner relative z-10 audit-about-focus">
           <ContentScope id="About_18"><SectionHeading title="What We Do" label="Our Focus Areas" center={false} /></ContentScope>
@@ -145,7 +145,7 @@ const About = () => {
       <SectionDivider />
 
       {/* Leadership */}
-      <section className="section-padding main-page-section gradient-mesh-warm relative overflow-hidden">
+      <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '200px' }} />
         <div className="main-page-inner relative z-10">
           <ContentScope id="About_27"><SectionHeading title="Your MSA Leadership" label="The Board" center={false} /></ContentScope>

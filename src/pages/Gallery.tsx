@@ -96,7 +96,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
         />
       )}
       <div className="audit-gallery-shade absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-      {album.slug && <div className="audit-gallery-hover-shade absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />}
+
 
       <div className="absolute bottom-0 left-0 right-0 p-3 md:p-7 z-10">
         <h3 className="font-display text-base md:text-2xl font-bold text-white mb-1 drop-shadow-lg leading-tight">
@@ -197,8 +197,8 @@ const Gallery = () => {
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
           <BridgeBar />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.04] to-transparent" />
-          <div className="absolute top-1/3 left-1/5 w-64 h-64 rounded-full bg-primary/10 blur-[90px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
+
+
         </motion.div>
         <motion.div className="relative z-10 max-w-3xl mx-auto" style={{ opacity: contentOpacity }}>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="audit-gallery-eyebrow font-body text-xs uppercase tracking-[0.3em] text-primary font-semibold page-hero-kicker"><TextField id="Gallery_7">

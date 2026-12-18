@@ -98,11 +98,11 @@ const Contact = () => {
       {/* Hero */}
       <PageHero className="relative overflow-hidden text-center">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 gradient-mesh-warm" />
+
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '220px' }} />
           <BridgeBar />
-          <div className="absolute top-1/4 left-1/5 w-72 h-72 rounded-full bg-primary/10 blur-[100px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
+
+
         </div>
 
         <div className="relative z-10 px-4 max-w-3xl mx-auto">
@@ -132,7 +132,7 @@ const Contact = () => {
 
       {/* Contact cards */}
       <section className="section-padding warm-surface relative overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-warm" />
+
         <div className="absolute inset-0 texture-dots opacity-40 pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
@@ -178,7 +178,7 @@ const Contact = () => {
       </section>
 
       {/* Closing — Quran 41:34 (repel evil with what is better) fits Contact (communication context) */}
-      <section className="section-padding-sm gradient-section-emerald-soft">
+      <section className="section-padding-sm border-t border-border/60">
         <div className="max-w-2xl mx-auto">
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Contact_23"><ArabicVerse

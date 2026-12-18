@@ -29,7 +29,7 @@ const BoardPage = () => {
     <Layout>
       {/* Hero */}
       <PageHero className="relative text-center overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-gold" />
+
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
         <BridgeBar />
         <div className="relative z-10 max-w-3xl mx-auto">

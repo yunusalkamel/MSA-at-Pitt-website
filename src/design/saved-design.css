@@ -168,7 +168,6 @@
 .site-refinements .audit-chaplain-services .liquid-glass-hover > p{font-size:.9rem;}
 .site-refinements :is(.audit-album-pill,.audit-gallery-eyebrow){display:none;}
 .site-refinements .audit-gallery-shade{background:linear-gradient(to top,rgba(0,0,0,.83) 0%,rgba(0,0,0,.42) 24%,transparent 58%);}
-.site-refinements .audit-gallery-hover-shade{display:none;}
 
 .site-refinements .join-step{gap:0;border-top:1px solid hsl(var(--border));padding-top:1.25rem;}
 .site-refinements .join-community-card > div:first-of-type:has(svg){display:none;}
@@ -182,7 +181,6 @@
 .site-refinements .polish-home-subscribe,
 .site-refinements[data-page="/"] .audit-focus-card,
 .site-refinements .audit-about-focus .content-card,
-.site-refinements .polish-calendar-frame,
 .site-refinements .polish-prayer-room,
 .site-refinements .polish-masjid-row,
 .site-refinements .polish-guide-note,
@@ -203,7 +201,11 @@
 .site-refinements .audit-about-focus .community-card-photo + div svg { color: var(--gold-text); width: 19px; height: 19px; }
 .site-refinements .welcome-path article { background: transparent; border: 0; padding: 12px 0; border-top: 1px solid hsl(var(--border)); border-radius: 0; }
 .site-refinements .welcome-path article + article { border-top-color: hsl(var(--secondary) / .6); }
-.site-refinements .polish-calendar-frame { padding-inline: 0; }
+.site-refinements[data-page="/events"] main .polish-calendar-frame {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / .75);
+  border-radius: 1rem;
+}
 .site-refinements .polish-prayer-room, .site-refinements .polish-masjid-row { border-bottom: 1px solid hsl(var(--border)); padding-inline: 0; }
 .site-refinements .polish-guide-note { border-inline-start: 2px solid hsl(var(--primary)); }
 .site-refinements .polish-chaplain-frame > div > div:first-child { background: transparent; padding-inline: 0; }

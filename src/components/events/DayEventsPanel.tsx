@@ -105,10 +105,10 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
 
                 <div className={`mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs
                   ${isFeatured && !isPast ? "text-primary-foreground/85" : isPast ? "text-muted-foreground/90" : "text-muted-foreground"}`}>
-                  <span className="flex items-center gap-1.5">
+                  {!isPast && <span className="flex items-center gap-1.5">
                     <Clock size={12} className="shrink-0" />
                     {event.timeLabel}
-                  </span>
+                  </span>}
                   {event.location && event.location !== "Location to be announced" && (
                     <span className="flex items-center gap-1.5 min-w-0">
                       <MapPin size={12} className="shrink-0" />

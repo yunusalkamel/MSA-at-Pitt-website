@@ -142,7 +142,7 @@ const NewToPitt = () => {
   <Layout>
     {/* Hero */}
     <PageHero className="resource-page-hero overflow-hidden">
-      <div className="absolute inset-0 gradient-mesh-gold" />
+
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
           
           <BridgeBar />
@@ -248,7 +248,7 @@ const NewToPitt = () => {
     <SectionDivider />
 
     {/* Closing */}
-    <section className="section-padding-sm gradient-section-emerald-soft">
+    <section className="section-padding-sm border-t border-border/60">
       <div className="max-w-2xl mx-auto">
         <div className="glass-card-strong glass-glow p-8 md:p-12">
           <ContentScope id="NewToPitt_38"><ArabicVerse

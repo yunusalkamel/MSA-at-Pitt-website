@@ -25,6 +25,7 @@ export function pageHtml(html,path,origin,preview=false) {
     `<meta name="twitter:image" content="${escapeXml(photo.url)}" />`,
     `<meta name="twitter:image:alt" content="${escapeXml(photo.alt)}" />`,
   );
+  if (page) tags.push('<link rel="preload" href="/api/site-editor" as="fetch" crossorigin="anonymous" />');
   if(page) tags.push(`<link rel="canonical" href="${escapeXml(canonicalUrl(origin,path))}" />`, `<script type="application/ld+json">${JSON.stringify(searchGraph(origin,path)).replace(/</g,"\\u003c")}</script>`);
   const links=Object.entries(SEO_PAGES).map(([url,metadata])=>`<a href="${url}">${escapeXml(metadata.label)}</a>`).join(" · ");
   // A useful fallback for visitors without JavaScript, not a bot-specific response.

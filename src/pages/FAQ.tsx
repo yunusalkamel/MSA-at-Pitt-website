@@ -151,7 +151,7 @@ const FAQ = () => {
       <PageHero className="resource-page-hero overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-secondary/5" />
+
           <BridgeBar />
         </div>
         <div className="resource-page-copy main-page-inner relative z-10">
@@ -191,7 +191,7 @@ const FAQ = () => {
 
       <SectionDivider />
 
-      <section className="section-padding-sm gradient-section-gold-soft">
+      <section className="section-padding-sm border-t border-border/60">
         <EditorialPhoto fieldId="faq-community-photo" photo="riverside-breakfast" />
         <div className="max-w-2xl mx-auto">
           <div className="glass-card-strong glass-glow p-8 md:p-12">

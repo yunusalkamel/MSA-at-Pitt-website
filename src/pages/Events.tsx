@@ -89,7 +89,7 @@ const Events = () => {
 
       {/* ── Signature event hero — only shown when there is a real signature event ── */}
       {featured && isSignature && (
-        <section className="section-padding main-page-section gradient-mesh-warm relative overflow-hidden">
+        <section className="section-padding main-page-section relative overflow-hidden">
           <div className="absolute inset-0 texture-dots" />
           <div className="main-page-inner relative z-10">
             <ContentScope id="Events_5"><SectionHeading title="Signature Event" label="Don't Miss" center={false} /></ContentScope>
@@ -100,8 +100,8 @@ const Events = () => {
 
       {/* Main events section */}
       <section className="event-schedule section-padding main-page-section warm-surface relative">
-        <div className="absolute inset-0 gradient-mesh-warm" />
-        <div className="absolute inset-0 texture-cross opacity-50" />
+
+
 
         <div className="main-page-inner relative z-10">
 
@@ -214,7 +214,7 @@ const Events = () => {
       </section>
 
       {/* Closing hadith on supporting one another */}
-      <section data-saved-treatment className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden">
+      <section data-saved-treatment className="section-padding-sm border-t border-border/60 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '200px' }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">

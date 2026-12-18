@@ -130,10 +130,10 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               <p className="text-muted-foreground text-base leading-relaxed mb-6 max-w-2xl">{linkifyText(event.shortBlurb)}</p>
 
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground mb-7">
-                <span className="flex items-center gap-2">
+                {!isPast && <span className="flex items-center gap-2">
                   <Clock size={14} className="text-primary" />
                   {event.timeLabel}
-                </span>
+                </span>}
                 <span className="flex items-center gap-2">
                   <MapPin size={14} className="text-secondary" />
                   {event.location}
@@ -200,10 +200,10 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
             <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{linkifyText(event.shortBlurb)}</p>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mb-4">
-              <span className="flex items-center gap-1.5">
+              {!isPast && <span className="flex items-center gap-1.5">
                 <Clock size={11} className="text-primary/60" />
                 {event.timeLabel}
-              </span>
+              </span>}
               <span className="flex items-center gap-1.5">
                 <MapPin size={11} className="text-secondary/60" />
                 <span className="truncate max-w-[180px]">{event.location}</span>

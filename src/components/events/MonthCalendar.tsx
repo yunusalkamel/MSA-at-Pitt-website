@@ -35,13 +35,13 @@ const EventChip = ({
     <button
       type="button"
       onClick={onClick}
-      title={event.title + " · " + getTimeOnly(event.timeLabel)}
+      title={isPast ? event.title : event.title + " · " + getTimeOnly(event.timeLabel)}
       className={`w-full min-w-0 rounded-md px-1.5 sm:px-2 py-1.5 text-left overflow-hidden cursor-pointer
-        ${chipStyle} ${isPast ? "transition-colors" : "hover:opacity-85 transition-opacity"} duration-150 ${compact ? "min-h-[36px]" : "min-h-[46px]"}`}
+        ${chipStyle} ${isPast ? "transition-colors" : "hover:opacity-85 transition-opacity"} duration-150 ${compact || isPast ? "min-h-[36px]" : "min-h-[46px]"}`}
     >
       {isPast && <span className="sr-only">Past event: </span>}
       <div className="font-semibold leading-tight line-clamp-2 [overflow-wrap:anywhere] text-xs">{event.title}</div>
-      <div className="mt-1 text-xs leading-tight">{getTimeOnly(event.timeLabel).replace(/:00\b/g, "")}</div>
+      {!isPast && <div className="mt-1 text-xs leading-tight">{getTimeOnly(event.timeLabel).replace(/:00\b/g, "")}</div>}
     </button>
   );
 };

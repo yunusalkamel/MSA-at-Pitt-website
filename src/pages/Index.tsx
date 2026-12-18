@@ -112,7 +112,7 @@ const Index = () => {
   const animateIntro = !phone && !prefersReduced;
 
   const storySection = (<section className="section-padding warm-surface relative overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-warm" />
+
 
         <div className="site-container relative z-10">
           <div className="grid md:grid-cols-2 gap-7 md:gap-16 items-center">
@@ -153,7 +153,7 @@ const Index = () => {
         </div>
       </section>);
   const eventsSection = (<section className="section-padding warm-surface-deep relative overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-gold" />
+
         <div className="absolute inset-0 texture-dots" />
         <div className="site-container relative z-10">
           <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Halaqahs, socials, sports, speakers, and more." /></ContentScope>
@@ -296,7 +296,7 @@ const Index = () => {
         <motion.div className="glass mx-auto grid grid-cols-3 items-stretch overflow-hidden rounded-3xl">
           <ContentScope id="Index_15"><StatItem numericValue={d.statEventsPerSemester} suffix="+" label="Events per Semester" sub="halaqahs, socials, speakers & more" bordered /></ContentScope>
           <ContentScope id="Index_16"><StatItem value={String(d.statFoundedYear)} label="Founded at Pitt" sub="community since day one" bordered /></ContentScope>
-          <ContentScope id="Index_17"><StatItem value="300+" fixedValue label="Community Members" sub="and growing every year" /></ContentScope>
+          <ContentScope id="Index_17"><StatItem numericValue={300} suffix="+" fixedValue label="Community Members" sub="and growing every year" /></ContentScope>
         </motion.div>
       </section>
 
@@ -346,7 +346,7 @@ const Index = () => {
 
       {/* ── Pillars ─────────────────────────────────────────────── */}
       <section className="section-padding warm-surface relative overflow-hidden">
-        <div className="absolute inset-0 gradient-mesh-warm" />
+
 
         <div className="site-container relative z-10">
           <ContentScope id="Index_68"><SectionHeading title="What drives us" label="Our Pillars" /></ContentScope>
@@ -390,7 +390,7 @@ const Index = () => {
       <section className="section-padding gradient-section-gold-soft relative">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute inset-0 texture-dots" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(242,171,35,.08)_0%,transparent_60%)]" />
+
         </div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>

@@ -7,6 +7,7 @@ export function eventDateLabel(event: MSAEvent) {
   const day = new Date(event.startDate + "T12:00:00").toLocaleDateString("en-US", {
     weekday: "long", month: "short", day: "numeric",
   });
+  if (event.isPast) return day;
   const time = getTimeOnly(event.timeLabel).toLowerCase().replace(/:00\b/g, "")
     .replace(/\s+([ap]m)/g, "$1").replace(/\s*[-–]\s*/g, "–")
     .replace(/([ap]m)–(?=\d+(?::\d+)?\1)/, "–");
