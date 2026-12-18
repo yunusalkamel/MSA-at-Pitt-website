@@ -401,7 +401,6 @@ export function normalizeIcsEvent(
     isPast: startDate < nowYmd,
     ctaMode: rsvpUrl ? "signup" : "learn-more",
     signupUrl: rsvpUrl,
-    addToCalendarUrl: `https://calendar.google.com/calendar/u/0/r?cid=${encodeURIComponent(CALENDAR_ID)}`,
     fullCalendarUrl: clickUrl,
   };
 }

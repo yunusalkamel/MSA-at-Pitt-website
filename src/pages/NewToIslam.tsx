@@ -40,18 +40,18 @@ function StartingResources() {
   return <section className="islam-starting-resources" aria-labelledby="islam-starting-resources-title">
     <h2 id="islam-starting-resources-title">Helpful resources</h2>
     <div className="islam-resource-links">
-      <a className="islam-yaqeen-link" href="https://yaqeeninstitute.org/series/five-pillars-of-islam">
+      <a target="_blank" rel="noopener noreferrer" className="islam-yaqeen-link" href="https://yaqeeninstitute.org/series/five-pillars-of-islam">
         <img src="/photos/brand/yaqeen-institute.svg" alt="Yaqeen Institute" width="2021" height="294" />
         <strong>Five Pillars Made Plain <ArrowUpRight size={16} aria-hidden="true" /></strong>
         <span>A short video series on the core practices of Islam.</span>
       </a>
       <div className="islam-resource-list">
-        <a href="https://quran.com/">
+        <a target="_blank" rel="noopener noreferrer" href="https://quran.com/">
           <BookOpen size={20} aria-hidden="true" />
           <span><strong>Quran.com</strong><small>Read a translation or listen to recitation.</small></span>
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>
-        <a href="https://revert-resources.carrd.co/">
+        <a target="_blank" rel="noopener noreferrer" href="https://revert-resources.carrd.co/">
           <BookOpen size={20} aria-hidden="true" />
           <span><strong>More resources for new Muslims</strong><small>Explore a collection of beginner guides.</small></span>
           <ArrowUpRight size={16} aria-hidden="true" />

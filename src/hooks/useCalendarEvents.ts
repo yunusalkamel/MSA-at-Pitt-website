@@ -1,16 +1,16 @@
-import { useAuditChange } from "@/design/audit-state";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { parseStartMinutes } from "@/components/events/calendar-utils";
 import type { MSAEvent } from "@/data/events";
-import { fetchEventsFromCalendar } from "@/services/eventsApi";
+import { fetchCalendarSnapshot } from "@/services/eventsApi";
 import { formatSiteCopy } from "@/lib/siteCopy";
 
-const CACHE_KEY = "msa-calendar-events-v1";
+const CACHE_KEY = "msa-calendar-events-v2";
 const CACHE_MAX_AGE_MS = 5 * 60 * 1000; // 5 minutes
 
 interface CachedPayload {
   events: MSAEvent[];
-  syncedAt: number;
+  syncedAt: number | null;
+  cachedAt: number;
 }
 
 function formatEventCopy(event: MSAEvent): MSAEvent {
@@ -27,36 +27,28 @@ function readCache(): CachedPayload | null {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CachedPayload;
-    if (!Array.isArray(parsed?.events) || typeof parsed.syncedAt !== "number") return null;
+    if (!Array.isArray(parsed?.events) || typeof parsed.cachedAt !== "number") return null;
     return parsed;
   } catch {
     return null;
   }
 }
 
-function writeCache(events: MSAEvent[]) {
+function writeCache(snapshot: Awaited<ReturnType<typeof fetchCalendarSnapshot>>) {
   try {
     localStorage.setItem(
       CACHE_KEY,
-      JSON.stringify({ events, syncedAt: Date.now() } satisfies CachedPayload),
+      JSON.stringify({ ...snapshot, cachedAt: Date.now() } satisfies CachedPayload),
     );
   } catch {
     /* ignore storage failures (private mode, quota, etc.) */
   }
 }
 
-let pending: ReturnType<typeof fetchEventsFromCalendar> | null = null;
-function fetchShared() {
-  if (!pending) pending = fetchEventsFromCalendar().then(events => events.map(formatEventCopy)).finally(() => { pending = null; });
-  return pending;
-}
-
 export function cleanEventBlurb(value: string) {
   return value.split(/\n+/).filter(line => !/^\s*(?:more details (?:coming soon|to come)[.!]?|(?:#[\w-]+\s*)+)\s*$/i.test(line)).join("\n").trim();
 }
-export function useCalendarEvents() {
-  const chron = useAuditChange("event-order");
-  const clean = useAuditChange("event-copy");
+export function useCalendarEvents(enabled = true) {
   const [events, setEvents] = useState<MSAEvent[]>(() => readCache()?.events.map(formatEventCopy) ?? []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -68,11 +60,10 @@ export function useCalendarEvents() {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetchShared();
-      setEvents(response);
-      const now = Date.now();
-      setLastSyncedAt(now);
-      writeCache(response);
+      const snapshot = await fetchCalendarSnapshot();
+      setEvents(snapshot.events.map(formatEventCopy));
+      setLastSyncedAt(snapshot.syncedAt);
+      writeCache(snapshot);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Could not load events";
       setError(message);
@@ -83,9 +74,10 @@ export function useCalendarEvents() {
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     const cached = readCache();
-    const isFresh = cached && Date.now() - cached.syncedAt < CACHE_MAX_AGE_MS;
+    const isFresh = cached && Date.now() - cached.cachedAt < CACHE_MAX_AGE_MS;
     if (isFresh) {
       setLoading(false);
     } else {
@@ -104,11 +96,11 @@ export function useCalendarEvents() {
       clearInterval(interval);
       window.removeEventListener("msa-calendar-refreshed",refresh);
     };
-  }, [load]);
+  }, [load, enabled]);
 
   const displayed = useMemo(() => {
-    const list = clean ? events.map(event => ({ ...event, shortBlurb: cleanEventBlurb(event.shortBlurb ?? "") })) : events;
-    return chron ? [...list].sort((a,b)=>a.startDate.localeCompare(b.startDate) || parseStartMinutes(a)-parseStartMinutes(b)) : list;
-  }, [events, chron, clean]);
+    const list = events.map(event => ({ ...event, shortBlurb: cleanEventBlurb(event.shortBlurb ?? "") }));
+    return list.sort((a,b)=>a.startDate.localeCompare(b.startDate) || parseStartMinutes(a)-parseStartMinutes(b));
+  }, [events]);
   return { events: displayed, loading, error, lastSyncedAt, refresh: load };
 }

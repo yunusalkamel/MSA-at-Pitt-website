@@ -1,3 +1,4 @@
+import { membershipHealth } from "../server/membership-health.js";
 import { createClient } from "@sanity/client";
 import { management } from "../server/management.js";
 
@@ -72,8 +73,10 @@ export default async function handler(req, res) {
     const authorize = await management(req);
     const result = await authorize(action, payload);
     if (result.role !== "owner") return res.status(403).end();
-    if (action === "health")
-      return res.json(await sanityHealth(result.environment));
+    if (action === "health") {
+      const [health, membership] = await Promise.all([sanityHealth(result.environment), membershipHealth()]);
+      return res.json({ ...health, "Membership form": membership });
+    }
     return res.json(result);
   } catch (error) {
     return res

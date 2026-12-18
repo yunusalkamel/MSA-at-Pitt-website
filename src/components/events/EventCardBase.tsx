@@ -1,7 +1,7 @@
 import ExternalLinkMark from "@/components/ExternalLinkMark";
-import {Picture,TextField,LinkField} from "@/editor/content";
+import {Picture,LinkField} from "@/editor/content";
 import { motion } from "framer-motion";
-import { ArrowRight, CalendarPlus, Camera, Clock, MapPin, Star } from "lucide-react";
+import { ArrowRight, Camera, Clock, MapPin, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LINKS } from "@/config/links";
 import type { MSAEvent } from "@/data/events";
@@ -126,7 +126,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
                 ))}
               </div>
 
-              <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3 leading-tight"><Link to={detailsUrl}><TextField id={`event-${event.id}-title`}>{event.title}</TextField></Link></h3>
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3 leading-tight"><Link to={detailsUrl}>{event.title}</Link></h3>
               <p className="text-muted-foreground text-base leading-relaxed mb-6 max-w-2xl">{linkifyText(event.shortBlurb)}</p>
 
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground mb-7">
@@ -136,7 +136,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
                 </span>
                 <span className="flex items-center gap-2">
                   <MapPin size={14} className="text-secondary" />
-                  <TextField id={`event-${event.id}-location`}>{event.location}</TextField>
+                  {event.location}
                 </span>
               </div>
 
@@ -145,17 +145,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {action.kind === "signup" && <Link to={detailsUrl} className="inline-flex items-center text-sm underline underline-offset-4">Details →</Link>}
               {attendance === "open" && <span className="inline-flex items-center text-xs text-muted-foreground">No RSVP needed</span>}
               {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree <ExternalLinkMark /></a>}
-                {event.addToCalendarUrl && (
-                  <a
-                    href={event.addToCalendarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="glass-card-hover inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-foreground rounded-full"
-                  >
-                    <CalendarPlus size={16} className="text-primary" />
-                    Add to Calendar
-                  </a>
-                )}
+
               </div>
             </div>
           </div>
@@ -170,7 +160,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className={`group relative ${isPast ? "opacity-70" : ""}`}
+      className="group relative"
     >
       <div className="absolute -inset-px rounded-2xl bg-gradient-to-br from-primary/15 via-transparent to-secondary/8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-[1px]" />
 
@@ -206,7 +196,8 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {event.tags.length > 3 && <span className="text-[10px] text-muted-foreground/70 flex items-center">+{event.tags.length - 3}</span>}
             </div>
 
-            <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-1.5 leading-snug line-clamp-1"><Link to={detailsUrl}><TextField id={`event-${event.id}-title`}>{event.title}</TextField></Link></h3>
+            {isPast && <p className="mb-1 text-xs font-semibold text-muted-foreground">Past event</p>}
+            <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-1.5 leading-snug line-clamp-1"><Link to={detailsUrl}>{event.title}</Link></h3>
             <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{linkifyText(event.shortBlurb)}</p>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mb-4">
@@ -216,7 +207,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               </span>
               <span className="flex items-center gap-1.5">
                 <MapPin size={11} className="text-secondary/60" />
-                <span className="truncate max-w-[180px]"><TextField id={`event-${event.id}-location`}>{event.location}</TextField></span>
+                <span className="truncate max-w-[180px]">{event.location}</span>
               </span>
             </div>
 
@@ -225,16 +216,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {action.kind === "signup" && <Link to={detailsUrl} className="inline-flex items-center text-sm underline underline-offset-4">Details →</Link>}
               {attendance === "open" && <span className="inline-flex items-center text-xs text-muted-foreground">No RSVP needed</span>}
               {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs underline underline-offset-4">Linktree <ExternalLinkMark /></a>}
-              {!isPast && event.addToCalendarUrl && (
-                <a
-                  href={event.addToCalendarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium glass-card text-muted-foreground hover:text-foreground hover:border-border transition-all"
-                >
-                  <CalendarPlus size={11} /> Add
-                </a>
-              )}
+
             </div>
           </div>
         </div>

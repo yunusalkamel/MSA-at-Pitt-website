@@ -76,7 +76,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 36 15% 84%;
     --input: 36 20% 88%;
-    --ring: 40 100% 55%;
+    --ring: 42 63% 33%;
     --radius: 1rem;
     --sidebar-background: 36 33% 95%;
     --sidebar-foreground: 216 50% 10%;
@@ -830,7 +830,15 @@ html { scroll-behavior: smooth; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.35); }
-:focus-visible { outline: 2px solid hsl(var(--primary) / 0.55); outline-offset: 2px; border-radius: 4px; }
+html { scroll-padding-top: calc(var(--nav-offset) + 1rem); }
+html:has(.nav-sticky) { scroll-padding-top: calc(var(--nav-offset) + 5rem); }
+html:has(.events-switcher) { scroll-padding-top: calc(var(--nav-offset) + 8rem); }
+html:not(.dark) :is(.text-primary, [class^="text-primary/"], [class*=" text-primary/"], .text-msa-gold, .text-gradient-gold):not(footer *, .gold-gradient *, .btn-premium *) {
+  color: #8A6A1F;
+  -webkit-text-fill-color: currentColor;
+}
+html:not(.dark) :focus-visible { outline-color: #8A6A1F !important; }
+html :focus-visible { outline: 2px solid hsl(var(--ring)) !important; outline-offset: 2px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1136,7 +1144,7 @@ img[src*="/lawn-prayer"] { object-position: center 72%; }
   content: "";
 }
 .resource-tile[data-linked] .resource-extra a { position: relative; z-index: 1; }
-.resource-tile:focus-within { outline: 2px solid var(--gold-muted); outline-offset: var(--space-1); }
+.resource-tile:focus-within { outline: 2px solid hsl(var(--ring)); outline-offset: var(--space-1); }
 .tile-info {
   position: absolute;
   z-index: 1;

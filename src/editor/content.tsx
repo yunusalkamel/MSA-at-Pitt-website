@@ -1,5 +1,4 @@
-import { useAudit } from "@/design/audit-state";
-import { auditReplacement } from "@/design/audit-copy";
+import { LINKS } from "@/config/links";
 import { CardOrderContext } from "./CardOrder";
 import type { DesignField } from "@/design/useDesign";
 import type { Focal, VisualPage, SiteMenus, VisualCollection } from "./visual-model";
@@ -14,7 +13,6 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 import { sanityImageSrcSet } from "@/lib/sanityImageVariants";
-import { formatSiteCopy } from "@/lib/siteCopy";
 import { SocialBrandIcon } from "@/components/SocialBrandIcon";
 
 export type Run = {
@@ -39,13 +37,6 @@ export const Content = createContext<{ fields: Fields; editing: boolean }>({
   fields: {},
   editing: false,
 });
-export const EditorialCopy = createContext(false);
-function editorialText(value: string) {
-  return value
-    .replace(/Source:\s*(?:ICP|Attawheed) via Masjidal\s*↗?/g, "View mosque timetable via Masjidal ↗")
-    .replace(/\bImam Patel\b/g, "Imam Muhammad")
-    .replace(/\bnaseeha\b(?! \(advice\))/g, "naseeha (advice)");
-}
 const Scope = createContext("");
 export function ContentScope({
   id,
@@ -73,7 +64,7 @@ export function usePlainTextField(id: string, fallback: string, fallbackFieldKey
   const key = useField(id);
   const { fields } = useContext(Content);
   const field = [key, ...fallbackFieldKeys].map(candidate => fields[candidate]).find(value => value?.kind === "text");
-  return formatSiteCopy(field?.kind === "text" ? field.runs.map(run => run.text).join("") : fallback);
+  return field?.kind === "text" ? field.runs.map(run => run.text).join("") : fallback;
 }
 
 export function TextField({
@@ -87,11 +78,6 @@ export function TextField({
 }) {
   const key = useField(id),
     { fields, editing } = useContext(Content);
-  const revised = useContext(EditorialCopy);
-  const audit = useAudit();
-  const replacement = typeof children === "string" ? auditReplacement(id, children, audit) : undefined;
-  if (replacement !== undefined) children = replacement;
-  if (typeof children === "string") children = formatSiteCopy(revised ? editorialText(children) : children);
   if (typeof children !== "string" && typeof children !== "number")
     return <>{children}</>;
   const field = fields[key] ?? fallbackFieldKeys.map(alias => fields[alias]).find(value => value?.kind === "text");
@@ -113,7 +99,7 @@ export function TextField({
                   : undefined,
               }}
             >
-              {formatSiteCopy(revised ? editorialText(r.text) : r.text)}
+              {r.text}
             </span>
           ))
         : children}
@@ -133,6 +119,9 @@ export function LinkField({
   const replacedChaplainEmail = field?.kind === "link" && field.url.toLowerCase() === "mailto:imam@pitt.edu" &&
     (fieldId === "Chaplain_destination_1" || fieldId === "Resources_destination_3");
   const href = !fixedDestination && field?.kind === "link" && !replacedChaplainEmail ? field.url : props.href;
+  if (!editing && href === "mailto:" + LINKS.email) {
+    return <button type="button" className={props.className} onClick={() => { window.location.href = href; }}>{props.children}</button>;
+  }
   return (
     <a {...props} href={href} data-edit-link={editing && !fixedDestination ? key : undefined}>
       <SocialBrandIcon href={href} />{props.children}
@@ -173,7 +162,7 @@ export function Picture({
     <img
       {...props}
       style={position ? { ...props.style, objectPosition: position } : props.style}
-      alt={formatSiteCopy(alt?.kind === "alt" ? alt.text : props.alt ?? "")}
+      alt={alt?.kind === "alt" ? alt.text : props.alt ?? ""}
       src={avif ? src.replace(/\.avif$/, ".webp") : src}
       srcSet={avif ? srcSet?.split(", ").filter(item=>!item.includes("-400.avif ")).join(", ").replace(/\.avif/g, ".webp") : srcSet || undefined}
       sizes={srcSet ? props.sizes ?? `(max-width: ${maxWidth}px) 100vw, ${maxWidth}px` : undefined}

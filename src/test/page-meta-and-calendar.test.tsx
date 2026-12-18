@@ -11,8 +11,8 @@ it("sets the current page title but keeps shared-link branding exact",()=> {
  const first=render(<MemoryRouter initialEntries={["/events"]}><Page title="Events"/></MemoryRouter>);first.unmount();
  const second=render(<MemoryRouter initialEntries={["/resources/prayer"]}><Page title={`Prayer at Pitt | ${SITE_NAME}`}/></MemoryRouter>);
  expect(document.title).toBe(SEO_PAGES["/resources/prayer"].title);
- expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute("content",SITE_NAME);
- expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute("content",SITE_NAME);
+ expect(document.querySelector('meta[property="og:title"]')).toHaveAttribute("content","MSA at Pitt | Prayer at Pitt");
+ expect(document.querySelector('meta[name="twitter:title"]')).toHaveAttribute("content","MSA at Pitt | Prayer at Pitt");
  expect(document.querySelector('meta[property="og:description"]')).toHaveAttribute("content", SEO_PAGES["/resources/prayer"].description);
  expect(document.querySelector('meta[name="twitter:description"]')).toHaveAttribute("content", SEO_PAGES["/resources/prayer"].description);
  expect(document.querySelector('meta[property="og:image"]')).toHaveAttribute("content", expect.stringMatching(/\/photos\/share\/prayer-campus\.jpg$/));

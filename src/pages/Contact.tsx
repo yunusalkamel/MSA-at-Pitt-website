@@ -1,7 +1,9 @@
+import { useState } from "react";
+import { useChaplainDetails } from "@/hooks/useChaplainDetails";
 import { PageHero } from "@/components/PageHero";
 import { LinkField, CardCopies, TextField, ContentScope } from "@/editor/content";
 import { motion } from "framer-motion";
-import { Mail, BookOpen, MessageSquare, ArrowRight, Calendar } from "lucide-react";
+import { Mail, BookOpen, ArrowRight, Calendar } from "lucide-react";
 import FeedbackForm from "@/components/FeedbackForm";
 import Layout from "@/components/Layout";
 import BridgeBar from "@/components/BridgeBar";
@@ -30,8 +32,7 @@ const ImamCard = () => {
   const bio =
     data?.imamBio ||
     "Our chaplain is available to all students for Islamic counseling, naseeha (advice), or personal guidance.";
-  const officeHours = data?.imamOfficeHours || LINKS.chaplainOfficeHours;
-  const email = data?.imamEmail?.trim() || LINKS.chaplainEmail;
+  const { officeHours, email } = useChaplainDetails();
   const booking = data?.imamBookingUrl;
 
   return (
@@ -56,7 +57,7 @@ const ImamCard = () => {
         {officeHours && (
           <p className="text-xs leading-relaxed text-muted-foreground mb-4 font-body">
             <span className="font-semibold text-foreground/70"><TextField id="Contact_4">Office hours:</TextField></span>{" "}
-            <TextField id="Contact_5">{officeHours}</TextField>
+            {officeHours}
           </p>
         )}
       </div>
@@ -86,6 +87,7 @@ const ImamCard = () => {
 };
 
 const Contact = () => {
+  const [showEmail, setShowEmail] = useState(false);
   usePageMeta({
     title: "Contact | MSA at Pitt",
     description: "Reach out to MSA at Pitt leadership, our chaplain, or leave anonymous feedback. We read every message.",
@@ -116,18 +118,15 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15 }}
             className="font-display text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight px-2"
-          ><TextField id="Contact_11">
-            We read every message,</TextField>{" "}
-            <span className="text-gradient-gold italic inline-block pb-2"><TextField id="Contact_12">insha'Allah.</TextField></span>
+          ><TextField id="Contact_11">Contact </TextField>{" "}
+            <span className="text-gradient-gold italic inline-block pb-2"><TextField id="Contact_12">the MSA</TextField></span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
             className="font-dm-sans text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed"
-          ><TextField id="Contact_13">
-            We're here if you have a question, need support, or just want to say salam.
-          </TextField></motion.p>
+          ><TextField id="Contact_13">Questions about events, prayer spaces or getting involved? Get in touch.</TextField></motion.p>
         </div>
       </PageHero>
 
@@ -137,7 +136,7 @@ const Contact = () => {
         <div className="absolute inset-0 texture-dots opacity-40 pointer-events-none" />
 
         <div className="max-w-5xl mx-auto relative z-10">
-          <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-6">
             {/* Card 1 — General inquiries */}
             <CardCopies id="contact-email"><motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -150,10 +149,8 @@ const Contact = () => {
                 <Mail size={22} className="text-primary" />
               </div>
               <div className="flex-1">
-                <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Contact_14">Say Salam</TextField></h3>
-                <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Contact_15">
-                  Reach out anytime for general questions, event info, or anything else.
-                </TextField></p>
+                <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Contact_14">General questions</TextField></h3>
+                <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Contact_15">Email us or send a message on Instagram.</TextField></p>
               </div>
               <div className="flex flex-col gap-2 mt-auto">
                 <LinkField fieldId="Contact_destination_1" href={`mailto:${LINKS.email}`} className="btn-premium text-sm px-5 py-2.5 justify-center"><TextField id="Contact_16">
@@ -169,35 +166,12 @@ const Contact = () => {
             {/* Card 2 — Imam (Sanity-driven) */}
             <CardCopies id="contact-chaplain"><ImamCard /></CardCopies>
 
-            {/* Card 3 — Anonymous feedback */}
-            <CardCopies id="contact-feedback"><motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.2 }}
-              className="audit-contact-card glass-card-strong rounded-2xl p-7 flex flex-col gap-5"
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/15 flex items-center justify-center flex-shrink-0">
-                <MessageSquare size={22} className="text-primary" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-display text-xl font-bold text-foreground mb-2 leading-tight"><TextField id="Contact_18">Share Your Thoughts</TextField></h3>
-                <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed"><TextField id="Contact_19">
-                  Have feedback for the board? We genuinely read every response. Completely anonymous, no login required.
-                </TextField></p>
-              </div>
-              <div className="mt-auto">
-                <LinkField fieldId="contact-feedback-form" href="#feedback" fixedDestination
-                  className="btn-premium text-sm px-5 py-2.5 w-full justify-center"><TextField id="Contact_20">
-                  Leave Feedback </TextField><ArrowRight size={14} />
-                </LinkField>
-              </div>
-            </motion.div></CardCopies>
           </div>
 
-          <p className="text-center text-xs text-muted-foreground/60 font-body mt-8"><TextField id="Contact_21">
-            For media or partnership inquiries, please email</TextField>{" "}
-            <LinkField fieldId="Contact_destination_2" href={`mailto:${LINKS.email}`} className="text-primary hover:underline"><TextField id="Contact_22">{LINKS.email}</TextField></LinkField>
+          <p className="text-center text-xs text-muted-foreground font-body mt-8"><TextField id="Contact_21">
+            Media and partnerships ·</TextField>{" "}
+            {showEmail ? <a href={"mailto:" + LINKS.email} className="underline">{LINKS.email}</a>
+              : <button type="button" className="underline underline-offset-4" onClick={() => setShowEmail(true)}>Show email address</button>}
           </p>
         </div>
         <FeedbackForm />
@@ -209,7 +183,7 @@ const Contact = () => {
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Contact_23"><ArabicVerse
               arabic="ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ"
-              translation="Repel evil with what is better, and you will see one who was your enemy become like a close friend."
+              translation="Repel evil with what is better."
               reference="Quran 41:34"
             /></ContentScope>
           </div>

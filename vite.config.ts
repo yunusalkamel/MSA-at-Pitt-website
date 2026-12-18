@@ -4,7 +4,8 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { getSiteOrigin } from "./shared/site-origin.js";
 import { recaps } from "./src/data/recaps";
-import { daylightWall, eveningWall } from "./src/data/communityPhotos";
+import { fall26Albums } from "./src/data/fall26Albums";
+import { daylightWall, eveningWall, communityAlbums } from "./src/data/communityPhotos";
 import { communityImageSizes } from "./src/lib/communityImageSizes";
 
 const siteOrigin = getSiteOrigin(process.env.SITE_ORIGIN, process.env.VERCEL_PROJECT_PRODUCTION_URL);
@@ -20,7 +21,7 @@ export default defineConfig({
   server: { host: "::", port: 8080, hmr: { overlay: false } },
   plugins: [
     react(),
-    searchMetadataPlugin(siteOrigin),
+    searchMetadataPlugin(siteOrigin, [...communityAlbums, ...fall26Albums]),
     {
       name: "site-origin-metadata",
       transformIndexHtml: {

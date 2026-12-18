@@ -25,7 +25,7 @@ describe("public search discovery",()=> {
   const result=pageHtml(html,"/resources/prayer",origin);
   expect(result).toContain(`<title>${SEO_PAGES["/resources/prayer"].title.replace(/&/g,"&amp;")}</title>`);
   expect(result).toContain('<link rel="canonical" href="https://msaatpitt.org/resources/prayer"');
-  expect(result).toContain(`<meta property="og:title" content="${SITE_NAME}">`);
+  expect(result).toContain(`<meta property="og:title" content="MSA at Pitt | Prayer at Pitt">`);
   expect(result).toContain('<script src="/assets/app.js"></script>');expect(result).toContain('<noscript>');
   expect(result).not.toContain('{"old":true}');
  });

@@ -16,5 +16,5 @@ it("opens the page when an image fails",async()=> {
 });
 it("never traps a visitor behind a stalled image",async()=> {
  vi.spyOn(HTMLImageElement.prototype,"decode").mockImplementation(()=>new Promise(()=>{}));const view=render(<Hero/>);
- act(()=>{vi.advanceTimersByTime(2500);});expect(view.getByTestId("hero")).toHaveAttribute("data-ready","true");
+ act(()=>{vi.advanceTimersByTime(1000);});expect(view.getByTestId("hero")).toHaveAttribute("data-ready","true");
 });

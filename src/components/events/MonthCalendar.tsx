@@ -1,14 +1,13 @@
 import { useState, useMemo, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Clock, ExternalLink, CalendarClock, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, CalendarClock } from "lucide-react";
 import type { MSAEvent } from "@/data/events";
 import DayEventsPanel from "./DayEventsPanel";
-import EventDetailSheet from "./EventDetailSheet";
 import { DAYS, getDaysInMonth, getFirstDayOfMonth, formatDateStr, getTimeOnly, sortEvents, getEventTier } from "./calendar-utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { getHijriCategory, getHijriBgColor, getHijriLabel } from "@/lib/hijri-utils";
 
-interface Props { events: MSAEvent[] }
+interface Props { events: MSAEvent[]; onOpen: (event: MSAEvent) => void }
 
 // ── Shared event chip ─────────────────────────────────────────────────────────
 
@@ -27,11 +26,11 @@ const EventChip = ({
   const chipStyle = isSignature && !isPast
     ? "gold-gradient text-primary-foreground"
     : isSignature && isPast
-    ? "border border-primary/35 bg-primary/[0.06] text-foreground/55 opacity-65"
+    ? "border border-primary/35 bg-primary/[0.06] text-foreground/85 "
     : isPast && tier === "recurring"
-    ? "bg-blue-500/[0.07] text-blue-700/55 dark:text-blue-400/45 border border-blue-500/[0.12] opacity-65"
+    ? "bg-blue-500/[0.07] text-blue-700/85 dark:text-blue-400/90 border border-blue-500/[0.12] "
     : isPast
-    ? "bg-jannah-mid/[0.07] text-jannah-mid/55 dark:text-jannah-light/45 border border-jannah-mid/[0.12] opacity-65"
+    ? "bg-jannah-mid/[0.07] text-jannah-mid/85 dark:text-jannah-light/90 border border-jannah-mid/[0.12] "
     : tier === "recurring"
     ? "bg-blue-500/[0.12] text-blue-700 dark:text-blue-400 border border-blue-500/20"
     : "bg-jannah-mid/[0.12] text-jannah-mid dark:text-jannah-light border border-jannah-mid/20";
@@ -40,24 +39,13 @@ const EventChip = ({
     <button
       type="button"
       onClick={onClick}
-      title={`${event.title} · ${getTimeOnly(event.timeLabel)}${event.location ? ` · ${event.location}` : ""}`}
+      title={event.title + " · " + getTimeOnly(event.timeLabel)}
       className={`w-full min-w-0 rounded-md px-1.5 sm:px-2 py-1.5 text-left overflow-hidden cursor-pointer
         ${chipStyle} hover:opacity-85 transition-opacity duration-150 ${compact ? "min-h-[36px]" : "min-h-[46px]"}`}
     >
-      <div className={`font-semibold leading-tight ${compact ? "truncate text-[10px]" : "line-clamp-2 [overflow-wrap:anywhere] text-[11px]"}`}>
-        {event.title}
-      </div>
-      <div className="flex items-center gap-1 mt-0.5 opacity-80">
-        <Clock size={8} className="shrink-0" />
-        <span className="text-[9px] truncate">{getTimeOnly(event.timeLabel)}</span>
-        <ExternalLink size={8} className="shrink-0 opacity-50 ml-auto" />
-      </div>
-      {!compact && event.location && (
-        <div className="flex items-start gap-1 mt-0.5 opacity-75">
-          <MapPin size={8} className="mt-0.5 shrink-0" />
-          <span className="text-[9px] line-clamp-2 [overflow-wrap:anywhere]">{event.location}</span>
-        </div>
-      )}
+      {isPast && <span className="mb-1 block text-xs font-medium text-muted-foreground">Past</span>}
+      <div className="font-semibold leading-tight line-clamp-2 [overflow-wrap:anywhere] text-xs">{event.title}</div>
+      <div className="mt-1 text-xs leading-tight">{getTimeOnly(event.timeLabel).replace(/:00\b/g, "")}</div>
     </button>
   );
 };
@@ -69,7 +57,7 @@ const MorePill = ({ count, onClick }: { count: number; onClick: (e: React.MouseE
     type="button"
     onClick={(e) => { e.stopPropagation(); onClick(e); }}
     className="w-full rounded-md min-h-[24px] bg-primary/[0.09] border border-primary/20
-      text-[9px] font-semibold text-primary px-2 py-1 text-left
+      text-xs font-semibold text-primary px-2 py-1 text-left
       hover:bg-primary/[0.18] transition-colors leading-none flex items-center"
   >
     +{count} more
@@ -145,6 +133,8 @@ const MonthView = ({
           return (
             <div
               key={dateStr}
+              aria-label={hasEvents ? "See events on " + dateStr : undefined}
+              role={hasEvents ? "group" : undefined}
               onClick={() => hasEvents && onSelectDate(dateStr)}
               title={hijriLabel || undefined}
               style={hijriBgColor ? { backgroundColor: hijriBgColor } : undefined}
@@ -163,10 +153,10 @@ const MonthView = ({
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
                 </span>
               )}
-              <span className={`font-semibold text-[11px] md:text-sm shrink-0 leading-none mb-1.5
+              <button type="button" disabled={!hasEvents} aria-label={"Events on " + dateStr} className="min-h-6 min-w-6 text-center"><span className={`font-semibold text-[11px] md:text-sm shrink-0 leading-none mb-1.5
                 ${isToday ? "text-primary" : hasEvents ? "text-foreground" : "text-muted-foreground"}`}>
                 {day}
-              </span>
+              </span></button>
               <div className="w-full flex flex-col gap-1">
                 {dayEvents.map((ev, idx) => (
                   <EventChip key={`${ev.id}-${idx}`} event={ev} compact={compact} onClick={(e) => handleEventClick(ev, e)} />
@@ -268,7 +258,7 @@ const MobileMonthView = ({
       {/* Day-of-week headers */}
       <div className="grid grid-cols-7 mb-1">
         {DAYS.map(d => (
-          <div key={d} className="text-center text-[9px] font-semibold text-muted-foreground py-1">{d}</div>
+          <div key={d} className="text-center text-xs font-semibold text-muted-foreground py-1">{d}</div>
         ))}
       </div>
 
@@ -282,7 +272,7 @@ const MobileMonthView = ({
           const hasEvents = dayEvents.length > 0;
           const colors = hasEvents ? uniqueEventColors(dayEvents) : [];
           const isPastDate = dateStr < todayStr;
-          const indicatorOpacity = isPastDate ? 0.35 : 0.85;
+          const indicatorOpacity = isPastDate ? 0.7 : 0.95;
           const hijriCat = getHijriCategory(new Date(`${dateStr}T12:00:00`));
           const hijriBgColor = getHijriBgColor(hijriCat);
           const hijriLabel = getHijriLabel(hijriCat);
@@ -290,6 +280,8 @@ const MobileMonthView = ({
           return (
             <div
               key={dateStr}
+              aria-label={hasEvents ? "See events on " + dateStr : undefined}
+              role={hasEvents ? "group" : undefined}
               onClick={() => hasEvents && onSelectDate(dateStr)}
               title={hijriLabel || undefined}
               style={hijriBgColor ? { backgroundColor: hijriBgColor } : undefined}
@@ -301,10 +293,10 @@ const MobileMonthView = ({
                   : ""}`}
             >
               {/* Day number */}
-              <span className={`text-xs font-semibold leading-none
+              <button type="button" disabled={!hasEvents} aria-label={"Events on " + dateStr} className="min-h-6 min-w-6 text-center"><span className={`text-xs font-semibold leading-none
                 ${isToday ? "text-primary" : hasEvents ? "text-foreground/80" : "text-muted-foreground/50"}`}>
                 {day}
-              </span>
+              </span></button>
 
               {hasEvents && (
                 <div className="flex flex-col gap-1 w-full px-1.5">
@@ -337,7 +329,7 @@ const MobileMonthView = ({
             { color: EVENT_COLORS.upcoming,  label: "Upcoming" },
             { color: EVENT_COLORS.recurring, label: "Recurring" },
           ].map(({ color, label }) => (
-            <span key={label} className="flex items-center gap-1.5 text-[9px] text-muted-foreground">
+            <span key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className="w-3.5 h-1.5 rounded-full flex-shrink-0" style={{ background: color }} />
               {label}
             </span>
@@ -427,7 +419,7 @@ const WeekView = ({
           const isToday = dateStr === todayStr;
           return (
             <div key={`hdr-${i}`} className="flex flex-col items-center gap-0.5 pb-1.5">
-              <span className="text-[9px] font-semibold text-muted-foreground uppercase tracking-wide">
+              <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                 {DAYS[d.getDay()]}
               </span>
               <span className={`text-xs font-bold leading-none w-6 h-6 flex items-center justify-center rounded-full
@@ -453,6 +445,8 @@ const WeekView = ({
           return (
             <div
               key={`cell-${i}`}
+              aria-label={hasEvents ? "See events on " + dateStr : undefined}
+              role={hasEvents ? "group" : undefined}
               onClick={() => hasEvents && onSelectDate(dateStr)}
               title={hijriLabelW || undefined}
               style={hijriBgColorW ? { backgroundColor: hijriBgColorW } : undefined}
@@ -485,13 +479,13 @@ const WeekView = ({
             { label: "Upcoming",  color: "#148066" },
             { label: "Recurring", color: "#60A5FA" },
           ].map(({ label, color }) => (
-            <span key={label} className="flex items-center gap-1.5 text-[9px] text-muted-foreground">
+            <span key={label} className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className="w-2 h-2 rounded-[2px] flex-shrink-0" style={{ background: color }} />
               {label}
             </span>
           ))}
         </div>
-        <span className="flex items-center gap-1.5 text-[9px] text-muted-foreground/70 flex-shrink-0">
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground/70 flex-shrink-0">
           <span className="w-4.5 h-3 rounded-[2px] flex-shrink-0 overflow-hidden"
             style={{ background: "linear-gradient(135deg, rgba(20,128,102,0.55) 50%, rgba(242,171,35,0.55) 50%)", width: '18px' }} />
           Significant Islamic Dates
@@ -503,7 +497,7 @@ const WeekView = ({
 
 // ── Root ──────────────────────────────────────────────────────────────────────
 
-const MonthCalendar = ({ events }: Props) => {
+const MonthCalendar = ({ events, onOpen }: Props) => {
   const hasAnyEvents = events.length > 0;
   const today = new Date();
   const isMobile = useIsMobile();
@@ -512,7 +506,6 @@ const MonthCalendar = ({ events }: Props) => {
   const [month, setMonth] = useState(today.getMonth());
   const [weekStart, setWeekStart] = useState(() => getWeekStart(today));
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedEvent, setSelectedEvent] = useState<MSAEvent | null>(null);
 
   const todayStr = formatDateStr(today.getFullYear(), today.getMonth(), today.getDate());
   const monthLabel = new Date(year, month).toLocaleString("en-US", { month: "long", year: "numeric" });
@@ -573,7 +566,7 @@ const MonthCalendar = ({ events }: Props) => {
           onNext={nextMonth}
           onGoToday={goToTodayMonth}
           onSelectDate={setSelectedDate}
-          onEventSelect={setSelectedEvent}
+          onEventSelect={onOpen}
         />
       )}
 
@@ -584,7 +577,6 @@ const MonthCalendar = ({ events }: Props) => {
         </div>
       )}
 
-      <AnimatePresence>
         {selectedDate && (
           <DayEventsPanel
             date={selectedDate}
@@ -592,13 +584,11 @@ const MonthCalendar = ({ events }: Props) => {
             onClose={() => setSelectedDate(null)}
             onEventSelect={(ev) => {
               setSelectedDate(null);
-              setSelectedEvent(ev);
+              onOpen(ev);
             }}
           />
         )}
-      </AnimatePresence>
 
-      <EventDetailSheet event={selectedEvent} onClose={() => setSelectedEvent(null)} />
     </div>
   );
 };

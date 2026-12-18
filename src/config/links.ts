@@ -12,7 +12,7 @@ export const LINKS = {
   athanPlus: "https://mymasjidal.com/pages/athanplus",
   chaplainEmail: "imammuhammad@icp-pgh.org",
   chaplainOfficeHours: "Monday 5–6 PM after his halaqah · Friday 3–4 PM",
-  email: "msa.at.pitt@gmail.com",
+  get email() { return ["msa.at.pitt", "gmail.com"].join("@"); },
   brothersChat: "", // to be filled pre-launch
   sistersChat: "", // to be filled pre-launch
 } as const;

@@ -328,14 +328,12 @@
 }
 .prayer-time-actions a:hover { border-color: var(--gold-muted); }
 .chart-disclosure {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: hsl(var(--muted-foreground));
-  font: 600 .78rem/1.35 var(--font-mono);
-  text-decoration: underline;
-  text-underline-offset: .25em;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--prayer-gold);
+  border-radius: 50%;
 }
 .chart-disclosure:hover { color: hsl(var(--foreground)); }
 .prayer-chart-card { margin-top: var(--space-4); padding-top: var(--space-5); border-top: 1px solid hsl(var(--border)); }
@@ -639,6 +637,15 @@
   mix-blend-mode: soft-light;
   pointer-events: none;
 }
+/* Two copies of four rows. One cycle includes the gap after row four. */
+.photo-arrangement[data-scroll] {
+  overflow: hidden;
+  grid-template-rows: repeat(8, calc((100% - 3 * var(--space-1)) / 4));
+}
+.photo-arrangement[data-scroll] figure { animation: wall-column 48s linear infinite; }
+.photo-arrangement[data-scroll] figure:nth-child(even) { animation-direction: reverse; animation-duration: 55s; }
+.photo-arrangement[data-scroll][data-paused] figure { animation-play-state: paused; }
+@keyframes wall-column { to { transform: translateY(calc(-400% - 4 * var(--space-1))); } }
 .wall-previous { position: absolute; inset: 0; }
 .wall-incoming { position: relative; animation: wall-fade var(--wall-fade) ease-in-out both; }
 @keyframes wall-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -731,11 +738,11 @@
   }
   .wall-region {
     bottom: auto;
-    aspect-ratio: 3 / 4;
-    mask-image: linear-gradient(#000 0% 76%, transparent);
+    height: 78%;
+    mask-image: linear-gradient(#000 0% 78%, transparent);
   }
-  .home-hero::before { background: linear-gradient(0deg, #f9f5e9 0%, #f9f5e9 34%, #f9f5e9ba 47%, transparent 65%); }
-  .dark .home-hero::before { background: linear-gradient(0deg, #162638 0%, #162638 34%, #162638bb 47%, transparent 65%); }
+  .home-hero::before { background: linear-gradient(0deg, #f9f5e9 0%, #f9f5e9 24%, #f9f5e9ae 39%, transparent 56%); }
+  .dark .home-hero::before { background: linear-gradient(0deg, #162638 0%, #162638 24%, #162638ae 39%, transparent 56%); }
   .hero-words { max-width: 32rem; }
   .hero-title { margin-bottom: var(--space-3); }
   .hero-words > div:first-child { margin-bottom: var(--space-2); }

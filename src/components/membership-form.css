@@ -23,10 +23,10 @@
   border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--foreground));
   font: 400 1rem/1.5 var(--font-body), sans-serif;
 }
-.membership-field > input { min-height: 46px; }
+.membership-field > input { height: 50px; }
 .membership-field > textarea { min-height: 106px; resize: vertical; }
 .membership-field :is(input,textarea):focus-visible, .membership-text-link:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
-.membership-contact-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
+.membership-contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 16px; min-width: 0; }
 .membership-options { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .membership-option { display: flex; align-items: center; gap: 9px; min-height: 42px; cursor: pointer; font-size: .94rem; line-height: 1.4; }
 .membership-option input { width: 18px; height: 18px; accent-color: hsl(var(--primary)); flex-shrink: 0; }
@@ -46,4 +46,4 @@
 .membership-confirmation button { justify-self: start; }
 .membership-preview-note { font-size: .82rem; margin-top: 12px; }
 @media(max-width: 850px) { .membership-section { grid-template-columns: 1fr; } .membership-intro { max-width: 62ch; } }
-@media(max-width: 480px) { .membership-contact-fields { grid-template-columns: 1fr; gap: 20px; } .membership-options { gap: 2px 16px; } }
+@media(max-width: 767px) { .membership-contact-fields { grid-template-columns: 1fr; gap: 20px; } .membership-options { gap: 2px 16px; } }

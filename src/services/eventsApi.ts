@@ -6,6 +6,7 @@ const EDGE_FUNCTION_NAME = "google-calendar-events";
 type EventsResponse = {
   stage: "success";
   count: number;
+  fetchedAt?: string;
   events: MSAEvent[];
 };
 
@@ -19,14 +20,18 @@ function formatError(stage: string | undefined, error: string | undefined, detai
   return `Calendar fetch failed${stage ? ` at ${stage}` : ""}: ${error || "Unknown error"}${details ? ` | ${details}` : ""}`;
 }
 
-let activeRequest: Promise<MSAEvent[]> | undefined;
+let activeRequest: ReturnType<typeof loadEvents> | undefined;
 
-export function fetchEventsFromCalendar() {
+export async function fetchEventsFromCalendar() {
+  return (await fetchCalendarSnapshot()).events;
+}
+
+export function fetchCalendarSnapshot() {
   activeRequest ??= loadEvents().finally(() => { activeRequest = undefined; });
   return activeRequest;
 }
 
-async function loadEvents(): Promise<MSAEvent[]> {
+async function loadEvents() {
   const response = await fetchPublicFunction(EDGE_FUNCTION_NAME);
   const data: EventsResponse | ErrorResponse | null = await response.json().catch(() => null);
   if (!response.ok) {
@@ -45,5 +50,6 @@ async function loadEvents(): Promise<MSAEvent[]> {
     throw new Error("Calendar fetch failed: success payload missing events array");
   }
 
-  return successData.events;
+  const timestamp = Date.parse(successData.fetchedAt ?? "");
+  return { events: successData.events, syncedAt: Number.isFinite(timestamp) ? timestamp : null };
 }

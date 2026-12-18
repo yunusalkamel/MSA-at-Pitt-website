@@ -80,7 +80,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.25 }}
-      className="group relative rounded-2xl overflow-hidden shadow-xl cursor-pointer aspect-[1.15] md:aspect-[16/10]"
+      className="relative rounded-2xl overflow-hidden shadow-xl aspect-[1.15] md:aspect-[16/10]"
       style={lqip ? { backgroundImage: `url(${lqip})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
     >
       {imageUrl && (
@@ -96,7 +96,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
         />
       )}
       <div className="audit-gallery-shade absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-      <div className="audit-gallery-hover-shade absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      {album.slug && <div className="audit-gallery-hover-shade absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />}
 
       <div className="absolute bottom-0 left-0 right-0 p-3 md:p-7 z-10">
         <h3 className="font-display text-base md:text-2xl font-bold text-white mb-1 drop-shadow-lg leading-tight">
@@ -106,7 +106,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
           {album.photoCount ? `${album.photoCount} ${album.photoCount === 1 ? "photo" : "photos"}` : ""}
           {album.audience && <> · <TextField id="Gallery_3">{album.audience}</TextField></>}
         </p>
-        <span className="audit-album-pill hidden md:inline-flex items-center gap-2 gold-gradient text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300">
+        <span hidden={!album.slug} className="audit-album-pill hidden md:inline-flex items-center gap-2 gold-gradient text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-lg group-hover:scale-105 transition-transform duration-300">
           <Eye size={14} />
           {album.slug ? "View Album" : "View Photos"}
         </span>
@@ -123,7 +123,7 @@ const AlbumCard = ({ album, index }: { album: GalleryAlbum; index: number }) => 
   );
 
   if (album.slug) {
-    return <Link to={`/gallery/${album.slug}`}><TextField id="Gallery_5">{inner}</TextField></Link>;
+    return <Link className="group block" to={`/gallery/${album.slug}`}>{inner}</Link>;
   }
   return inner;
 };
@@ -145,7 +145,7 @@ const Gallery = () => {
 
   const { fields } = useContext(Content);
   const managed = getCollection(fields, "albums");
-  const { data: sanityAlbums } = useSanityData<any[]>(managed ? null : QUERIES.galleryAlbums);
+  const { data: sanityAlbums } = useSanityData<GalleryAlbum[]>(managed ? null : QUERIES.galleryAlbums);
 
   const albums: GalleryAlbum[] = useMemo(() => {
     if (managed) return findAvailable(managed).flatMap(album => album.slug ? [{
@@ -153,7 +153,7 @@ const Gallery = () => {
       coverImageUrl: album.image || album.photos?.[0]?.src, photoCount: album.photos?.length,
       category: (album.category ?? []) as FilterCategory[],
     }] : []);
-    const remote = (sanityAlbums ?? []).map((a) => ({
+    const remote = (sanityAlbums ?? []).filter(album => album.slug?.trim()).map((a) => ({
         title: a.title,
         slug: a.slug,
         photoCount: a.photoCount,

@@ -1,4 +1,3 @@
-import { useAuditChange } from "@/design/audit-state";
 import CardOrder from "@/editor/CardOrder";
 import { useContext } from "react";
 import { PhotoPageHero } from "@/components/PhotoPageHero";
@@ -25,7 +24,6 @@ const imanCards = [
 ];
 
 const About = () => {
-  const missionAudit = useAuditChange("about-mission");
   const { editing } = useContext(Content);
   usePageMeta({
     title: "About | MSA at Pitt",
@@ -36,7 +34,7 @@ const About = () => {
       <PhotoPageHero photo={communityPhoto("river-talk").src} photoField="About_1"
         photoAlt="Students gathered for an MSA program" focus={communityPhoto("river-talk").focus}
         title={<><TextField id="About_3">We're the MSA </TextField><span className="photo-page-hero-accent"><TextField id="About_4">at Pitt.</TextField></span></>}
-        description={<TextField id="About_5">A community rooted in faith, built on belonging, and open to all.</TextField>}
+        description={<TextField id="About_5">Muslim students at the University of Pittsburgh.</TextField>}
         note={<TextField id="About_6">Cultivate Community, Ignite Iman.</TextField>}
       />
 
@@ -60,9 +58,7 @@ const About = () => {
             </motion.div>
 
             <ContentScope id="About_8"><SectionHeading title="Our Mission" center={false} className="main-page-mission" /></ContentScope>
-            <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed"><TextField id="About_9">
-              The MSA at Pitt is the spiritual and social home for Muslim students at the University of Pittsburgh. We host the prayer space, organize the iftars, run the halaqahs, and put on events throughout the year. We make room for faith, friendship, and service in everyday college life.
-            </TextField></p>
+            <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed"><TextField id="About_9">We organize Jummah, halaqahs, iftars, social events and service projects for Muslim students at Pitt.</TextField></p>
           </div>
 
           {/* Who We Are — 2-col reveal */}
@@ -82,20 +78,8 @@ const About = () => {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3"><TextField id="About_11">
                 Who We </TextField><span className="text-gradient-gold inline-block pb-1"><TextField id="About_12">Are</TextField></span>
               </h2>
-              <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_13">
-                The MSA at Pitt is one of the University of Pittsburgh's largest and most active student organizations. We host everything from weekly halaqahs and Friday Jummah to TopGolf outings, Eid celebrations, and iftars that fill entire halls.
-              </TextField></p>
-              <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_14">
-                {missionAudit ? <>Our events are open to <strong>everyone.</strong></> : <>Our events draw hundreds of students each semester, and <strong>everyone is welcome.</strong></>}
-              </TextField></p>
-              <div className="relative group mt-6 audit-about-quote">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-[var(--radius)] opacity-20 group-hover:opacity-35 transition-opacity duration-500 blur-sm" />
-                <div className="relative liquid-glass rounded-[var(--radius)] p-5">
-                  <p className="font-display text-foreground font-semibold text-lg italic leading-relaxed"><TextField id="About_15">
-                    "Whether you've been Muslim your whole life, just took your shahada, or you're just curious, you belong here."
-                  </TextField></p>
-                </div>
-              </div>
+              <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_13">Students come together for weekly prayers, study circles, sports, outings and Eid celebrations throughout the year.</TextField></p>
+              <p className="font-dm-sans text-muted-foreground text-lg leading-relaxed mb-4"><TextField id="About_14">Our events are open to everyone.</TextField></p>
               <div className="liquid-glass p-4 mt-4 border-l-2 border-primary/30">
                 <p className="text-sm text-foreground italic leading-relaxed"><TextField id="About_16">
                   "A man is upon the religion of his best friend, so let one of you look at whom he befriends."

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
-import { ExternalLink, Moon } from "lucide-react";
+import { ChartSpline, ExternalLink, Moon } from "lucide-react";
 import { fm } from "@/lib/prayerClock";
 import { usePrayerSchedule } from "@/hooks/usePrayerSchedule";
 import { LINKS } from "@/config/links";
@@ -27,7 +27,7 @@ export function PrayerLink() {
 export function DailyPrayers({ almanac }: {
   almanac?: { open: boolean; toggle: () => void; chart: ReactNode };
 }) {
-  const { now, times, next, minutes } = usePrayerSchedule();
+  const { now, times, next, minutes, friday } = usePrayerSchedule();
   return (
     <section className="daily-prayers prayer-surface">
       <div className="prayer-heading">
@@ -55,6 +55,9 @@ export function DailyPrayers({ almanac }: {
           );
         })}
       </dl>
+      {friday.today && <p className="text-sm pt-3 font-semibold">
+        Jummah · {friday.room || "Check Instagram for this week’s room"}{!friday.timeConfirmed && " · Usual time, confirm before leaving"}
+      </p>}
       <div className="daily-prayers-footer">
         <p>Calculated to match ICP · ISNA 15°, standard Asr</p>
         <div className="prayer-time-actions">
@@ -62,8 +65,10 @@ export function DailyPrayers({ almanac }: {
             Athan+ app <ExternalLink size={13} aria-hidden="true" />
           </LinkField>
           {almanac && <button className="chart-disclosure" type="button" aria-expanded={almanac.open}
+            aria-label={almanac.open ? "Close solar almanac" : "Open solar almanac"}
+            title={almanac.open ? "Close solar almanac" : "Open solar almanac"}
             aria-controls="solar-almanac-content" onClick={almanac.toggle}>
-            <span aria-hidden="true">◐</span> {almanac.open ? "Close solar almanac" : "Open solar almanac"} <span aria-hidden="true">{almanac.open ? "−" : "+"}</span>
+            <ChartSpline size={18} aria-hidden="true" />
           </button>}
         </div>
       </div>

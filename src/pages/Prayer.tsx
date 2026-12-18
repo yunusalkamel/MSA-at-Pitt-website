@@ -1,3 +1,5 @@
+import { usePrayerSchedule } from "@/hooks/usePrayerSchedule";
+import { fm } from "@/lib/prayerClock";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import { LinkField, ContentScope, TextField, itemIdentity, CardCopies } from "@/editor/content";
@@ -18,11 +20,17 @@ import SolarAlmanac from "@/design/SolarAlmanac";
 const prayerHeroPhoto = "/photos/prayer/campus-prayer-header";
 
 // ─── Location data ────────────────────────────────────────────────────────────
-const oharaMap = "https://www.google.com/maps/dir/?api=1&destination=O%27Hara+Student+Center%2C+4024+O%27Hara+Street%2C+Pittsburgh";
-const wpuMap = "https://www.google.com/maps/search/?api=1&query=William+Pitt+Union%2C+3959+Fifth+Avenue%2C+Pittsburgh";
+function Directions({ place }: { place: string }) {
+  const href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place + ", Pittsburgh, PA");
+  return <a className="prayer-map" href={href} target="_blank" rel="noopener noreferrer" aria-label={"Directions to " + place}>
+    <MapPin size={14}/> Directions <ExternalLink size={12}/>
+  </a>;
+}
+
 const onCampus = [
   {
     name: "WPU Reflection Room",
+    building: "William Pitt Union",
     featuredPhoto: 0,
     detail: "3rd floor of the William Pitt Union",
     features: [
@@ -34,6 +42,7 @@ const onCampus = [
   },
   {
     name: "Rec Center Reflection Room",
+    building: "University of Pittsburgh Campus Recreation and Wellness Center",
     featuredPhoto: 1,
     detail: "8th floor, past the bathrooms and behind the double doors",
     features: [
@@ -43,6 +52,7 @@ const onCampus = [
   },
   {
     name: "Benedum Room 403",
+    building: "Benedum Hall",
     detail: "Engineering building",
     features: [
       "Equipped with a sink that can be used for wudu.",
@@ -51,6 +61,7 @@ const onCampus = [
   },
   {
     name: "School of Public Health, Room A721",
+    building: "University of Pittsburgh School of Public Health",
     detail: "Floor 7, all the way down the hallway from the elevators and to the left",
     features: ["Has a seat and prayer mat."],
   },
@@ -81,6 +92,7 @@ const masajid = [
 // ─── Component ────────────────────────────────────────────────────────────────
 const Prayer = () => {
   usePageMeta({title: `Prayer at Pitt | ${SITE_NAME}`});
+  const { friday } = usePrayerSchedule("oakland", true);
   const [west, setWest] = useState(false);
   const [almanacOpen, setAlmanacOpen] = useState(false);
   const [chartNear, setChartNear] = useState(false);
@@ -125,7 +137,7 @@ const Prayer = () => {
       <SectionDivider />
 
       {/* ── Jummah Prayer ────────────────────────────────────────── */}
-      <section className="section-padding main-page-section gradient-section-gold-soft relative overflow-hidden">
+      <section id="jummah" className="section-padding main-page-section gradient-section-gold-soft relative overflow-hidden">
         <div className="absolute inset-0 texture-dots opacity-50 pointer-events-none" />
         <div className="main-page-inner relative z-10">
           <ContentScope id="Prayer_19"><SectionHeading title="Jummah Prayer" label="Every Friday" center={false} className="audit-jummah-heading" /></ContentScope>
@@ -138,11 +150,11 @@ const Prayer = () => {
           >
             <div className="prayer-photo-row jummah-photo-row">
               <div className="prayer-venue-copy">
-                <p className="jummah-time"><TextField id="Prayer_20">Every Friday at 2:00 PM</TextField></p>
-                <p className="jummah-place"><TextField id="Prayer_21">Usually in the O’Hara Ballroom</TextField></p>
-                <LinkField fieldId="jummah-map" href={oharaMap} target="_blank" rel="noopener noreferrer" className="prayer-map">
-                  <MapPin size={14}/> Directions <ExternalLink size={12}/>
-                </LinkField>
+                <p className="jummah-time">
+                  {friday.timeConfirmed ? new Date(friday.day + "T12:00:00").toLocaleDateString("en-US", {weekday:"long", month:"short", day:"numeric"}) : "Usually Fridays"} at {fm(friday.minutes)}
+                </p>
+                <p className="jummah-place">{friday.room || "Usually in the O’Hara Ballroom · Room unconfirmed"}</p>
+                <Directions place={friday.room || "O’Hara Student Center"} />
                 <p className="text-muted-foreground text-sm mt-2"><TextField id="Prayer_23">Arrive a few minutes early for the khutbah. Check this week’s location before heading over.</TextField></p>
                 <div className="jummah-socials">
                   <LinkField fieldId="Prayer_destination_1" className="jummah-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer">
@@ -162,7 +174,7 @@ const Prayer = () => {
       <SectionDivider />
 
       {/* ── On-campus prayer spaces ──────────────────────────────── */}
-      <section className="section-padding main-page-section relative overflow-hidden">
+      <section id="rooms" className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 steps-surface" />
         <div className="absolute inset-0 texture-dots opacity-50" />
         <div className="main-page-inner relative z-10">
@@ -198,9 +210,7 @@ const Prayer = () => {
                     </li></ContentScope>
                   ))}
                 </ul>
-                {i === 0 && <LinkField fieldId="wpu-map" href={wpuMap} target="_blank" rel="noopener noreferrer" className="prayer-map">
-                  <MapPin size={14}/> William Pitt Union map <ExternalLink size={12}/>
-                </LinkField>}
+                <Directions place={space.building} />
                 </div>
                 <PhotoSlots name={space.name} wide publicHidden={i === 3} featured={space.featuredPhoto} />
                 </div>
@@ -243,6 +253,7 @@ const Prayer = () => {
                     </li></ContentScope>
                   ))}
                 </ul>
+                <Directions place={m.name} />
                 </div>
                 <PhotoSlots name={m.name}/>
               </motion.div></CardCopies>

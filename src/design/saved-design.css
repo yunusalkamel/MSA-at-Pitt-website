@@ -130,3 +130,88 @@
   .event-schedule .agenda-meta { flex-direction: column; align-items: flex-start; }
   .event-schedule .agenda-title { font-size: 1rem; }
 }
+
+/* Public page layouts shared with editing previews. */
+.site-refinements { display: contents; }
+.site-refinements:is([data-page="/join"],[data-page="/contact"]) .page-hero h1 .text-gradient-gold { background:none; -webkit-text-fill-color:currentColor; color:var(--gold-text); }
+.dark .site-refinements:is([data-page="/join"],[data-page="/contact"]) .page-hero h1 .text-gradient-gold { color:#e0c276; }
+.site-refinements:is([data-page="/resources"],[data-page="/resources/new-to-pitt"],[data-page="/resources/chaplain"],[data-page="/resources/faq"],[data-page="/board"],[data-page="/join"],[data-page="/contact"]) .page-hero .page-hero-kicker { display:none; }
+.site-refinements:is([data-page="/resources"],[data-page="/resources/new-to-pitt"],[data-page="/resources/chaplain"],[data-page="/resources/faq"],[data-page="/board"],[data-page="/join"],[data-page="/contact"]) .page-hero > :is(.gradient-mesh-gold,.gradient-mesh-warm),
+.site-refinements .resource-page-hero > .absolute > [class*="bg-gradient-to-"] { opacity:.3; }
+.site-refinements .audit-carousel { mask-image:none;-webkit-mask-image:none; }
+.site-refinements .audit-carousel-scroll { scroll-snap-type:x mandatory;height:auto; }
+.site-refinements .audit-carousel-track { min-width:0;width:100%;padding-right:0; }
+.site-refinements .audit-event-card { flex-basis:calc((100% - 1rem)/2);width:auto;scroll-snap-align:start;min-width:0; }
+@media(min-width:1300px){.site-refinements .audit-event-card{flex-basis:calc((100% - 2rem)/3);padding:1rem}}
+.site-refinements .audit-event-card :is(.w-14,.w-11) > span:last-child,
+.site-refinements .audit-home-date > span:last-child {font-family:var(--font-body,system-ui),sans-serif;font-variant-numeric:tabular-nums;}
+.audit-carousel-arrow {border:1px solid hsl(var(--border));border-radius:8px;min-width:36px;min-height:36px;color:hsl(var(--foreground));background:hsl(var(--card));}
+.site-refinements[data-page="/events"] main :is(.glass-card-strong,.liquid-glass-hover,.glass-card) {box-shadow:none;background:hsl(var(--card) / .68);border:1px solid hsl(var(--border) / .75);backdrop-filter:none;}
+.site-refinements .audit-jummah-heading .eyebrow,
+.site-refinements[data-page="/resources/prayer"] main h2 + :is(.gold-gradient,.bg-secondary) {display:none;}
+.site-refinements .prayer-card {border:1px solid hsl(var(--border) / .75);background:hsl(var(--card) / .68);box-shadow:none;backdrop-filter:none; }
+.site-refinements .prayer-card:hover {box-shadow:none;transform:none}
+.site-refinements .audit-resources-heading {display:none;}
+
+.site-refinements .audit-guide-section{background:none;box-shadow:none;backdrop-filter:none;border:0;border-top:1px solid hsl(var(--border));border-radius:0;padding:1.5rem 0;}
+.site-refinements .audit-guide-section > div:first-child > .gold-gradient{display:none;}
+.site-refinements .audit-guide-section p,.site-refinements .audit-guide-section li{font-size:.95rem;line-height:1.65;}
+.site-refinements .audit-guide-topics{background:hsl(var(--card) / .7);}
+@media(min-width:768px){.site-refinements .audit-guide-topics nav{grid-template-columns:repeat(3,minmax(0,1fr));}}
+.site-refinements .audit-chaplain-services{grid-template-columns:1fr;gap:0;}
+@media(min-width:768px){.site-refinements .audit-chaplain-services{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;}}
+.site-refinements .audit-chaplain-services > .liquid-glass-hover,
+.site-refinements .audit-chaplain-services .liquid-glass-hover {background:none;border:0;border-top:1px solid hsl(var(--border));border-radius:0;box-shadow:none;padding:1rem 0;backdrop-filter:none;}
+.site-refinements .audit-chaplain-services .liquid-glass-hover > span:first-child{display:none;}
+.site-refinements .audit-chaplain-services .liquid-glass-hover > p{font-size:.9rem;}
+.site-refinements :is(.audit-album-pill,.audit-gallery-eyebrow){display:none;}
+.site-refinements .audit-gallery-shade{background:linear-gradient(to top,rgba(0,0,0,.83) 0%,rgba(0,0,0,.42) 24%,transparent 58%);}
+.site-refinements .audit-gallery-hover-shade{display:none;}
+
+.site-refinements .join-step{gap:0;border-top:1px solid hsl(var(--border));padding-top:1.25rem;}
+.site-refinements .join-community-card > div:first-of-type:has(svg){display:none;}
+.site-refinements .join-community-card{box-shadow:none;border:1px solid hsl(var(--border));}
+.site-refinements .audit-contact-card{padding:1.25rem;gap:.9rem;box-shadow:none;backdrop-filter:none;border:1px solid hsl(var(--border));background:hsl(var(--card) / .68);}
+.site-refinements .audit-contact-card > div:first-child:has(>svg){display:none;}
+/* Photo and section framing */
+.site-refinements main :is(.glass-card-strong,.glass-card).glass-glow,
+.site-refinements .polish-home-story-frame,
+.site-refinements .polish-about-story-frame,
+.site-refinements .polish-home-subscribe,
+.site-refinements[data-page="/"] .audit-focus-card,
+.site-refinements .audit-about-focus .content-card,
+.site-refinements .polish-calendar-frame,
+.site-refinements .polish-prayer-room,
+.site-refinements .polish-masjid-row,
+.site-refinements .polish-guide-note,
+.site-refinements .polish-chaplain-frame,
+.site-refinements .polish-board-frame {
+  background: transparent; box-shadow: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; border-radius: 0;
+}
+.site-refinements main :is(.glass-card-strong,.glass-card).glass-glow { border-top: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); padding: 1.3rem 0; }
+.site-refinements main .glass-glow::before { display:none; }
+.site-refinements .group:has(> .polish-home-story-frame) > [class*="blur"],
+.site-refinements .group:has(> .polish-about-story-frame) > [class*="blur"] { display: none; }
+.site-refinements .polish-home-story-frame, .site-refinements .polish-about-story-frame { padding: 0; }
+.site-refinements .polish-home-story-frame img, .site-refinements .polish-about-story-frame img { border-radius: 12px; }
+.site-refinements .polish-home-subscribe { --tw-ring-shadow: 0 0 #0000; border-block: 1px solid hsl(var(--border)); padding-inline: 0; }
+.site-refinements[data-page="/"] .audit-focus-card, .site-refinements .audit-about-focus .content-card { padding: 0; }
+.site-refinements .audit-focus-card > :is(.gold-gradient,[class*="bg-gradient-to-br"]),
+.site-refinements .audit-about-focus .community-card-photo + div { width: 25px; height: 25px; color: var(--gold-text); background: none; box-shadow: none; margin-bottom: 7px; justify-content: flex-start; }
+.site-refinements .audit-about-focus .community-card-photo + div svg { color: var(--gold-text); width: 19px; height: 19px; }
+.site-refinements .welcome-path article { background: transparent; border: 0; padding: 12px 0; border-top: 1px solid hsl(var(--border)); border-radius: 0; }
+.site-refinements .welcome-path article + article { border-top-color: hsl(var(--secondary) / .6); }
+.site-refinements .polish-calendar-frame { padding-inline: 0; }
+.site-refinements .polish-prayer-room, .site-refinements .polish-masjid-row { border-bottom: 1px solid hsl(var(--border)); padding-inline: 0; }
+.site-refinements .polish-guide-note { border-inline-start: 2px solid hsl(var(--primary)); }
+.site-refinements .polish-chaplain-frame > div > div:first-child { background: transparent; padding-inline: 0; }
+.site-refinements .polish-chaplain-frame > div > div:last-child { padding-right: 0; }
+.site-refinements .polish-faq-row { border: 0; border-bottom: 1px solid hsl(var(--border)); border-radius: 0; }
+.site-refinements .polish-faq-row > button { background: transparent; padding-inline: 3px; }
+.site-refinements .polish-faq-row > div > div { padding-inline: 3px; }
+.site-refinements .polish-board-frame { padding-inline: 0; }
+@media(max-width:767px) { .site-refinements .polish-chaplain-frame > div > div:last-child { padding-inline: 0; } }
+.polish-editorial-photo { width: min(100%, 740px); margin: 30px auto; }
+.polish-editorial-photo img { display:block; width: 100%; height: auto; aspect-ratio: 2.3; object-fit: cover; border-radius: 12px; }
+.polish-editorial-photo figcaption { font-size: .78rem; line-height: 1.4; color: hsl(var(--muted-foreground)); padding-top: 8px; }
+.welcome-social-link > svg:first-child { margin-inline-end: .35em; }

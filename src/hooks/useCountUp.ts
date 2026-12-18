@@ -1,6 +1,8 @@
+import { useReducedMotion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
 export function useCountUp(target: number, duration = 1800, startOnView = true) {
+  const reduced = useReducedMotion();
   const [count, setCount] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -26,7 +28,8 @@ export function useCountUp(target: number, duration = 1800, startOnView = true) 
   }, [startOnView]);
 
   useEffect(() => {
-    if (!hasStarted) return;
+    if (!hasStarted || reduced) return;
+    let frame: number;
     let startTime: number | null = null;
     let lastUpdate = 0;
     const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -39,11 +42,12 @@ export function useCountUp(target: number, duration = 1800, startOnView = true) 
         setCount(Math.floor(easeOut(progress) * target));
         lastUpdate = elapsed;
       }
-      if (progress < 1) requestAnimationFrame(animate);
+      if (progress < 1) frame = requestAnimationFrame(animate);
     };
 
-    requestAnimationFrame(animate);
-  }, [hasStarted, target, duration]);
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [hasStarted, target, duration, reduced]);
 
-  return { count, ref };
+  return { count: reduced ? target : count, ref };
 }

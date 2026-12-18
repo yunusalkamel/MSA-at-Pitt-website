@@ -1,7 +1,6 @@
-import { useAuditChange } from "@/design/audit-state";
 import { Picture, TextField, itemIdentity, ContentScope, Content } from "@/editor/content";
 import { motion, useMotionValue, useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
-import { useRef, useEffect, useContext } from "react";
+import { useRef, useEffect, useContext, useState } from "react";
 
 import { findAvailable, getCollection } from "@/editor/visual-model";
 
@@ -51,8 +50,9 @@ export function usePartners() {
 const partnerImage = (src: string) => src?.startsWith("/partners/") ? src.replace(/\.[^.]+$/, ".webp") : src;
 const SCROLL_SPEED = 30; // px per second
 
-const PartnerTile = ({ partner }: { partner: Partner }) => (
+const PartnerTile = ({ partner, duplicate }: { partner: Partner; duplicate?: boolean }) => (
   <a
+    tabIndex={duplicate ? -1 : undefined} aria-hidden={duplicate || undefined}
     href={partner.href}
     target="_blank"
     rel="noopener noreferrer"
@@ -103,7 +103,7 @@ const PartnerTile = ({ partner }: { partner: Partner }) => (
 );
 
 const PartnerLogos = () => {
-  const accessible = useAuditChange("home-partners");
+  const [paused, setPaused] = useState(false);
   const partners = usePartners();
   const loop = [...partners, ...partners];
   const x = useMotionValue(0);
@@ -115,6 +115,7 @@ const PartnerLogos = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const visible = useInView(containerRef);
   const reducedMotion = useReducedMotion();
+  const accessible = reducedMotion;
   const halfWidthRef = useRef(0);
   const dragStartClientY = useRef(0);
   const dragStartClientX = useRef(0);
@@ -129,7 +130,7 @@ const PartnerLogos = () => {
   const dragStartMotionX = useRef(0);
 
   useAnimationFrame((_, delta) => {
-    if (accessible || !visible || reducedMotion || isDragging.current || hovering.current || focused.current || !innerRef.current) return;
+    if (paused || accessible || !visible || reducedMotion || isDragging.current || hovering.current || focused.current || !innerRef.current) return;
     const halfWidth = halfWidthRef.current;
     if (!halfWidth) return;
     let next = x.get() - (delta * SCROLL_SPEED) / 1000;
@@ -226,6 +227,11 @@ const PartnerLogos = () => {
         </TextField></p>
       </div>
 
+      {!accessible && <div className="text-center mb-2">
+        <button type="button" className="text-sm underline underline-offset-4 min-h-11" onClick={() => setPaused(value => !value)}>
+          {paused ? "Resume" : "Pause"} partner logos
+        </button>
+      </div>}
       {accessible ? <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="overflow-x-auto flex items-center gap-9 py-4" aria-label="Community partner links" tabIndex={0}>
           {partners.map((p,i)=><ContentScope key={p.shortName} id={"PartnerLogos_7-" + itemIdentity(p, `${p.shortName}-${i}`)}><PartnerTile partner={p}/></ContentScope>)}
@@ -247,7 +253,14 @@ const PartnerLogos = () => {
           hovering.current = false;
           if (!e.currentTarget.hasPointerCapture?.(e.pointerId)) isDragging.current = false;
         }}
-        onFocusCapture={() => { focused.current = true; }}
+        onFocusCapture={event => {
+          focused.current = true;
+          if (event.target instanceof HTMLAnchorElement && event.target.matches(":focus-visible")) {
+            const track = event.currentTarget.getBoundingClientRect();
+            const item = event.target.getBoundingClientRect();
+            x.set(Math.min(0, x.get() + track.left + (track.width - item.width) / 2 - item.left));
+          }
+        }}
         onBlurCapture={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focused.current = false;
         }}
@@ -267,7 +280,7 @@ const PartnerLogos = () => {
           style={{ x, width: "max-content" }}
         >
           {loop.map((p, i) => (
-            <ContentScope key={`${p.shortName}-${i}`} id={"PartnerLogos_7-" + itemIdentity(p, `${p.shortName}-${i}`)}><PartnerTile key={`${p.shortName}-${i}`} partner={p} /></ContentScope>
+            <ContentScope key={`${p.shortName}-${i}`} id={"PartnerLogos_7-" + itemIdentity(p, `${p.shortName}-${i}`)}><PartnerTile duplicate={i >= partners.length} key={`${p.shortName}-${i}`} partner={p} /></ContentScope>
           ))}
         </motion.div>
       </div>}

@@ -27,10 +27,22 @@ const WhatIsIslam = lazy(() => import("./pages/WhatIsIslam.tsx"));
 const VisualPage = lazy(() => import("./pages/VisualPage.tsx"));
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const scroll = () => {
+        const target = document.getElementById(hash.slice(1));
+        target?.scrollIntoView();
+        return Boolean(target);
+      };
+      if (scroll()) return;
+      const observer = new MutationObserver(() => { if (scroll()) observer.disconnect(); });
+      observer.observe(document.body, { childList: true, subtree: true });
+      const timer = window.setTimeout(() => observer.disconnect(), 5000);
+      return () => { observer.disconnect(); clearTimeout(timer); };
+    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 

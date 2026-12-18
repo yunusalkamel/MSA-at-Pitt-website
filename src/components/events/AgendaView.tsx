@@ -3,7 +3,6 @@ import { Clock, MapPin, ChevronDown, ChevronUp } from "lucide-react";
 import { attendanceInfo, resolveEventAction } from "./resolveEventAction";
 import { cleanPunctuation } from "@/lib/linkify";
 import type { MSAEvent } from "@/data/events";
-import EventDetailSheet from "./EventDetailSheet";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
 
 type PastWindow = 7 | 30 | 90;
@@ -91,20 +90,20 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
         ${liveSignature
           ? "gold-gradient border border-primary/40 shadow-md hover:opacity-95"
           : pastSignature
-          ? "border border-primary/30 bg-primary/[0.05] opacity-70 hover:opacity-90"
+          ? "border border-primary/30 bg-primary/[0.05] hover:bg-primary/10"
           : mutedPast
-          ? "bg-muted/30 border border-border/20 hover:bg-muted/50 opacity-70 dark:opacity-35"
+          ? "bg-muted/30 border border-border/20 hover:bg-muted/50"
           : "liquid-glass-hover"
         }`}
     >
       <div className="agenda-date flex-shrink-0 w-16 text-center">
         <p className={`font-body text-[10px] font-semibold uppercase tracking-wider ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{dayLabel}</p>
-        <p className={`font-display text-lg font-bold leading-none ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/60" : "text-foreground"}`}>{d.getDate()}</p>
+        <p className={`font-display text-lg font-bold leading-none ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/85" : "text-foreground"}`}>{d.getDate()}</p>
         <p className={`font-body text-[10px] uppercase ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{d.toLocaleString("en-US", { month: "short" })}</p>
       </div>
       <div className="agenda-copy flex-1 min-w-0">
         <p className={`agenda-title font-display font-bold text-base leading-tight line-clamp-1 transition-colors
-          ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/60" : "text-foreground group-hover:text-primary"}`}>
+          ${liveSignature ? "text-primary-foreground" : mutedPast || pastSignature ? "text-foreground/85" : "text-foreground group-hover:text-primary"}`}>
           {cleanPunctuation(event.title)}
         </p>
         <div className="agenda-meta flex items-center gap-3 mt-0.5">
@@ -116,18 +115,19 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
             <span className="truncate">{cleanPunctuation(event.location)}</span>
           </span>
         </div>
+        {isPast && <span className="agenda-attendance">Past event</span>}
         {!isPast && attendanceLabel && <span className="agenda-attendance">{attendanceLabel}</span>}
       </div>
       <div className="agenda-tags flex-shrink-0 flex flex-row items-center gap-1.5 flex-wrap justify-end max-w-[120px] sm:max-w-[160px]">
         {audienceTag && (
-          <span className={`text-[10px] font-semibold uppercase tracking-wide ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground/50"}`}>
+          <span className={`text-[10px] font-semibold uppercase tracking-wide ${liveSignature ? "text-primary-foreground/70" : "text-muted-foreground/85"}`}>
             {audienceTag}
           </span>
         )}
         {categoryTags.slice(0, 3).map(tag => (
           <span
             key={tag}
-            className={`${liveSignature ? "border border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : pastSignature ? "border border-primary/25 bg-primary/[0.07] text-primary/70 px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : getTagChipClass(tier, isPast || mutedPast)} ${mutedPast ? "opacity-50" : ""}`}
+            className={`${liveSignature ? "border border-primary-foreground/30 bg-primary-foreground/10 text-primary-foreground px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : pastSignature ? "border border-primary/25 bg-primary/[0.07] text-primary/70 px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide" : getTagChipClass(tier, isPast || mutedPast)} ${mutedPast ? "opacity-90" : ""}`}
           >
             {tag}
           </span>
@@ -138,8 +138,7 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
   );
 }
 
-const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; autoShowPast?: boolean }) => {
-  const [selected, setSelected] = useState<MSAEvent | null>(null);
+const AgendaView = ({ events, onOpen, autoShowPast = false }: { onOpen: (event: MSAEvent) => void;  events: MSAEvent[]; autoShowPast?: boolean }) => {
   const [showPast, setShowPast] = useState(false);
   const [pastWindow, setPastWindow] = useState<PastWindowOption>(30);
 
@@ -165,7 +164,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
             </div>
             <div className="space-y-2">
               {group.events.map((event) => (
-                <EventRow key={event.id} event={event} onClick={() => setSelected(event)} />
+                <EventRow key={event.id} event={event} onClick={() => onOpen(event)} />
               ))}
             </div>
           </div>
@@ -177,7 +176,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
           {!autoShowPast && (
             <button
               onClick={() => setShowPast((v) => !v)}
-              className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+              className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground/90 hover:text-muted-foreground transition-colors"
             >
               {showPast ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
               {showPast ? "Hide past events" : "Show past events"}
@@ -193,7 +192,7 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
                   className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all border
                     ${pastWindow === days
                       ? "gold-gradient text-primary-foreground border-transparent"
-                      : "bg-transparent border-border/40 text-muted-foreground/60 hover:border-border/70 hover:text-muted-foreground"
+                      : "bg-transparent border-border/40 text-muted-foreground/90 hover:border-border/70 hover:text-muted-foreground"
                     }`}
                 >
                   {label}
@@ -211,14 +210,14 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
             </div>
             <div className="space-y-2">
               {group.events.map((event) => (
-                <EventRow key={event.id} event={event} isPast onClick={() => setSelected(event)} />
+                <EventRow key={event.id} event={event} isPast onClick={() => onOpen(event)} />
               ))}
             </div>
           </div>
         ))}
 
         {showPast && pastGroups.length === 0 && (
-          <p className="text-center text-xs text-muted-foreground/50 pb-2">No past events in this window.</p>
+          <p className="text-center text-xs text-muted-foreground/85 pb-2">No past events in this window.</p>
         )}
 
         {upcomingGroups.length === 0 && (!showPast || pastGroups.length === 0) && (
@@ -228,7 +227,6 @@ const AgendaView = ({ events, autoShowPast = false }: { events: MSAEvent[]; auto
           </div>
         )}
       </div>
-      <EventDetailSheet event={selected} onClose={() => setSelected(null)} />
     </>
   );
 };

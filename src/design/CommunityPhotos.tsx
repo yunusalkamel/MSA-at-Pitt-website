@@ -26,10 +26,6 @@ type Tile = { photo: WallPhoto; previous?: WallPhoto };
 function intersects(a: DOMRect, b: DOMRect) {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
-function apart(a: number, b: number, columns: number) {
-  return Math.max(Math.abs(a % columns - b % columns), Math.abs(Math.floor(a / columns) - Math.floor(b / columns))) > 1;
-}
-
 function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   const design = useDesign();
   const fullPhoto = design.hero === "single" || design.hero === "reel";
@@ -58,11 +54,11 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   const sources = useRef(fields);
   sources.current = fields;
   const reduced = useReducedMotion();
-  const parallax = useHeroParallax(phone ? 120 : 104);
+  const parallax = useHeroParallax(38);
   const wall = useRef<HTMLDivElement>(null);
   const ready = useHeroReady(wall, [phone, night, fullPhoto].join("|"), phone && !fullPhoto ? 4 : undefined);
   useEffect(() => { if (ready) heroRevealed = true; }, [ready]);
-  const last = useRef(-1);
+  const scrolling = phone && !fullPhoto && !still && !reduced;
   const scrollingUntil = useRef(0);
   const changes = useRef(0);
   const busy = useRef(false);
@@ -78,7 +74,6 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
     return photos.map(photo => ({ photo }));
   }, [library, columns, rows, reserveBridge, phone, fullPhoto, managedPhotos]);
   const [tiles, setTiles] = useState<Tile[]>(start);
-  const lastChanged = useRef<number[]>(start.map((_, index) => phone && index < columns * 2 ? -1 : 0));
   const board = useRef(tiles);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(() => !document.hidden);
@@ -145,18 +140,15 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
       .map(element => element.getBoundingClientRect())
       .filter(box => box.width > 0 && box.height > 0);
     const indices = Array.from(wall.current.querySelectorAll("figure")).flatMap((element, index) => {
-      const reserved = !!board.current[index].previous || index === reserveBridge || (index === 0 && sources.current["//Index_4"]?.kind === "image");
+      const reserved = index === reserveBridge || (index === 0 && sources.current["//Index_4"]?.kind === "image");
       return reserved || (!fullPhoto && protectedBoxes.some(box => intersects(box, element.getBoundingClientRect()))) ? [] : [index];
     });
-    const movable = indices.filter(index => fullPhoto || index !== last.current);
-    const eligible = phone || fullPhoto ? movable : movable.filter(index =>
-      last.current < 0 || apart(index, last.current, columns));
-    if (!eligible.length) return;
-    const oldest = Math.min(...eligible.map(index => lastChanged.current[index]));
-    const due = eligible.filter(index => lastChanged.current[index] === oldest);
-    const spaced = due.filter(index => last.current < 0 || apart(index, last.current, columns));
-    const slots = spaced.length ? spaced : due;
-    const slot = slots[Math.floor(Math.random() * slots.length)];
+    // Move from the exposed upper right across successive diagonals.
+    const diagonal = (i: number) => Math.floor(i / columns) + columns - 1 - i % columns;
+    indices.sort((a, b) => diagonal(a) - diagonal(b) || a - b);
+    if (!indices.length) return;
+    const slot = indices[changes.current % indices.length];
+    if (board.current[slot].previous) return;
     const shown = new Set(board.current.flatMap((tile, index) => [source(tile.photo, index).src, ...(tile.previous ? [source(tile.previous, index).src] : [])]));
     const alternatives = library.filter(id => !shown.has(source(id, slot).src));
     if (!alternatives.length) return;
@@ -178,19 +170,16 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
       }
     } finally { busy.current = false; }
     if (epoch.current !== currentEpoch || document.hidden || !wall.current) return;
-    last.current = slot;
-    lastChanged.current[slot] = ++changes.current;
+    changes.current++;
     board.current = board.current.map((tile, i) => i === slot ? { photo, previous: tile.photo } : tile);
     setTiles(board.current);
   }
 
   useEffect(() => {
-    if (still || paused || reduced || !visible || !tabVisible || !ready) return;
+    if (scrolling || still || paused || reduced || !visible || !tabVisible || !ready) return;
     let timer: number;
     const schedule = () => {
-      const interval = changes.current
-        ? (phone ? 1000 + Math.random() * 500 : 800 + Math.random() * 400)
-        : 250 + Math.random() * 250;
+      const interval = fullPhoto ? 1800 : changes.current && changes.current % 6 === 0 ? 2200 : 550;
       const wait = interval * (design.rotation === "slow" || fullPhoto ? 2 : 1);
       timer = window.setTimeout(async () => {
         await advance();
@@ -200,7 +189,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
     const activeEpoch = ++epoch.current;
     schedule();
     return () => { epoch.current++; window.clearTimeout(timer); };
-  }, [paused, reduced, visible, tabVisible, phone, still, design.rotation, fullPhoto, ready]);
+  }, [scrolling, paused, reduced, visible, tabVisible, phone, still, design.rotation, fullPhoto, ready]);
 
   const finish = (index: number, previous: WallPhoto, restore: boolean) => {
     if (board.current[index].previous !== previous) return;
@@ -211,17 +200,19 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   return (
     <div className="community-media">
       {!ready && !heroRevealed && createPortal(<AppLoader />, document.body)}
-      <motion.div className="photo-arrangement" ref={wall} style={{ y: parallax,
+      <motion.div className="photo-arrangement" ref={wall} data-scroll={scrolling || undefined}
+        data-paused={paused || !visible || !tabVisible || !ready || undefined}
+        style={{ y: phone ? undefined : parallax,
         ...(columns !== (phone ? 2 : 4) || rows !== 4 ? {gridTemplateColumns:`repeat(${columns}, minmax(0,1fr))`,gridTemplateRows:`repeat(${rows}, minmax(0,1fr))`} : {})
       }} aria-hidden="true">
-        {tiles.map(({ photo, previous }, index) => {
+        {(scrolling ? [...tiles, ...tiles] : tiles).map(({ photo, previous }, index) => {
           return (
             <figure key={index} data-hero-tile={index} data-photo={photo}>
               {(previous ? [previous, photo] : [photo]).map(id => {
                 const outgoing = id === previous;
                 const incoming = !!previous && !outgoing;
-                return <Picture key={id} fieldId={prefix + id} fallbackFieldIds={index === 0 ? ["Index_4"] : undefined}
-                  {...source(id, index)} sizes={sizes} alt="" decoding="async" width={720} height={450}
+                return <Picture key={id} fieldId={prefix + id} fallbackFieldIds={index % tiles.length === 0 ? ["Index_4"] : undefined}
+                  {...source(id, index % tiles.length)} sizes={sizes} alt="" decoding="async" width={720} height={450}
                   {...(!previous ? {fetchpriority: index < (phone ? 4 : 1) ? "high" : "low"} : {})}
                   style={{ objectPosition: managedPhotos.has(id) ? "50% 38%" : communityPhoto(id as PhotoId).focus }}
                   className={outgoing ? "wall-previous" : incoming ? "wall-incoming" : undefined}
@@ -238,7 +229,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
           onClick={() => { epoch.current++; setPaused(!paused); }}>
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
-        <button type="button" aria-label="Change collage photos" onClick={() => void advance()}><ChevronRight size={18} /></button>
+        {!scrolling && <button type="button" aria-label="Change collage photos" onClick={() => void advance()}><ChevronRight size={18} /></button>}
       </div>}
     </div>
   );

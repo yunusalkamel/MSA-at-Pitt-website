@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import AgendaView from "@/components/events/AgendaView";
 import { linkifyText } from "@/lib/linkify";
 import type { MSAEvent } from "@/data/events";
@@ -13,14 +13,15 @@ const event = {
   calendarFallbackUrl: "https://calendar.google.com/calendar",
 } as MSAEvent;
 it("retains full event information and opens details with a calendar action", () => {
+  const open = vi.fn();
   render(<MemoryRouter>
-    <AgendaView events={[event]} />
+    <AgendaView events={[event]} onOpen={open} />
   </MemoryRouter>);
   expect(screen.getByText("Halaqa, a longer title that needs room")).toBeInTheDocument();
   expect(screen.getByText(event.location)).toBeInTheDocument();
   expect(screen.getByText("No RSVP needed")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /Halaqa, a longer title/ }));
-  expect(screen.getByRole("link", { name: /Add to Calendar/i })).toHaveAttribute("href", event.calendarFallbackUrl);
+  expect(open).toHaveBeenCalledWith(event);
 });
 it("keeps calendar emphasis and links without allowing active HTML", () => {
   const view = render(<div>{linkifyText('<p><strong>Registration closes Friday</strong>. <em>Arrive early.</em> Open — everyone welcome. <a href="https://example.org/register">Register — here</a><script>bad()</script></p>')}</div>);

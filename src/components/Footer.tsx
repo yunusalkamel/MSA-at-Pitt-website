@@ -47,8 +47,8 @@ const Footer = () => {
               MSA at Pitt
             </TextField></p>
             <div className="flex flex-col gap-0.5 text-center lg:text-left">
-              <p className="font-body text-[13px]" style={{ color: "rgba(200,232,223,.65)" }}><TextField id="Footer_4">Muslim Student Association</TextField></p>
-              <p className="font-body text-[13px]" style={{ color: "rgba(200,232,223,.4)" }}><TextField id="Footer_5">University of Pittsburgh</TextField></p>
+              <p className="font-body text-[13px]" style={{ color: "rgba(200,232,223,.84)" }}><TextField id="Footer_4">Muslim Student Association</TextField></p>
+              <p className="font-body text-[13px]" style={{ color: "rgba(200,232,223,.84)" }}><TextField id="Footer_5">University of Pittsburgh</TextField></p>
             </div>
           </div>
 
@@ -57,7 +57,7 @@ const Footer = () => {
 
             {/* Explore — left aligned */}
             <div className="flex flex-col gap-2.5 items-start">
-              <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_6">Get involved</TextField></p>
+              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.84)" }}><TextField id="Footer_6">Get involved</TextField></p>
               {involved.map(({ url: to, title: l }) => (
                 <ContentScope key={to} id={"Footer_7-" + to}><Link key={to} to={to} className="footer-link font-body text-sm"><TextField id="Footer_8">{l}</TextField></Link></ContentScope>
               ))}
@@ -65,7 +65,7 @@ const Footer = () => {
 
             {/* Resources — center aligned */}
             <div className="flex flex-col gap-2.5 items-start min-[520px]:items-center min-[520px]:text-center">
-              <p className="font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_9">Campus life</TextField></p>
+              <p className="font-body text-xs font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.84)" }}><TextField id="Footer_9">Campus life</TextField></p>
               {campus.map(({ url: to, title: l }) => (
                 <ContentScope key={to} id={"Footer_10-" + to}><Link key={to} to={to} className="footer-link font-body text-sm"><TextField id="Footer_11">{l}</TextField></Link></ContentScope>
               ))}
@@ -73,7 +73,7 @@ const Footer = () => {
 
             {/* Connect — right aligned */}
             <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-1 min-[520px]:col-span-1 min-[520px]:h-full min-[520px]:flex-col min-[520px]:items-end min-[520px]:gap-2.5 min-[520px]:text-right">
-              <p className="w-full font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.6)" }}><TextField id="Footer_12">Connect</TextField></p>
+              <p className="w-full font-body text-xs font-bold uppercase tracking-[0.2em] mb-1" style={{ color: "rgba(242,171,35,.84)" }}><TextField id="Footer_12">Connect</TextField></p>
               {connect.map(link => <Link key={link.id} to={link.url} className="footer-link font-body text-sm">{link.title}</Link>)}
               <LinkField fieldId="Footer_email_link" href={`mailto:${LINKS.email}`} className="footer-link font-body text-sm"><TextField id="Footer_13">Email</TextField></LinkField>
               <div className="flex flex-wrap items-center gap-1 mt-1 min-[520px]:justify-end max-lg:[&>a]:size-11 [&>a]:justify-center">
@@ -116,9 +116,9 @@ const Footer = () => {
         {/* ── Divider ornament ── */}
         <div className="relative h-px mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(242,171,35,.2) 30%, rgba(242,171,35,.2) 70%, transparent)" }}>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.45)" }} />
-            <span className="w-2 h-2 rounded-full" style={{ background: "rgba(242,171,35,.65)" }} />
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.45)" }} />
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
+            <span className="w-2 h-2 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
           </div>
         </div>
 
@@ -127,16 +127,16 @@ const Footer = () => {
           <p className="font-arabic text-xl md:text-2xl mb-2 leading-relaxed" style={{ color: "rgba(242,171,35,.80)" }} dir="rtl"><TextField id="Footer_18">
             وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا
           </TextField></p>
-          <p className="font-display italic text-sm" style={{ color: "rgba(255,255,255,.45)" }}><TextField id="Footer_19">
-            "And hold firmly to the rope of Allah, all together, and do not become divided." </TextField><span style={{ color: "rgba(242,171,35,.55)" }}><TextField id="Footer_20">Quran 3:103</TextField></span>
+          <p className="font-display italic text-sm" style={{ color: "rgba(255,255,255,.84)" }}><TextField id="Footer_19">
+            "And hold firmly to the rope of Allah, all together, and do not become divided." </TextField><span style={{ color: "rgba(242,171,35,.84)" }}><TextField id="Footer_20">Quran 3:103</TextField></span>
           </p>
         </div>
 
         {/* ── Copyright ── */}
-        <p className="text-center font-body text-xs" style={{ color: "rgba(255,255,255,.22)" }}>
+        <p className="text-center font-body text-xs" style={{ color: "rgba(255,255,255,.84)" }}>
           © <TextField id="Footer_21">{copyrightYears}</TextField><TextField id="Footer_22"> Muslim Student Association at the University of Pittsburgh
         </TextField></p>
-        {productionPublic && optInRequirement !== null && <details className="footer-privacy text-center mt-1" style={{ color: "rgba(255,255,255,.65)" }}><summary className="inline-block cursor-pointer text-xs underline underline-offset-4">Privacy settings</summary>
+        {productionPublic && optInRequirement !== null && <details className="footer-privacy text-center mt-1" style={{ color: "rgba(255,255,255,.84)" }}><summary className="inline-block cursor-pointer text-xs underline underline-offset-4">Privacy settings</summary>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-2 mb-3 text-xs">
           {productionPublic && <button className="underline underline-offset-4 min-h-8" onClick={()=>{
             const enabled=consentGiven();
