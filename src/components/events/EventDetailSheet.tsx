@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { singleEvent, eventDateLabel } from "./singleEvent";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ArrowRight, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
+import { ArrowRight, CalendarDays, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
 import type { MSAEvent } from "@/data/events";
 import { cleanPunctuation, linkifyText } from "@/lib/linkify";
 import { LINKS } from "@/config/links";
@@ -97,7 +97,8 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             {/* Time + Location */}
             <div className="space-y-2.5 mb-4">
               <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
-                <Clock size={14} className="text-primary flex-shrink-0" />
+                {event.isPast ? <CalendarDays size={14} className="text-primary shrink-0" aria-hidden="true" />
+                  : <Clock size={14} className="text-primary shrink-0" aria-hidden="true" />}
                 <span className="font-satoshi">{eventDateLabel(event)}</span>
               </div>
               {mapsUrl ? <a

@@ -104,9 +104,9 @@ function EventRow({ event, isPast, onClick }: { event: MSAEvent; isPast?: boolea
           {cleanPunctuation(event.title)}
         </p>
         <div className="agenda-meta flex items-center gap-3 mt-0.5">
-          <span className={`font-satoshi text-xs flex items-center gap-1 ${liveSignature ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
+          {!isPast && <span className={`font-satoshi text-xs flex items-center gap-1 ${liveSignature ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
             <Clock size={10} className={liveSignature ? "text-primary-foreground/60" : "text-primary/60"} />{cleanPunctuation(event.timeLabel)}
-          </span>
+          </span>}
           <span className={`font-satoshi text-xs flex items-center gap-1 truncate ${liveSignature ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
             <MapPin size={10} className={`flex-shrink-0 ${liveSignature ? "text-primary-foreground/60" : "text-secondary/60"}`} />
             <span className="truncate">{cleanPunctuation(event.location)}</span>

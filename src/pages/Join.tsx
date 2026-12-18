@@ -74,11 +74,11 @@ const Join = () => {
       {/* Hero */}
       <PageHero className="join-hero relative overflow-x-hidden text-center">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 gradient-mesh-gold" />
+
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '220px' }} />
           <BridgeBar />
-          <div className="absolute top-1/4 left-1/5 w-72 h-72 rounded-full bg-primary/10 blur-[100px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
+
+
         </div>
 
         <div className="relative z-10 max-w-3xl mx-auto">
@@ -122,9 +122,9 @@ const Join = () => {
       {/* Steps — pulled in tight to the hero */}
       <section id="join-options" className="join-steps section-padding relative overflow-hidden">
         <div className="absolute inset-0 steps-surface pointer-events-none" />
-        <div className="absolute inset-0 texture-cross opacity-25 pointer-events-none" />
-        <div className="absolute top-1/4 -left-20 w-96 h-96 rounded-full bg-primary/[0.07] blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full bg-secondary/[0.06] blur-[90px] pointer-events-none" />
+
+
+
 
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="space-y-0">
@@ -173,7 +173,7 @@ const Join = () => {
       <SectionDivider />
 
       {/* What happens next */}
-      <section className="section-padding gradient-section-gold-soft relative overflow-hidden">
+      <section className="section-padding border-t border-border/60 relative overflow-hidden">
         <div className="absolute inset-0 texture-dots opacity-40 pointer-events-none" />
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="text-center mb-5 md:mb-9">
@@ -238,7 +238,7 @@ const Join = () => {
       </section>
 
       {/* Closing — Hadith on benefit to others, fits Join page */}
-      <section className="section-padding-sm gradient-section-emerald-soft">
+      <section className="section-padding-sm border-t border-border/60">
         <div className="max-w-2xl mx-auto">
           <div className="glass-card-strong glass-glow p-7">
             <ContentScope id="Join_30"><ArabicVerse

@@ -22,16 +22,12 @@ const Footer = () => {
   return (
     <footer
       className="relative overflow-hidden"
-      style={{ background: "linear-gradient(160deg, #0D1528 0%, #101E38 45%, #0A1220 100%)" }}
+      style={{ backgroundColor: "#101e30" }}
       role="contentinfo"
     >
       <BridgeBar />
       <KhatamOverlay variant="gold" size={60} opacity={0.14} />
 
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at 20% 100%, rgba(20,128,102,.12) 0%, transparent 55%), radial-gradient(ellipse at 80% 0%, rgba(242,171,35,.06) 0%, transparent 45%)" }}
-      />
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 lg:px-16 pt-12 pb-8">
 
@@ -104,7 +100,7 @@ const Footer = () => {
             </TextField></h2>
             <div>
               <span
-                className="font-display italic text-gradient-aura inline-block"
+                className="font-display italic text-[#efd18a] inline-block"
                 style={{ fontSize: "clamp(2.4rem, 3.5vw, 3.8rem)", lineHeight: 1.2, paddingBottom: "0.15em" }}
               ><TextField id="Footer_17">
                 Ignite Iman.
@@ -114,7 +110,7 @@ const Footer = () => {
         </div>
 
         {/* ── Divider ornament ── */}
-        <div className="relative h-px mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(242,171,35,.2) 30%, rgba(242,171,35,.2) 70%, transparent)" }}>
+        <div className="relative h-px mb-8" style={{ backgroundColor: "rgba(242,171,35,.2)" }}>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
             <span className="w-2 h-2 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />

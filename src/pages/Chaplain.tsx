@@ -20,7 +20,7 @@ const Chaplain = () => {
   <Layout>
     {/* ── Hero ─────────────────────────────────────────────────── */}
     <PageHero className="resource-page-hero overflow-hidden">
-      <div className="absolute inset-0 gradient-mesh-gold" />
+
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
       <BridgeBar />
       <div className="resource-page-copy main-page-inner relative z-10">
@@ -101,7 +101,7 @@ const Chaplain = () => {
     <SectionDivider />
 
     {/* ── What the chaplain can help with ─────────────────────── */}
-    <section className="section-padding gradient-section-gold-soft relative overflow-hidden">
+    <section className="section-padding border-t border-border/60 relative overflow-hidden">
       <div className="absolute inset-0 texture-dots opacity-40 pointer-events-none" />
       <div className="max-w-5xl mx-auto relative z-10">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6"><TextField id="Chaplain_17">How Imam Muhammad Can Help</TextField></h2>
@@ -134,7 +134,7 @@ const Chaplain = () => {
     <SectionDivider />
 
     {/* ── Closing verse ────────────────────────────────────────── */}
-    <section className="section-padding-sm gradient-section-gold-soft relative overflow-hidden">
+    <section className="section-padding-sm border-t border-border/60 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
       <div className="max-w-2xl mx-auto relative z-10">
         <div className="glass-card-strong glass-glow p-8">

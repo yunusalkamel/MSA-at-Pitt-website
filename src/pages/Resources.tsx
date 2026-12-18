@@ -60,7 +60,7 @@ const FlipCard = ({ resource, index }: { resource: typeof resources[0]; index: n
   const actions=resource.ctas.map(cta=><ContentScope key={cta.label} id={(cta.internal?(mobile?"Resources_4-":"Resources_14-"):(mobile?"Resources_6-":"Resources_16-"))+itemIdentity(cta,cta.label)}>
           {cta.internal?<Link to={cta.href}><TextField id={mobile?"Resources_5":"Resources_15"}>{cta.label}</TextField> →</Link>:<LinkField fieldId={mobile?"Resources_destination_1":"Resources_destination_2"} href={cta.href} target="_blank" rel="noopener noreferrer"><TextField id={mobile?"Resources_7":"Resources_17"}>{cta.label}</TextField> <ExternalLinkMark /></LinkField>}
         </ContentScope>);
-    return <ResourceTile label={resource.title} detailsVisible={resource.ctas[0]?.href === "#support"}
+    return <ResourceTile label={resource.title}
       title={<TextField id={mobile?"Resources_1":"Resources_8"}>{resource.title}</TextField>}
       summary={<TextField id={mobile ? "Resources_2" : "Resources_9"}>{resource.desc}</TextField>}
       detailTitle={<><span aria-hidden="true"><TextField id="Resources_11">{resource.emoji}</TextField></span> <TextField id="Resources_12">{resource.title}</TextField></>}
@@ -88,10 +88,9 @@ const Resources = () => {
       <PageHero className="resource-page-hero overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
-          <div className="absolute inset-0 gradient-mesh-gold" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent" />
-          <div className="absolute top-1/3 left-1/5 w-64 h-64 rounded-full bg-primary/8 blur-[80px]" />
-          <div className="absolute bottom-1/4 right-1/4 w-56 h-56 rounded-full bg-secondary/8 blur-[80px]" />
+
+
+
         </div>
 
         <div className="resource-page-copy main-page-inner relative z-10">
@@ -110,9 +109,9 @@ const Resources = () => {
       {/* Resource Cards */}
       <section className="section-padding resource-section relative overflow-hidden">
         <div className="absolute inset-0 steps-surface pointer-events-none" />
-        <div className="absolute inset-0 texture-cross opacity-25 pointer-events-none" />
-        <div className="absolute top-1/3 right-0 w-96 h-96 rounded-full bg-primary/[0.06] blur-[110px] pointer-events-none" />
-        <div className="absolute bottom-1/4 left-0 w-80 h-80 rounded-full bg-secondary/[0.05] blur-[90px] pointer-events-none" />
+
+
+
 
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="max-md:sr-only audit-resources-heading"><ContentScope id="Resources_21"><SectionHeading title="Your Resources" label="Everything You Need" /></ContentScope></div>
@@ -156,7 +155,7 @@ const Resources = () => {
       <SectionDivider />
 
       {/* Ayat */}
-      <section className="section-padding-sm gradient-section-gold-soft relative overflow-hidden">
+      <section className="section-padding-sm border-t border-border/60 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: "200px" }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-8">

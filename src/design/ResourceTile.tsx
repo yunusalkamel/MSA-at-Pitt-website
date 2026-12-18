@@ -14,16 +14,15 @@ type Props = {
   summary?: ReactNode;
   detailTitle?: ReactNode;
   hint?: ReactNode;
-  detailsVisible?: boolean;
 };
 
-export function ResourceTile({ title, label, photo, tone, primary, body, extra, summary, detailTitle, hint, detailsVisible = false }: Props) {
+export function ResourceTile({ title, label, photo, tone, primary, body, extra, summary, detailTitle, hint }: Props) {
   const design = useDesign();
   const detailsId = useId();
   const { editing } = useContext(Content);
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const always = detailsVisible || design.resourceDetails === "visible";
+  const always = design.resourceDetails === "visible";
   const showDetails = always || expanded || hovered;
   const dismissDetails = () => { setHovered(false); setExpanded(false); };
   return (

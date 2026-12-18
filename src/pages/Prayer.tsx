@@ -225,7 +225,7 @@ const Prayer = () => {
       {/* ── Nearby Masajid ───────────────────────────────────────── */}
       <section className="section-padding main-page-section relative overflow-hidden">
         <div className="absolute inset-0 warm-surface" />
-        <div className="absolute inset-0 texture-cross opacity-40" />
+
         <div className="main-page-inner relative z-10">
           <div className="flex items-center gap-3 mb-4">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Prayer_35">Nearby Masajid</TextField></h2>

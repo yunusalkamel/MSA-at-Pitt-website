@@ -10,8 +10,10 @@ it("keeps registration and calendar links together in event details",()=> {
  expect(google.getAttribute("href")).toContain("dates=20261201T190000%2F20261201T200000");
  expect(decodeURIComponent(view.getByRole("link",{name:/Apple/}).getAttribute("href")!)).toContain("DTSTART;TZID=America/New_York:20261201T190000");
 });
-it("keeps a calendar action on past events and events without a supplied calendar URL",()=> {
+it("shows the date without the time on past events and keeps their calendar export",()=> {
  const view=render(<EventDetailSheet event={{...base,isPast:true}} onClose={()=>{}}/>);
+ expect(view.getByText("Tuesday, Dec 1")).toBeVisible();
+ expect(view.queryByText(/7pm/i)).toBeNull();
  const google = view.getByRole("link",{name:"Google"});
  expect(google.getAttribute("href")).toContain("dates=20261201T190000%2F20261201T200000");
  expect(decodeURIComponent(view.getByRole("link",{name:/Apple/}).getAttribute("href")!)).toContain("DTSTART;TZID=America/New_York:20261201T190000");
