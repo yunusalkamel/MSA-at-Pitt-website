@@ -14,6 +14,7 @@ interface Props {
 }
 
 const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
+  const pastSchedule = events.length > 0 && events.every(event => event.isPast);
   const dateLabel = new Date(date + "T12:00:00").toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
@@ -48,7 +49,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
         <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-border/40">
           <div>
             <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-0.5">
-              Schedule
+              {pastSchedule ? "Past schedule" : "Schedule"}
             </p>
             <Dialog.Title className="font-display text-lg font-bold text-foreground">{dateLabel}</Dialog.Title>
             {hijriLabel && (
@@ -78,12 +79,8 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
 
             const cardClass = isFeatured && !isPast
               ? "gold-gradient text-primary-foreground border-primary/40 shadow-lg"
-              : isFeatured && isPast
-              ? "bg-primary/[0.05] border-primary/[0.18]"
-              : isPast && tier === "recurring"
-              ? "bg-blue-500/[0.04] border-blue-500/[0.14]"
               : isPast
-              ? "bg-jannah-mid/[0.04] border-jannah-mid/[0.14]"
+              ? "bg-card border-border hover:border-muted-foreground/55 hover:bg-muted/40"
               : tier === "recurring"
               ? "bg-blue-500/[0.07] border-blue-500/20 hover:border-blue-500/35 hover:bg-blue-500/[0.11]"
               : tier === "upcoming"
@@ -100,9 +97,9 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <h5 className={`font-semibold text-sm md:text-base leading-snug break-words
-                    ${isFeatured && !isPast ? "text-primary-foreground" : isPast ? "text-foreground/85" : "text-foreground"}`}>
+                    ${isFeatured && !isPast ? "text-primary-foreground" : "text-foreground"}`}>
                     {event.title}
-                    {isPast && <span className="ml-2 text-xs text-muted-foreground">Past event</span>}
+                    {!pastSchedule && isPast && <span className="ml-2 text-xs text-muted-foreground">Past event</span>}
                   </h5>
                 </div>
 
@@ -122,7 +119,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
 
                 {event.shortBlurb && (
                   <p className={`mt-2 text-xs leading-relaxed line-clamp-2
-                    ${isFeatured && !isPast ? "text-primary-foreground/70" : isPast ? "text-muted-foreground/55" : "text-muted-foreground"}`}>
+                    ${isFeatured && !isPast ? "text-primary-foreground/70" : "text-muted-foreground"}`}>
                     {formatSiteCopy(event.shortBlurb)}
                   </p>
                 )}

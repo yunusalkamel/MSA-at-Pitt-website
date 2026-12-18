@@ -23,17 +23,13 @@ const EventChip = ({
   const isSignature = event.featured || event.isSignature;
   const isPast = event.isPast;
   const tier = getEventTier(event);
-  const chipStyle = isSignature && !isPast
-    ? "gold-gradient text-primary-foreground"
-    : isSignature && isPast
-    ? "border border-primary/35 bg-primary/[0.06] text-foreground/85 "
-    : isPast && tier === "recurring"
-    ? "bg-blue-500/[0.07] text-blue-700/85 dark:text-blue-400/90 border border-blue-500/[0.12] "
-    : isPast
-    ? "bg-jannah-mid/[0.07] text-jannah-mid/85 dark:text-jannah-light/90 border border-jannah-mid/[0.12] "
-    : tier === "recurring"
-    ? "bg-blue-500/[0.12] text-blue-700 dark:text-blue-400 border border-blue-500/20"
-    : "bg-jannah-mid/[0.12] text-jannah-mid dark:text-jannah-light border border-jannah-mid/20";
+  const chipStyle = isPast
+    ? "border border-muted-foreground/55 bg-card text-foreground hover:bg-muted"
+    : isSignature
+      ? "gold-gradient text-primary-foreground"
+      : tier === "recurring"
+        ? "bg-blue-500/[0.12] text-blue-700 dark:text-blue-400 border border-blue-500/20"
+        : "bg-jannah-mid/[0.12] text-jannah-mid dark:text-jannah-light border border-jannah-mid/20";
 
   return (
     <button
@@ -41,9 +37,9 @@ const EventChip = ({
       onClick={onClick}
       title={event.title + " · " + getTimeOnly(event.timeLabel)}
       className={`w-full min-w-0 rounded-md px-1.5 sm:px-2 py-1.5 text-left overflow-hidden cursor-pointer
-        ${chipStyle} hover:opacity-85 transition-opacity duration-150 ${compact ? "min-h-[36px]" : "min-h-[46px]"}`}
+        ${chipStyle} ${isPast ? "transition-colors" : "hover:opacity-85 transition-opacity"} duration-150 ${compact ? "min-h-[36px]" : "min-h-[46px]"}`}
     >
-      {isPast && <span className="mb-1 block text-xs font-medium text-muted-foreground">Past</span>}
+      {isPast && <span className="sr-only">Past event: </span>}
       <div className="font-semibold leading-tight line-clamp-2 [overflow-wrap:anywhere] text-xs">{event.title}</div>
       <div className="mt-1 text-xs leading-tight">{getTimeOnly(event.timeLabel).replace(/:00\b/g, "")}</div>
     </button>
@@ -180,6 +176,10 @@ const MonthView = ({
               {label}
             </span>
           ))}
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="h-2 w-3.5 rounded-sm border border-muted-foreground/75" aria-hidden="true" />
+            Past events
+          </span>
         </div>
         <span className="flex items-center gap-1.5 text-[10px] text-muted-foreground/70 flex-shrink-0">
           <span className="w-5 h-3.5 rounded-[3px] flex-shrink-0 overflow-hidden"
@@ -272,7 +272,7 @@ const MobileMonthView = ({
           const hasEvents = dayEvents.length > 0;
           const colors = hasEvents ? uniqueEventColors(dayEvents) : [];
           const isPastDate = dateStr < todayStr;
-          const indicatorOpacity = isPastDate ? 0.7 : 0.95;
+
           const hijriCat = getHijriCategory(new Date(`${dateStr}T12:00:00`));
           const hijriBgColor = getHijriBgColor(hijriCat);
           const hijriLabel = getHijriLabel(hijriCat);
@@ -293,7 +293,7 @@ const MobileMonthView = ({
                   : ""}`}
             >
               {/* Day number */}
-              <button type="button" disabled={!hasEvents} aria-label={"Events on " + dateStr} className="min-h-6 min-w-6 text-center"><span className={`text-xs font-semibold leading-none
+              <button type="button" disabled={!hasEvents} aria-label={(isPastDate ? "Past events on " : "Events on ") + dateStr} className="min-h-6 min-w-6 text-center"><span className={`text-xs font-semibold leading-none
                 ${isToday ? "text-primary" : hasEvents ? "text-foreground/80" : "text-muted-foreground/50"}`}>
                 {day}
               </span></button>
@@ -304,9 +304,10 @@ const MobileMonthView = ({
                     const count = dayEvents.filter(e => getEventColor(e) === color).length;
                     return (
                       <div key={color} className="flex items-center gap-0.5">
-                        <div className="h-1.5 rounded-full flex-1" style={{ background: color, opacity: indicatorOpacity }} />
+                        <span className={`h-1.5 rounded-full flex-1 ${isPastDate ? "border border-muted-foreground/75" : ""}`}
+                          style={isPastDate ? undefined : { background: color }} aria-hidden="true" />
                         {count > 1 && (
-                          <span className="text-[7px] font-bold leading-none flex-shrink-0" style={{ color, opacity: indicatorOpacity }}>
+                          <span className="text-[9px] font-semibold leading-none shrink-0 text-foreground" aria-hidden="true">
                             {count}
                           </span>
                         )}
@@ -334,6 +335,10 @@ const MobileMonthView = ({
               {label}
             </span>
           ))}
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <span className="h-2 w-3.5 rounded-sm border border-muted-foreground/75" aria-hidden="true" />
+            Past events
+          </span>
         </div>
         <span className="flex items-center gap-1 text-[8px] text-muted-foreground/60 flex-shrink-0">
           <span className="w-4 h-3 rounded-[2px] flex-shrink-0 overflow-hidden"
