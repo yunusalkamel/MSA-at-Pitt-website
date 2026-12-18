@@ -213,15 +213,15 @@ const Events = () => {
         </div>
       </section>
 
-      {/* ── Closing — Hadith on gathering for remembrance ── */}
+      {/* Closing hadith on supporting one another */}
       <section data-saved-treatment className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: `url(${patternImg})`, backgroundSize: '200px' }} />
         <div className="max-w-2xl mx-auto relative z-10">
           <div className="glass-card-strong glass-glow p-7">
-            <ContentScope id="Events_17"><ArabicVerse
-              arabic="لَا يَقْعُدُ قَوْمٌ يَذْكُرُونَ اللَّهَ عَزَّ وَجَلَّ إِلَّا حَفَّتْهُمُ الْمَلَائِكَةُ وَغَشِيَتْهُمُ الرَّحْمَةُ وَنَزَلَتْ عَلَيْهِمُ السَّكِينَةُ وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ"
-              translation="When people sit together remembering Allah, the angels surround them, mercy covers them, tranquility descends on them, and Allah mentions them among those with Him."
-              reference="Hadith · Sahih Muslim 2700a"
+            <ContentScope id="Events_community_hadith"><ArabicVerse
+              arabic="إِنَّ الْمُؤْمِنَ لِلْمُؤْمِنِ كَالْبُنْيَانِ، يَشُدُّ بَعْضُهُ بَعْضًا"
+              translation="Believers are like a building, each part supporting the other."
+              reference="Hadith · Sahih al-Bukhari 481"
             /></ContentScope>
           </div>
         </div>

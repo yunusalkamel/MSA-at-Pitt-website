@@ -312,7 +312,7 @@ const Navbar = () => {
 
             <div className="mx-auto my-auto flex shrink-0 flex-col items-center w-full max-w-sm px-6 py-4">
               <div className="flex flex-col items-center w-full">
-                {[...navLinks].sort((a,b) => Number(b.to === "/events") - Number(a.to === "/events")).map(link => {
+                {navLinks.map(link => {
                   const isActive = link.exact ? location.pathname === link.to : location.pathname.startsWith(link.to);
                   return (
                     <ContentScope key={link.id} id={"Navbar_3-" + (mainMenu.find(item => item.id === link.id)?.title ?? link.id)}><div className="w-full text-center mb-2">

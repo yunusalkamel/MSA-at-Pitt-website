@@ -79,14 +79,15 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
 
           <div className="p-6 pt-4">
             {/* Tags */}
-            <div className="flex flex-wrap gap-1.5 mb-3 pr-8">
-              {event.isPast && <span className="rounded-md bg-muted px-2 py-1 text-xs font-semibold">Past event</span>}
+            <div className="flex flex-wrap gap-1.5 pr-8 empty:hidden mb-3">
               {event.tags.map((tag) => (
                 <span key={tag} className={getTagChipClass(getEventTier(event), event.isPast)}>
                   {tag}
                 </span>
               ))}
             </div>
+
+            {event.isPast && <p className="mb-1.5 text-xs font-semibold text-muted-foreground">Past event</p>}
 
             {/* Title */}
             <DialogPrimitive.Title asChild><h2 className="font-display text-2xl font-bold text-foreground mb-4 leading-tight pr-4">

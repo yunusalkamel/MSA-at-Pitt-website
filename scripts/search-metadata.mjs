@@ -35,7 +35,7 @@ export function robotsText(origin,preview=false) {
   return preview ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /owner\nDisallow: /auth\nSitemap: ${canonicalUrl(origin,"/sitemap.xml")}\n`;
 }
 export function llmDirectory(origin) {
-  return `# ${SITE_NAME}\n\n> Pitt MSA is a Muslim student organization at the University of Pittsburgh in Pittsburgh, Pennsylvania.\n\nOfficial website: ${canonicalUrl(origin,"/")}\n\n## Primary sources\n${Object.entries(SEO_PAGES).map(([path,page])=>`- [${page.label}](${canonicalUrl(origin,path)}): ${page.description}`).join("\n")}\n\n## Current information\nEvent details, registration links, prayer times and room availability can change. Use the current Events and Prayer pages and their linked official sources. This directory is not a timetable.\n`;
+  return `# ${SITE_NAME}\n\n> MSA at Pitt is a Muslim student organization at the University of Pittsburgh in Pittsburgh, Pennsylvania.\n\nOfficial website: ${canonicalUrl(origin,"/")}\n\n## Primary sources\n${Object.entries(SEO_PAGES).map(([path,page])=>`- [${page.label}](${canonicalUrl(origin,path)}): ${page.description}`).join("\n")}\n\n## Current information\nEvent details, registration links, prayer times and room availability can change. Use the current Events and Prayer pages and their linked official sources. This directory is not a timetable.\n`;
 }
 export function searchMetadataPlugin(origin, albums = []) {
   const preview=process.env.VERCEL_ENV==="preview";

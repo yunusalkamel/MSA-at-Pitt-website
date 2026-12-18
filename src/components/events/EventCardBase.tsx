@@ -126,7 +126,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
                 ))}
               </div>
 
-              <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3 leading-tight"><Link to={detailsUrl}>{event.title}</Link></h3>
+              <h3 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3 leading-tight"><Link to={detailsUrl}>{isPast && <span className="sr-only">Past event: </span>}{event.title}</Link></h3>
               <p className="text-muted-foreground text-base leading-relaxed mb-6 max-w-2xl">{linkifyText(event.shortBlurb)}</p>
 
               <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground mb-7">
@@ -196,8 +196,7 @@ const EventCardBase = ({ event, variant = "standard", index = 0, showSignatureBa
               {event.tags.length > 3 && <span className="text-[10px] text-muted-foreground/70 flex items-center">+{event.tags.length - 3}</span>}
             </div>
 
-            {isPast && <p className="mb-1 text-xs font-semibold text-muted-foreground">Past event</p>}
-            <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-1.5 leading-snug line-clamp-1"><Link to={detailsUrl}>{event.title}</Link></h3>
+            <h3 className="font-display text-lg md:text-xl font-bold text-foreground mb-1.5 leading-snug line-clamp-1"><Link to={detailsUrl}>{isPast && <span className="sr-only">Past event: </span>}{event.title}</Link></h3>
             <p className="text-muted-foreground text-sm leading-relaxed mb-3 line-clamp-2">{linkifyText(event.shortBlurb)}</p>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground mb-4">
