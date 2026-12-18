@@ -200,7 +200,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   return (
     <div className="community-media">
       {!ready && !heroRevealed && createPortal(<AppLoader />, document.body)}
-      <motion.div className="photo-arrangement" ref={wall} data-scroll={scrolling || undefined}
+      <motion.div className="photo-arrangement" ref={wall} data-ready={ready || undefined} data-scroll={scrolling || undefined}
         data-paused={paused || !visible || !tabVisible || !ready || undefined}
         style={{ y: phone ? undefined : parallax,
         ...(columns !== (phone ? 2 : 4) || rows !== 4 ? {gridTemplateColumns:`repeat(${columns}, minmax(0,1fr))`,gridTemplateRows:`repeat(${rows}, minmax(0,1fr))`} : {})

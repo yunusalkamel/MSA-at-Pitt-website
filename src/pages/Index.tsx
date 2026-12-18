@@ -73,7 +73,7 @@ const StatItem = ({ value, numericValue, suffix, label, sub, bordered, fixedValu
   const { count, ref } = useCountUp(numericValue ?? 0, 1600);
   const display = value ?? (numericValue !== undefined ? `${count}${suffix ?? ""}` : "");
   return (
-    <div ref={ref} className={`text-center px-2 md:px-5 py-3.5 md:py-3 flex flex-col items-center gap-0.5 ${bordered ? "border-r border-border/30" : ""}`}>
+    <div ref={ref} className={`home-stat text-center px-2 md:px-5 py-3.5 md:py-3 flex flex-col items-center gap-0.5 ${bordered ? "border-r border-border/30" : ""}`}>
       <p className="eyebrow text-ink/50 dark:text-white/40 mb-0.5"><TextField id="Index_1">{label}</TextField></p>
       <p className="font-mono font-bold text-gradient-gold leading-none text-2xl md:text-4xl lg:text-5xl pb-1">{fixedValue ? display : <TextField id="Index_2">{display}</TextField>}</p>
       <p className="font-body text-muted-foreground text-[10px] leading-tight mt-0.5"><TextField id="Index_3">{sub}</TextField></p>
