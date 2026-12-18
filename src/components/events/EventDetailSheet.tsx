@@ -1,5 +1,6 @@
 import { cleanEventBlurb } from "@/hooks/useCalendarEvents";
-import { useAuditChange } from "@/design/audit-state";
+import { useRef } from "react";
+import { singleEvent, eventDateLabel } from "./singleEvent";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, CalendarPlus, Camera, Clock, ExternalLink, MapPin, X, CalendarCheck } from "lucide-react";
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const EventDetailSheet = ({ event, onClose }: Props) => {
-  const clean = useAuditChange("event-copy");
+  const dragY = useRef<number | null>(null);
   if (!event) return null;
 
   const location = cleanPunctuation(event.location ?? "").trim() || "Location to be announced";
@@ -27,21 +28,21 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
   const actionLabel = action.label;
   const isGallery = action.kind === "gallery";
   const isSubscribe = action.kind === "subscribe";
-  const calendarUrl = event.addToCalendarUrl || event.googleCalendarUrl || event.calendarFallbackUrl || LINKS.googleCalendarSubscribe;
+  const calendar = singleEvent(event);
   const attendance = attendanceInfo(event);
 
   const rawBlurb = event.description || event.shortBlurb || "";
-  const cleanBlurb = (clean ? cleanEventBlurb(rawBlurb) : rawBlurb).replace(/#\w+/g, "").trim();
+  const cleanBlurb = cleanEventBlurb(rawBlurb).replace(/#\w+/g, "").trim();
 
   return (
     <DialogPrimitive.Root open={!!event} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogPrimitive.Portal>
         {/* Backdrop */}
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-[64] bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
 
         {/* Content — bottom sheet on mobile, centered modal on sm+ */}
         <DialogPrimitive.Content
-          className="fixed z-50 bg-background shadow-2xl outline-none
+          className="fixed z-[65] bg-background shadow-2xl outline-none
             bottom-0 left-0 right-0 rounded-t-3xl rounded-b-none max-h-[92dvh] overflow-y-auto
             sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2
             sm:max-w-lg sm:w-full sm:rounded-2xl sm:max-h-[90dvh]
@@ -53,7 +54,13 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             duration-200"
         >
           {/* Drag handle — mobile only */}
-          <div className="sm:hidden flex justify-center pt-3 pb-1">
+          <div className="sm:hidden flex justify-center py-4 touch-none"
+            onPointerDown={e => { dragY.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }}
+            onPointerCancel={() => { dragY.current = null; }}
+            onPointerUp={e => {
+              if (dragY.current !== null && e.clientY - dragY.current > 48) onClose();
+              dragY.current = null;
+            }}>
             <div className="w-10 h-1 rounded-full bg-border/60" />
           </div>
 
@@ -65,7 +72,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
           }} />
 
           {/* Close button */}
-          <DialogPrimitive.Close className="absolute right-4 top-4 p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors z-10">
+          <DialogPrimitive.Close className="absolute right-2 top-2 grid place-items-center size-11 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors z-10">
             <X size={16} />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
@@ -89,7 +96,7 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
             <div className="space-y-2.5 mb-4">
               <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
                 <Clock size={14} className="text-primary flex-shrink-0" />
-                <span className="font-satoshi">{cleanPunctuation(event.timeLabel)}</span>
+                <span className="font-satoshi">{eventDateLabel(event)}</span>
               </div>
               {mapsUrl ? <a
                 href={mapsUrl}
@@ -134,17 +141,12 @@ const EventDetailSheet = ({ event, onClose }: Props) => {
                   {actionLabel} <ExternalLink size={13} />
                 </span>
               ) : null}
-              {calendarUrl && (
-                <a
-                  href={calendarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-premium-secondary flex-1 justify-center text-sm"
-                >
-                  <CalendarPlus size={14} /> Add to Calendar
-                </a>
-              )}
             </div>
+            {calendar && <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
+              <span className="flex items-center gap-2"><CalendarPlus size={16} /> Add to calendar</span>
+              <a className="underline underline-offset-4 py-2" href={calendar.google} target="_blank" rel="noopener noreferrer">Google</a>
+              <a className="underline underline-offset-4 py-2" href={calendar.apple} download="msa-event.ics">Apple (.ics)</a>
+            </div>}
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

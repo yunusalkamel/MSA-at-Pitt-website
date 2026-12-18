@@ -1,4 +1,3 @@
-import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import ExternalLinkMark from "@/components/ExternalLinkMark";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
@@ -11,7 +10,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { communityPhoto } from "@/data/communityPhotos";
 import { ResourceTile } from "@/design/ResourceTile";
 import { motion } from "framer-motion";
-import { BookOpen, Heart, Moon, MessageSquare, Link as LinkIcon } from "lucide-react";
+import { BookOpen, Heart, Moon, MessageSquare } from "lucide-react";
 import { LINKS } from "@/config/links";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
@@ -33,21 +32,21 @@ const resources = [
   },
   {
     icon: Heart, emoji: "💚", title: "Wellness Resources",
-    desc: "Mental health, support services, and wellness tools compiled specifically for MSA at Pitt members.",
-    backDesc: "Access counseling services, crisis hotlines, stress management tips, and self-care guides curated by MSA members who understand your unique journey.",
-    ctas: [{ label: "View Resources", href: "https://docs.google.com/document/d/1WLQeRHtyrLR3upxWgGZJ_cnE6mGxyU9u-6iROcgSvVY/edit?usp=sharing", internal: false }],
+    desc: "Mental health and wellness resources for students.",
+    backDesc: "Counseling services, crisis hotlines, stress management and self-care resources.",
+    ctas: [{ label: "View Resources", href: "/resources#support", internal: true }],
     gradient: "from-[#0A5C46] to-[#148066]",
   },
   {
     icon: Moon, emoji: "🌙", id: "Revert Resources", title: "New to Islam",
-    desc: "Just taken your shahada, or exploring Islam? This guide was made with you in mind.",
-    backDesc: "Step-by-step guidance for new Muslims, from learning how to pray, to finding a supportive community, to understanding the basics of Islamic practice.",
+    desc: "A guide for new Muslims and anyone learning about Islam.",
+    backDesc: "Learn how to pray, connect with other Muslims and understand the basics of Islamic practice.",
     ctas: [{ label: "Read the guide", href: "/resources/new-to-islam", internal: true }],
     gradient: "from-[#14345A] to-[#11233C]",
   },
   {
     icon: MessageSquare, emoji: "💬", title: "Anonymous Suggestions",
-    desc: "Have feedback for the MSA board? Share it anonymously. We read every response.",
+    desc: "Send anonymous feedback to the MSA board.",
     backDesc: "Share suggestions or concerns with the board. No login is required.",
     ctas: [
       { label: "Leave feedback", href: "/contact#feedback", internal: true },
@@ -65,7 +64,7 @@ const FlipCard = ({ resource, index }: { resource: typeof resources[0]; index: n
       title={<TextField id={mobile?"Resources_1":"Resources_8"}>{resource.title}</TextField>}
       summary={<TextField id={mobile ? "Resources_2" : "Resources_9"}>{resource.desc}</TextField>}
       detailTitle={<><span aria-hidden="true"><TextField id="Resources_11">{resource.emoji}</TextField></span> <TextField id="Resources_12">{resource.title}</TextField></>}
-      hint={<TextField id="Resources_10">Hover to learn more →</TextField>}
+      hint={<TextField id="Resources_10">View details →</TextField>}
       body={<TextField id={mobile?"Resources_3":"Resources_13"}>{resource.backDesc}</TextField>}
       photo={communityPhoto((["students", "lakeshore", "river-talk", "craft-detail"] as const)[index % 4]).src} tone={["pine","clay","plum","slate"][index%4]}
       primary={actions[0]} extra={actions.slice(1)}/>;
@@ -126,7 +125,7 @@ const Resources = () => {
                   body={<TextField id={mobile ? "Resources_24" : "Resources_27"}>Daily times, Jummah and places to pray on campus.</TextField>}
                   primary={<Link to="/resources/prayer"><TextField id={mobile ? "Resources_25" : "Resources_28"}>Open prayer guide</TextField> →</Link>} />
               </CardCopies>},
-              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={<TextField id="Resources_35">{officeHours}</TextField>} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
+              {title:"University Chaplain", card:<CardCopies id="resource-chaplain"><ResourceTile label="University Chaplain" title={<TextField id={mobile?"Resources_29":"Resources_33"}>University Chaplain</TextField>} body={<TextField id={mobile?"Resources_30":"Resources_34"}>Office hours, spiritual guidance and a space to talk.</TextField>} summary={officeHours} photo="/photos/prayer/imam-muhammad-patel.webp" tone="slate" primary={<Link to="/resources/chaplain"><TextField id={mobile?"Resources_31":"Resources_36"}>Meet the chaplain</TextField> →</Link>} extra={<LinkField fieldId="Resources_destination_3" href={"mailto:" + email}><TextField id="Resources_32">Email the chaplain</TextField> <ExternalLinkMark /></LinkField>}/></CardCopies>},
               {title:"FAQ", card:<CardCopies id="resource-faq"><ResourceTile label="FAQ" title={<TextField id={mobile?"Resources_37":"Resources_40"}>FAQ</TextField>} body={<TextField id={mobile?"Resources_38":"Resources_41"}>Answers about membership, events, prayer and campus life.</TextField>} photo={communityPhoto("hall-friends").src} tone="clay" primary={<Link to="/resources/faq"><TextField id={mobile?"Resources_39":"Resources_42"}>Read FAQ</TextField> →</Link>} /></CardCopies>},
               ...resources.slice(1).map((resource,index)=>({title:resource.title, id:resource.id, card:resourceCard(resource,index+1)})),
             ]} identity={item=>("id" in item && item.id) || item.title} label={item=>item.title}>{item=>item.card}</CardOrder>
@@ -142,30 +141,15 @@ const Resources = () => {
             </div>
           </div>
 
-          {/* Bottom action row — calendar subscriptions + linktree */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-10 liquid-glass-hover p-5 sm:p-6 md:p-8 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-6"
-          >
-            <div>
-              <p className="font-display text-lg font-bold text-foreground mb-1"><TextField id="Resources_43">Stay Connected</TextField></p>
-              <p className="font-dm-sans text-muted-foreground text-sm"><TextField id="Resources_44">Subscribe to the events calendar or browse everything on our Linktree.</TextField></p>
+          <section id="support" className="mt-9 border-t border-border/70 pt-5" aria-labelledby="support-heading">
+            <h2 id="support-heading" className="font-display text-2xl font-bold mb-4">Student support</h2>
+            <div className="space-y-4 leading-relaxed [&_a]:underline [&_a]:underline-offset-4">
+              <p><strong>In crisis?</strong> Call <a href="tel:988?oai_link_source=model_response_hotline">988</a> or text <a href="sms:988?oai_link_source=model_response_hotline">988</a> to reach the Suicide &amp; Crisis Lifeline in the U.S.</p>
+              <p><strong>Campus counseling.</strong> Call <a href="tel:+14126487930">412-648-7930</a> or check <a href="https://studentaffairs.pitt.edu/counseling/services">Pitt’s University Counseling Center</a> for drop-in hours.</p>
+              <p><strong>Spiritual support.</strong> <Link to="/resources/chaplain">Contact Imam Muhammad Patel</Link> for a conversation or visit during office hours. {officeHours}</p>
+              <a className="inline-block" href="https://docs.google.com/document/d/1WLQeRHtyrLR3upxWgGZJ_cnE6mGxyU9u-6iROcgSvVY/edit?usp=sharing">More wellness resources (Google Doc)</a>
             </div>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 lg:shrink-0 [&>a]:min-h-11">
-              <LinkField fieldId="Resources_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium text-sm px-4 py-2.5 whitespace-nowrap">
-                <GoogleCalendarIcon size={14} /><TextField id="Resources_45"> Google Calendar
-              </TextField></LinkField>
-              <LinkField fieldId="Resources_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-4 py-2.5 whitespace-nowrap">
-                <AppleCalendarIcon size={14} /><TextField id="Resources_46"> Apple Calendar
-              </TextField></LinkField>
-              <LinkField fieldId="Resources_destination_6" href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-4 py-2.5 whitespace-nowrap">
-                <LinkIcon size={14} /><TextField id="Resources_47"> Linktree
-              </TextField></LinkField>
-            </div>
-          </motion.div>
+          </section>
         </div>
       </section>
 

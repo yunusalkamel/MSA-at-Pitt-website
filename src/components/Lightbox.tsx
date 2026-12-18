@@ -21,6 +21,7 @@ export default function Lightbox({ photos, currentIndex, onClose, onNext, onPrev
   const photo = photos[currentIndex];
   const total = photos.length;
   const reducedMotion = useReducedMotion();
+  const touch = useRef<React.Touch | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
@@ -65,6 +66,19 @@ export default function Lightbox({ photos, currentIndex, onClose, onNext, onPrev
   return createPortal(
       <motion.div
         ref={dialog}
+        onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0] : null; }}
+        onTouchCancel={() => { touch.current = null; }}
+        onTouchEnd={e => {
+          const start = touch.current;
+          touch.current = null;
+          if (!start || !e.changedTouches.length) return;
+          const end = e.changedTouches[0];
+          const dx = end.clientX - start.clientX;
+          if (Math.abs(dx) > Math.max(45, Math.abs(end.clientY - start.clientY) * 1.4)) {
+            if (dx < 0) onNext();
+            else onPrev();
+          }
+        }}
         role="dialog"
         aria-modal="true"
         aria-label="Album photo viewer"

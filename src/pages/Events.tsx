@@ -1,11 +1,10 @@
-import { useAuditChange } from "@/design/audit-state";
+import { SocialBrandIcon } from "@/components/SocialBrandIcon";
 import { AppleCalendarIcon, GoogleCalendarIcon } from "@/components/CalendarIcons";
 import { useSearchParams } from "react-router-dom";
 import EventDetailSheet from "@/components/events/EventDetailSheet";
 import { LinkField } from "@/editor/content";
-import { TextField, itemIdentity, ContentScope } from "@/editor/content";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { TextField, ContentScope } from "@/editor/content";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, RefreshCw } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import Layout from "@/components/Layout";
@@ -14,15 +13,12 @@ import EventsHero from "@/components/events/EventsHero";
 import FeaturedEventCard from "@/components/events/FeaturedEventCard";
 import EventsFilterBar from "@/components/events/EventsFilterBar";
 import MonthCalendar from "@/components/events/MonthCalendar";
-import EventCard from "@/components/events/EventCard";
 import ViewSwitcher from "@/components/events/ViewSwitcher";
 import AgendaView from "@/components/events/AgendaView";
 import SectionHeading from "@/components/SectionHeading";
-import SectionDivider from "@/components/SectionDivider";
 import patternImg from "@/assets/geometric-tile.svg";
 import {
   getFeaturedEvent,
-  getUpcomingWindow,
 } from "@/data/events";
 import { LINKS } from "@/config/links";
 import { useCalendarEvents } from "@/hooks/useCalendarEvents";
@@ -41,12 +37,10 @@ const RelativeTime = ({ at }: { at: number }) => {
 };
 
 const Events = () => {
-  const noRepeat = useAuditChange("events-redundancy");
   usePageMeta({
     title: "Events | MSA at Pitt",
     description: "Halaqahs, iftars, socials, and more. Subscribe once, never miss a moment.",
   });
-  const prefersReduced = useReducedMotion();
   const [view, setView] = useState<View>(() => window.matchMedia("(width < 768px)").matches ? "agenda" : "calendar");
   const [selectedTags, setSelectedTags] = useState<string[]>(["All"]);
   const { events: remoteEvents, loading, error, lastSyncedAt, refresh } = useCalendarEvents();
@@ -54,6 +48,11 @@ const Events = () => {
   const [query, setQuery] = useSearchParams();
   const sourceEvents = remoteEvents;
   const selectedEvent = sourceEvents.find(event => event.id === query.get("event")) ?? null;
+  const openEvent = (event: typeof sourceEvents[number]) => {
+    const next = new URLSearchParams(query);
+    next.set("event", event.id);
+    setQuery(next, { preventScrollReset: true });
+  };
   const closeEvent = () => setQuery(current => {
     const next = new URLSearchParams(current);
     next.delete("event");
@@ -62,7 +61,6 @@ const Events = () => {
   const featured = getFeaturedEvent(sourceEvents);
   // Only show the "Signature" treatment if the event is *actually* tagged Signature
   const isSignature = !!featured && featured.tags.includes("Signature");
-  const upcoming = useMemo(() => getUpcomingWindow(sourceEvents, 15, 3), [sourceEvents]);
 
   const filteredEvents = useMemo(() => {
     if (selectedTags.includes("All")) return sourceEvents;
@@ -77,44 +75,16 @@ const Events = () => {
     return sourceEvents.filter((e) => e.tags.some((t) => selectedTags.includes(t)));
   }, [selectedTags, sourceEvents]);
 
-  const upcomingScrollRef = useRef<HTMLDivElement>(null);
-
-  // Keep the live event cards after the calendar so their arrival cannot push it down.
-  const ComingUpBlock = upcoming.length > 0 && (
-    <section data-saved-treatment hidden={noRepeat} className="section-padding main-page-section warm-surface-deep relative overflow-hidden">
-      <div className="absolute inset-0 gradient-section-gold-soft opacity-70" />
-      <div className="main-page-inner relative z-10">
-        <div className="flex items-center gap-3 mb-6">
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground"><TextField id="Events_1">Coming Up</TextField></h3>
-          <span className="liquid-glass text-xs font-bold text-primary px-3 py-1 rounded-full">
-            <TextField id="Events_2">{upcoming.length}</TextField><TextField id="Events_3"> event</TextField>{upcoming.length !== 1 ? "s" : ""}
-          </span>
-        </div>
-        <div
-          ref={upcomingScrollRef}
-          className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {upcoming.map((event, i) => (
-            <ContentScope key={event.id} id={"Events_4-" + itemIdentity(event, event.id)}><motion.div
-              key={event.id}
-              initial={prefersReduced ? false : { opacity: 0, x: 20 }}
-              whileInView={prefersReduced ? undefined : { opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.06, duration: 0.4 }}
-              className="flex-shrink-0 w-[280px] md:w-[320px] snap-start"
-            >
-              <EventCard event={event} index={i} />
-            </motion.div></ContentScope>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-
   return (
     <Layout>
-      <EventsHero />
+      <>
+        <EventsHero />
+        {query.has("event") && !selectedEvent && !error && (
+          <div role="status" className="mx-auto max-w-xl px-5 py-4 text-center">
+            {loading ? "Loading event…" : <>This event is no longer listed. <button className="underline" onClick={closeEvent}>See all events</button></>}
+          </div>
+        )}
+      </>
       <EventDetailSheet event={selectedEvent} onClose={closeEvent} />
 
       {/* ── Signature event hero — only shown when there is a real signature event ── */}
@@ -135,10 +105,8 @@ const Events = () => {
 
         <div className="main-page-inner relative z-10">
 
-          {error && sourceEvents.length === 0 && (
-            <div className="mb-5 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Events_7">
-              Events are taking a moment to load. Check </TextField>
-              <LinkField fieldId="Events_destination_1" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary font-semibold hover:underline">@msa.at.pitt</LinkField><TextField id="Events_8"> on Instagram for this week.</TextField>
+          {error && (
+            <div className="mb-5 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80">The calendar isn't loading right now. This week's events are on Instagram <a href={LINKS.instagram} className="inline-flex items-center gap-1 underline"><SocialBrandIcon href={LINKS.instagram} />@msa.at.pitt</a>.
             </div>
           )}
 
@@ -161,7 +129,7 @@ const Events = () => {
               ) : loading ? (
                 "Connecting to calendar…"
               ) : (
-                error ? "Calendar unavailable" : "Calendar synced"
+                error ? "Calendar unavailable" : "Calendar loaded"
               )}
               <button
                 onClick={refresh}
@@ -204,9 +172,9 @@ const Events = () => {
               </div>
             </div>
           ) : view === "agenda" ? (
-            <AgendaView events={filteredEvents} />
+            <AgendaView events={filteredEvents} onOpen={openEvent} />
           ) : (
-            <MonthCalendar events={filteredEvents} />
+            <MonthCalendar events={filteredEvents} onOpen={openEvent} />
           )}
 
           <div className="hidden md:flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-border/40">
@@ -244,9 +212,6 @@ const Events = () => {
           </div>
         </div>
       </section>
-
-      {upcoming.length > 0 && !noRepeat && <SectionDivider />}
-      <TextField id="Events_6"><TextField id="Events_16">{ComingUpBlock}</TextField></TextField>
 
       {/* ── Closing — Hadith on gathering for remembrance ── */}
       <section data-saved-treatment className="section-padding-sm gradient-section-emerald-soft relative overflow-hidden">

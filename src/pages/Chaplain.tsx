@@ -64,9 +64,7 @@ const Chaplain = () => {
                 <span className="font-body text-xs font-semibold uppercase tracking-[0.15em] text-primary/70"><TextField id="Chaplain_9">University Imam &amp; Chaplain</TextField></span>
               </div>
               <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-1"><TextField id="Chaplain_10">Imam Muhammad Patel</TextField></h3>
-              <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5"><TextField id="Chaplain_11">
-                Born in Blackburn, England to a Gujarati family, Imam Muhammad Patel memorized the Quran at age 15. He completed his Alim program and has led Taraweeh prayers in Rome and Boynton Beach. He specializes in teaching children with learning challenges and brings patience, warmth, and deep knowledge to that work.
-              </TextField></p>
+              <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5"><TextField id="Chaplain_11">Imam Muhammad Patel serves as university chaplain and offers Islamic guidance to students.</TextField></p>
               <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-6"><TextField id="Chaplain_12">
                 At MSA at Pitt, Imam Muhammad assists with Jummah, tabling, Islamic counseling, naseeha (advice), halaqahs, and leading prayers. Students can reach out to him with questions about faith, personal struggles, or college life as a Muslim.
               </TextField></p>

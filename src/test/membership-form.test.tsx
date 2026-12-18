@@ -20,7 +20,7 @@ it("shows the updated registration questions and does not transmit a preview sub
   expect(within(groups).getByRole("radio", {name:"Brothers groupchat"})).not.toBeChecked();
   fireEvent.change(screen.getByLabelText("Full name", {exact:false}), {target:{value:"Example Student"}});
   fireEvent.change(screen.getByLabelText("Pitt email", {exact:false}), {target:{value:"example@pitt.edu"}});
-  fireEvent.change(screen.getByLabelText("Phone Number", {exact:false}), {target:{value:"555-0100"}});
+  fireEvent.change(screen.getByLabelText("Phone number", {exact:false}), {target:{value:"555-0100"}});
   fireEvent.click(screen.getByRole("radio",{name:"Junior"}));
   for (const question of ["Have you been added to the main MSA groupchat?", "Have you followed us on Instagram (@msa.at.pitt)?"]) {
     fireEvent.click(within(screen.getByRole("group",{name: new RegExp(question.split("?")[0].replace(/[()]/g,"\\$&"))})).getByRole("radio",{name:"No"}));

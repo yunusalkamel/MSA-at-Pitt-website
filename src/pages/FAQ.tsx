@@ -1,4 +1,3 @@
-import { useAuditChange } from "@/design/audit-state";
 import { usePageMeta } from "@/lib/usePageMeta";
 import { SITE_NAME } from "../../shared/brand.js";
 import { LINKS } from "@/config/links";
@@ -8,7 +7,6 @@ import { PageHero } from "@/components/PageHero";
 import { TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
 import { useState } from "react";
 import { EditorialPhoto } from "@/design/EditorialPhoto";
-import { publishedPolishChoices } from "@/design/published-polish";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
@@ -34,7 +32,7 @@ function ChaplainAvailability() {
 const FALLBACK_FAQS: FAQItem[] = [
   {
     q: "Do I have to be Muslim to join MSA?",
-    a: "Not at all. MSA at Pitt is open to absolutely everyone, Muslim or not, practicing or not, curious or committed. We mean it when we say everyone is welcome.",
+    a: "No. Everyone is welcome at MSA events.",
   },
   {
     q: "Is there a membership fee?",
@@ -42,23 +40,23 @@ const FALLBACK_FAQS: FAQItem[] = [
   },
   {
     q: "How active do I need to be?",
-    a: "As active as you want. Some members come to everything; others show up once a semester. There's no attendance requirement, no pressure, and no judgment. Come when you can.",
+    a: "There is no attendance requirement. Come to events whenever you can.",
   },
   {
     q: "What events are good for someone brand new?",
-    a: (<>Our weekly halaqahs are a great low-key starting point. They're informal, welcoming, and a good way to meet people. Socials like TopGolf or Eid celebrations are also perfect first events. <Link to="/events" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_1">Check the Events page</TextField></Link> to see what's coming up.</>),
+    a: <>Weekly halaqahs and socials are a good place to start. <Link to="/events" className="underline text-primary">See upcoming events.</Link></>,
   },
   {
     q: "I just took my shahada / I'm exploring Islam. Is MSA for me?",
-    a: (<>Absolutely. Our <Link to="/resources/new-to-islam" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_2">New to Islam guide</TextField></Link> covers the basics and ways to find support at Pitt.</>),
+    a: <>Yes. You are welcome to attend. Visit the <Link to="/resources/new-to-islam" className="underline text-primary">New to Islam guide</Link> or <Link to="/resources/chaplain" className="underline text-primary">contact the chaplain</Link>.</>,
   },
   {
     q: "Where can I pray on campus?",
-    a: (<>The main spot is the WPU Reflection Room on the 3rd floor of the William Pitt Union. There are also spaces in the Rec Center (8th floor), Benedum 403, and the School of Public Health. <Link to="/resources/prayer" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_3">See our full Prayer page</TextField></Link> for all locations, wudu access, and prayer times.</>),
+    a: <>See <Link className="underline" to="/resources/prayer#rooms">campus prayer rooms</Link> for floors, directions and wudu facilities.</>,
   },
   {
     q: "Where can I find halal food on or near campus?",
-    a: (<>There are several options. The Eatery's fresh beef and chicken breast are halal, and there are multiple restaurants within walking distance including Shah's, Omar's Halal Grill, and Bengal Kabab House. <Link to="/resources/new-to-pitt" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_4">Our New to Pitt guide</TextField></Link> has the full list, categorized by distance.</>),
+    a: <>The <Link className="underline" to="/resources/new-to-pitt#halal-food">halal food guide</Link> lists dining halls and restaurants near campus.</>,
   },
   {
     q: "How do I stay updated on events?",
@@ -70,11 +68,11 @@ const FALLBACK_FAQS: FAQItem[] = [
   },
   {
     q: "I'm a commuter. Is MSA still relevant to me?",
-    a: (<>Definitely. Many of our members commute. Our events are scheduled with commuters in mind, and you're welcome at everything. <Link to="/resources/new-to-pitt" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_7">Our New to Pitt guide</TextField></Link> has commuter-specific tips on parking and campus resources.</>),
+    a: <>Yes. Come when you can. The <Link to="/resources/new-to-pitt" className="underline text-primary">student guide</Link> includes parking and campus resources.</>,
   },
   {
     q: "How can I give anonymous feedback to the MSA board?",
-    a: (<>We have an anonymous suggestions form on our <Link to="/resources" className="text-primary underline underline-offset-2 hover:opacity-80"><TextField id="FAQ_8">Resources page</TextField></Link>, with both a general form and a sisters-only form (read only by a trusted sister on the board). We genuinely read every response.</>),
+    a: <>Send suggestions or concerns through our <Link className="underline text-primary" to="/contact#feedback">anonymous feedback form</Link>. No sign-in is required.</>,
   },
   {
     q: "Where can I find the university chaplain?",
@@ -84,23 +82,10 @@ const FALLBACK_FAQS: FAQItem[] = [
 
 const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
   const [open, setOpen] = useState(false);
-  const crisp = publishedPolishChoices["faq-motion"];
-  const direct = useAuditChange("faq-copy");
-  let answer = item.a;
-  if (/anonymous|feedback|suggestions/i.test(item.q)) answer = <>Send suggestions or concerns through our <Link className="text-primary underline underline-offset-2" to="/contact#feedback">anonymous feedback form</Link>. No sign-in is required.</>;
-  else if (direct) {
-    if (/have to be muslim|non.muslim/i.test(item.q)) answer = "No. Everyone is welcome at MSA events.";
-    else if (/active|attendance requirement|commitment/i.test(item.q)) answer = "There is no attendance requirement. Come to events whenever you can.";
-    else if (/brand new|first event|someone new/i.test(item.q)) answer = <>Weekly halaqahs and socials are a good place to start. <Link to="/events" className="underline text-primary">See upcoming events.</Link></>;
-    else if (/shahada|exploring islam|revert/i.test(item.q)) answer = <>Yes. You are welcome to attend. Visit <Link to="/resources/new-to-islam" className="underline text-primary">New to Islam guide</Link> or <Link to="/resources/chaplain" className="underline text-primary">contact the chaplain</Link>.</>;
-    else if (/commuter/i.test(item.q)) answer = <>Yes. Come to events when you can. The <Link to="/resources/new-to-pitt" className="underline text-primary">student guide</Link> includes parking and campus resources.</>;
-  }
-
   return (
     <motion.div
-      initial={crisp ? false : { opacity: 0, y: 16 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: crisp ? 0 : index * 0.04 }}
       className="polish-faq-row border border-border/50 rounded-2xl overflow-hidden"
     >
       <button
@@ -122,11 +107,11 @@ const FAQItem = ({ item, index }: { item: FAQItem; index: number }) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: crisp ? .14 : .22, ease: "easeInOut" }}
+            transition={{ duration: .14, ease: "easeInOut" }}
             className="overflow-hidden"
           >
             <div className="px-5 md:px-6 pb-5 md:pb-6 pt-1 font-body text-muted-foreground text-sm md:text-base leading-relaxed">
-              <TextField id="FAQ_11">{answer}</TextField>
+              <TextField id="FAQ_11">{item.a}</TextField>
             </div>
           </motion.div>
         )}
@@ -142,15 +127,23 @@ const FAQ = () => {
   );
 
   // Map Sanity shape → local shape, or fall back to hardcoded list
-  const faqs: FAQItem[] =
+  const existing: FAQItem[] =
     sanityFAQs && sanityFAQs.length > 0
-      ? sanityFAQs.map((item) => ({
-          q: item.question,
-          a: /(?:chaplain|imam muhammad|imam patel)/i.test(item.question) && /(?:office hours|where|when|meet)/i.test(item.question)
-            ? FALLBACK_FAQS.at(-1)!.a
-            : item.answer,
-        }))
+      ? sanityFAQs.map(item => {
+          // Route questions with changing campus details to their canonical guides.
+          const guide = /(?:chaplain|imam muhammad|imam patel)/i.test(item.question) && /(?:office hours|where|when|meet)/i.test(item.question)
+            ? "Where can I find the university chaplain?"
+            : /where.*pray.*campus/i.test(item.question) ? "Where can I pray on campus?"
+            : /halal food/i.test(item.question) ? "Where can I find halal food on or near campus?" : null;
+          return { q: item.question, a: FALLBACK_FAQS.find(entry => entry.q === guide)?.a ?? item.answer };
+        })
       : FALLBACK_FAQS;
+  const additions = [
+    { q: "Can I come alone?", a: "Yes. Plenty of students come on their own. Say hello to a board member when you arrive and we’ll introduce you." },
+    { q: "Do I need to RSVP?", a: <>Most events are open. Check the <Link className="underline" to="/events">event details</Link> for registration instructions before you come.</> },
+    { q: "Can non-Muslims attend Jummah?", a: <>Yes, visitors are welcome to observe. Come a few minutes early and ask an organizer where to sit. <Link className="underline" to="/resources/prayer#jummah">Check Friday’s location.</Link></> },
+  ];
+  const faqs = [...existing, ...additions.filter(item => !existing.some(faq => faq.q === item.q))];
 
   return (
     <Layout names={["Page introduction", "Frequently asked questions", "Find support", "Next steps"]}>
@@ -167,24 +160,20 @@ const FAQ = () => {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             className="font-display text-5xl md:text-7xl font-bold text-foreground mb-4"
-          ><TextField id="FAQ_13">
-            Got </TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="FAQ_14">questions?</TextField></span>
+          ><TextField id="FAQ_13">Frequently asked </TextField><span className="text-gradient-gold italic inline-block pb-1"><TextField id="FAQ_14">questions</TextField></span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="font-satoshi text-xl text-muted-foreground"
-          ><TextField id="FAQ_15">
-            We've tried to answer everything. If you don't see your question here, reach out.
-          </TextField></motion.p>
+          ><TextField id="FAQ_15">Answers about joining, events, prayer and student support.</TextField></motion.p>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="resource-page-actions">
             <Link to="/resources" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
               <ArrowLeft size={14} /><TextField id="FAQ_16"> Back to Resources
             </TextField></Link>
             <span className="hidden sm:block text-border">·</span>
-            <Link to="/resources/prayer" className="inline-flex items-center gap-2 text-sm text-primary font-semibold hover:underline"><TextField id="FAQ_17">
-              🕌 Prayer Times & Spaces </TextField><ArrowRight size={13} />
+            <Link to="/resources/prayer" className="inline-flex items-center gap-2 text-sm text-primary font-semibold hover:underline"><TextField id="FAQ_17">Prayer times & spaces </TextField><ArrowRight size={13} />
             </Link>
           </motion.div>
         </div>

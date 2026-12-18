@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useContext, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useCallback, useContext, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { recapDate, recaps, type Recap } from "@/data/recaps";
@@ -31,6 +31,7 @@ function useRecapViewer(visible: Recap[], stories: Recap[]) {
   const location = useLocation();
   const navigate = useNavigate();
   const opener = useRef<HTMLElement>(null);
+  const initialized = useRef(false);
   const [seen, setSeen] = useState(savedRecaps);
   const params = new URLSearchParams(location.search);
   const story = stories.find(item => item.slug === params.get("story"));
@@ -40,7 +41,24 @@ function useRecapViewer(visible: Recap[], stories: Recap[]) {
     : 0;
   const list = visible.some(item => story?.slug === item.slug) ? visible : stories;
 
+  // Give a directly opened story the same Back destination as a tapped bubble.
+  useEffect(() => {
+    if (!story || initialized.current) return;
+    initialized.current = true;
+    if (location.state?.storyOverlay) return;
+    const underlying = new URLSearchParams(location.search);
+    underlying.delete("story");
+    underlying.delete("slide");
+    const base = { pathname: location.pathname, hash: location.hash };
+    navigate({ ...base, search: underlying.toString() }, { replace: true, preventScrollReset: true });
+    navigate({ ...base, search: location.search }, { state: { ...location.state, storyOverlay: true }, preventScrollReset: true });
+  }, [story, location, navigate]);
+
   function show(item?: Recap, index = 0) {
+    if (!item && location.state?.storyOverlay) {
+      navigate(-1);
+      return;
+    }
     if (item) {
       params.set("story", item.slug);
       params.set("slide", String(index + 1));
@@ -50,7 +68,9 @@ function useRecapViewer(visible: Recap[], stories: Recap[]) {
     }
     const search = params.toString();
     void navigate({ pathname: location.pathname, search: search ? "?" + search : "", hash: location.hash }, {
-      replace: true, preventScrollReset: true,
+      replace: Boolean(story) || !item,
+      state: !story && item ? { ...location.state, storyOverlay: true } : location.state,
+      preventScrollReset: true,
     });
   }
 

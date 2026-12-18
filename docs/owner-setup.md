@@ -45,3 +45,9 @@ select secret as vercel_server_only_value from generated join initial_owner usin
 ## Ownership changes
 
 In **Owners**, add a verified account as a co-owner or transfer your own ownership to that account. An account must sign in with Google once before it can receive ownership. A transfer removes your ownership in the selected environment and signs you out. Other owners retain their access.
+
+## Membership
+
+**Tell the web lead before editing the membership form.** In Owner → System health, check the form before and after changes. The check reads Google’s public questions without submitting a response. It checks field IDs, required questions, types and mapped choices. Verify the linked response sheet separately after changes.
+
+[What lives where](what-lives-where.md)

@@ -76,7 +76,7 @@ function NextSteps({ openScriptures, optional }: { openScriptures: () => void; o
         <h3>Ask a question</h3>
         <p>Talk with MSA students or our university chaplain. You are welcome to visit an event and ask about Islam.</p>
         <div className="islam-actions">
-          <a className="islam-action" href={"mailto:" + LINKS.email}><Mail size={16} aria-hidden="true" /> Email the MSA</a>
+          <button type="button" className="islam-action" onClick={() => { window.location.href = "mailto:" + LINKS.email; }}><Mail size={16} aria-hidden="true" /> Email the MSA</button>
           <Link className="islam-action" to="/resources/chaplain">Meet the chaplain <ArrowRight size={16} aria-hidden="true" /></Link>
           <a className="islam-action" href={LINKS.instagram} target="_blank" rel="noopener noreferrer"><Instagram size={16} aria-hidden="true" /> Instagram</a>
           <Link className="islam-action" to="/events">Upcoming events <ArrowRight size={16} aria-hidden="true" /></Link>

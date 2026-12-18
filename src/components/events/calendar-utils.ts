@@ -22,7 +22,7 @@ export function getTimeOnly(timeLabel: string): string {
 export function parseStartMinutes(event: MSAEvent): number {
   const timeStr = getTimeOnly(event.timeLabel);
   // Split on range separator so we always use the START time ("1:00 – 2:00 PM" → "1:00")
-  const parts = timeStr.split(/\s*[–\-]\s*/);
+  const parts = timeStr.split(/\s*[–-]\s*/);
   const startPart = parts[0].trim();
   const endPart = parts.length > 1 ? parts[parts.length - 1].trim() : null;
 

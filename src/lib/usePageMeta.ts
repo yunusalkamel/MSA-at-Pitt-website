@@ -1,4 +1,4 @@
-import { SEO_PAGES, canonicalPath, canonicalUrl, scheduled, shareDescription } from "../../shared/seo.js";
+import { SEO_PAGES, canonicalPath, canonicalUrl, scheduled, shareDescription, shareTitle } from "../../shared/seo.js";
 import { SITE_ORIGIN } from "@/config/site";
 import { SITE_NAME } from "../../shared/brand.js";
 import { getSharePhoto } from "../../shared/share-photos.js";
@@ -60,9 +60,9 @@ export function usePageMeta({ title: fallbackTitle, description: fallbackDescrip
     setMeta("og:image:alt", shareAlt, "property");
     setMeta("twitter:image", share);
     setMeta("twitter:image:alt", shareAlt);
-    setMeta("og:title", SITE_NAME, "property");
+    setMeta("og:title", shareTitle(pathname, title), "property");
     setMeta("og:site_name", SITE_NAME, "property");
-    setMeta("twitter:title", SITE_NAME);
+    setMeta("twitter:title", shareTitle(pathname, title));
     return () => { document.title = SITE_NAME; };
   }, [title, description, socialDescription, share, shareAlt, pathname, exclude]);
 }

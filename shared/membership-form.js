@@ -8,7 +8,7 @@ export const membershipQuestions = {
   name: { entry: "854408468", label: "Full name", required: true, type: "text" },
   year: { entry: "755116893", label: "Year:", required: true, type: "radio", options: ["Freshman", "Sophomore", "Junior", "Senior", "Grad School / Other"] },
   email: { entry: "1182020542", label: "Pitt email", required: true, type: "email" },
-  phone: { entry: "1570210186", label: "Phone Number", required: true, type: "tel" },
+  phone: { entry: "1570210186", label: "Phone number", required: true, type: "tel" },
   mainGroup: { entry: "1087881364", label: "Have you been added to the main MSA groupchat?", required: true, type: "radio", options: ["Yes", "No"] },
   groups: { entry: "6192314", label: "Which group chat would you like to join?", required: false, type: "radio", options: ["Brothers groupchat", "Sisters groupchat", "Neither"] },
   instagram: { entry: "697986772", label: "Have you followed us on Instagram (@msa.at.pitt)?", required: true, type: "radio", options: ["Yes", "No"] },

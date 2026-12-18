@@ -1,4 +1,3 @@
-import { useAuditChange } from "@/design/audit-state";
 import CardOrder from "@/editor/CardOrder";
 import { PageHero } from "@/components/PageHero";
 import { LinkField, Picture, TextField, ContentScope, itemIdentity, CardCopies } from "@/editor/content";
@@ -18,19 +17,16 @@ import { usePageMeta } from "@/lib/usePageMeta";
 const steps = [
   {
     num: "02",
-    headline: "Stay in the loop.",
+    headline: "WhatsApp announcements",
     copy: "Join our main WhatsApp announcements chat for event updates, reminders, and everything MSA.",
     cta: "Join Announcements Chat",
     href: LINKS.whatsappAnnouncements,
   },
   {
     num: "03",
-    headline: "Find your people.",
-    copy: "Brothers' and sisters' community chats are by invitation. Meet a board member at any MSA event and ask to join. Can't make it in person? DM us on Instagram or email us and we'll get you in.",
-    links: [
-      { label: "Instagram DM", href: LINKS.instagram },
-      { label: "Email Us", href: `mailto:${LINKS.email}` },
-    ],
+    headline: "Brothers’ and sisters’ chats",
+    copy: "Choose the brothers’ or sisters’ WhatsApp chat on the membership form. A board member will add you.",
+    form: true,
   },
   {
     num: "04",
@@ -43,15 +39,15 @@ const steps = [
 const whatHappensNext = [
   {
     icon: Calendar,
-    title: "You'll get event invites",
+    title: "Events and activities",
     photo: "gala-group" as PhotoId,
     desc: "You'll hear about iftars, Eid socials, TopGolf, and game nights first.",
   },
   {
     icon: Users,
-    title: "A community that shows up",
+    title: "Meet other students",
     photo: "campus-friends" as PhotoId,
-    desc: "Someone always knows your name. MSA is where strangers become lifelong friends.",
+    desc: "Meet other Muslim students at Pitt at socials, study sessions and outings.",
   },
   {
     icon: Heart,
@@ -68,7 +64,6 @@ const whatHappensNext = [
 ];
 
 const Join = () => {
-  const attendanceFirst = useAuditChange("join-order");
   usePageMeta({
     title: "Join the MSA | MSA at Pitt",
     description: "Come to an MSA at Pitt event. Browse upcoming gatherings, get updates, or register as a member.",
@@ -110,11 +105,12 @@ const Join = () => {
             transition={{ delay: 0.35 }}
             className="font-dm-sans text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed"
           ><TextField id="Join_7">
-            Just show up to an event, with or without a friend. You don’t need to join the MSA. Check the listing in case the event asks for an RSVP.
+            Everyone is welcome at our events, members and nonmembers alike. Check the event details to see if you need to RSVP.
           </TextField></motion.p>
 
           <div className="join-hero-actions flex flex-wrap justify-center">
-            <a href="#membership-form" className="btn-premium text-sm px-5 py-2.5">Register as a member <ArrowRight size={15} aria-hidden="true" /></a>
+            <Link to="/events" className="btn-premium text-sm px-5 py-2.5">See upcoming events <ArrowRight size={15} aria-hidden="true" /></Link>
+            <a href="#membership-form" className="btn-premium-secondary text-sm px-5 py-2.5">Register as a member <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
         </div>
       </PageHero>
@@ -140,14 +136,7 @@ const Join = () => {
                 transition={{ duration: 0.42, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
-                {!attendanceFirst && i < steps.length - 1 && (
-                  <div className="absolute left-[1.35rem] top-[4.5rem] bottom-0 w-px bg-gradient-to-b from-primary/30 to-primary/5" />
-                )}
-
                 <div className="join-step flex">
-                  <div className="audit-join-number flex-shrink-0 w-11 h-11 rounded-full liquid-glass flex items-center justify-center relative z-10">
-                    <span className="font-mono text-xs font-bold text-primary/80 tracking-wider"><TextField id="Join_10">{step.num}</TextField></span>
-                  </div>
 
                   <div className="flex-1 min-w-0 pt-1.5">
                     <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-2 leading-tight">
@@ -162,15 +151,7 @@ const Join = () => {
                         </LinkField>
                       </div>
                     )}
-                    {"links" in step && step.links && (
-                      <div className="flex flex-col sm:flex-row gap-3">
-                        {step.links.map((c) => (
-                          <ContentScope key={c.label} id={"Join_16-" + itemIdentity(c, c.label)}><LinkField fieldId="join-community-link" key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className={c.href.startsWith("mailto:") ? "inline-flex min-h-11 items-center self-start text-sm font-semibold underline underline-offset-4 hover:text-primary" : "btn-premium-secondary text-sm px-5 py-2.5"}>
-                            <TextField id="Join_17">{c.label}</TextField>
-                          </LinkField></ContentScope>
-                        ))}
-                      </div>
-                    )}
+                    {step.form && <a className="underline underline-offset-4" href="#membership-form">Choose a group chat</a>}
                     {step.socials && (
                       <div className="flex flex-wrap gap-3">
                         <LinkField fieldId="join-instagram" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-sm px-5 py-2.5">
@@ -203,7 +184,7 @@ const Join = () => {
               transition={{ duration: 0.45 }}
             >
               <p className="font-body text-xs uppercase tracking-[0.2em] text-primary/70 font-semibold mb-2"><TextField id="Join_20">Around campus</TextField></p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground"><TextField id="Join_21">Find your people</TextField></h2>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground"><TextField id="Join_21">Life with the MSA</TextField></h2>
             </motion.div>
           </div>
 
@@ -226,6 +207,10 @@ const Join = () => {
                 <div>
                   <p className="font-body font-bold text-sm mb-1"><TextField id="Join_23">{item.title}</TextField></p>
                   <p className="font-dm-sans text-muted-foreground text-xs leading-relaxed"><TextField id="Join_24">{item.desc}</TextField></p>
+                  {item.icon === Heart && <p className="mt-2 flex flex-wrap gap-4 text-sm underline underline-offset-4">
+                    <Link to="/resources/chaplain">Chaplain</Link>
+                    <Link to="/resources#support">Student support</Link>
+                  </p>}
                 </div>
               </motion.div></CardCopies>)}</CardOrder>
           </div>

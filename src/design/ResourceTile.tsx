@@ -1,4 +1,3 @@
-import { useAuditChange } from "@/design/audit-state";
 import { useContext, useId, useState, type ReactNode } from "react";
 import { Info, X } from "lucide-react";
 import { useDesign } from "./useDesign";
@@ -23,12 +22,11 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
   const { editing } = useContext(Content);
   const [expanded, setExpanded] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const auditDetails = useAuditChange("resources-details");
-  const always = auditDetails || design.resourceDetails === "visible";
+  const always = design.resourceDetails === "visible";
   const showDetails = always || expanded || hovered;
   const dismissDetails = () => { setHovered(false); setExpanded(false); };
   return (
-    <article className="resource-tile" data-design-card={design.resource} data-design-details={auditDetails ? "visible" : design.resourceDetails} data-tone={tone} data-back={showDetails || undefined}
+    <article className="resource-tile" data-design-card={design.resource} data-design-details={design.resourceDetails} data-tone={tone} data-back={showDetails || undefined}
       data-linked={!editing || undefined} aria-label={label}
       onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
       onPointerLeave={() => setHovered(false)}
@@ -48,7 +46,7 @@ export function ResourceTile({ title, label, photo, tone, primary, body, extra, 
           <h3>{title}</h3>
           {summary && <p className="tile-summary">{summary}</p>}
           <div className="tile-detail" id={detailsId}>
-            {detailTitle && !auditDetails && <p className="tile-detail-name" aria-hidden="true">{detailTitle}</p>}
+            {detailTitle && <p className="tile-detail-name" aria-hidden="true">{detailTitle}</p>}
             <p className="tile-description">{body}</p>
           </div>
         </div>

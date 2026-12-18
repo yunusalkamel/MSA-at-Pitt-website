@@ -20,6 +20,15 @@ export function canonicalPath(path = "/") {
   const clean = (path.split(/[?#]/)[0].replace(/\/+$/,"") || "/");
   return aliases[clean] || clean;
 }
+export function shareTitle(path, pageTitle) {
+  const route = canonicalPath(path || "/");
+  if (route === "/") return "MSA at Pitt | University of Pittsburgh";
+  const guides = { "/what-is-islam": "What is Islam?", "/resources/khutbah-guide": "Khutbah Guide" };
+  const label = SEO_PAGES[route]?.label || guides[route] || pageTitle?.split(" | ")[0] ||
+    route.split("/").pop().replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+  return "MSA at Pitt | " + label;
+}
+
 export function shareDescription(path, ...values) {
   const route = canonicalPath(path);
   const page = SEO_PAGES[route] || (route.startsWith("/gallery/") ? SEO_PAGES["/gallery"] : undefined);
@@ -54,7 +63,7 @@ export function sitemapPaths(fields = {}, albums = [], now = Date.now()) {
     }
     if (item?.kind === "collection" && item.type === "albums") {
       managedAlbums = true;
-      for (const album of item.items || []) if (album && scheduled(album,now) && /^[a-z0-9-]+$/.test(album.id)) paths.add("/gallery/"+album.id);
+      for (const album of item.items || []) if (album && scheduled(album,now) && /^[a-z0-9-]+$/.test(album.slug || album.id)) paths.add("/gallery/"+(album.slug || album.id));
     }
   }
   for (const album of managedAlbums ? [] : albums) if (/^[a-z0-9-]+$/.test(album?.slug || "")) paths.add("/gallery/"+album.slug);

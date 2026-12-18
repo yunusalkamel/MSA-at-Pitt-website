@@ -6,11 +6,15 @@ const base={id:"weekly",title:"Soccer",categories:["sports"],tags:[],location:"P
 it("keeps registration and calendar links together in event details",()=> {
  const view=render(<EventDetailSheet event={{...base,rsvpUrl:"https://forms.gle/signup",addToCalendarUrl:"https://calendar.google.com/event"}} onClose={()=>{}}/>);
  expect(view.getByRole("link",{name:/RSVP/})).toHaveAttribute("href","https://forms.gle/signup");
- expect(view.getByRole("link",{name:/Add to Calendar/})).toHaveAttribute("href","https://calendar.google.com/event");
+ const google = view.getByRole("link",{name:"Google"});
+ expect(google.getAttribute("href")).toContain("dates=20261201T190000%2F20261201T200000");
+ expect(decodeURIComponent(view.getByRole("link",{name:/Apple/}).getAttribute("href")!)).toContain("DTSTART;TZID=America/New_York:20261201T190000");
 });
 it("keeps a calendar action on past events and events without a supplied calendar URL",()=> {
  const view=render(<EventDetailSheet event={{...base,isPast:true}} onClose={()=>{}}/>);
- expect(view.getByRole("link",{name:/Add to Calendar/})).toHaveAttribute("href",base.calendarFallbackUrl);
+ const google = view.getByRole("link",{name:"Google"});
+ expect(google.getAttribute("href")).toContain("dates=20261201T190000%2F20261201T200000");
+ expect(decodeURIComponent(view.getByRole("link",{name:/Apple/}).getAttribute("href")!)).toContain("DTSTART;TZID=America/New_York:20261201T190000");
 });
 it("offers Linktree while required registration is pending",()=> {
  const view=render(<EventDetailSheet event={{...base,description:"Registration required. Link coming soon."}} onClose={()=>{}}/>);
@@ -23,4 +27,10 @@ it("keeps placeholder locations as text and public tags free of AI markers", () 
  expect(view.queryByRole("link", {name:/open in maps/i})).toBeNull();
  expect(view.getByText("Sports")).toBeVisible();
  expect(view.queryByTitle("AI-assisted tag")).toBeNull();
+});
+
+it("shows a full local date and a compact time range for the selected occurrence", () => {
+  const view = render(<EventDetailSheet event={{...base, startDate:"2026-12-18", timeLabel:"Friday · 6:00 PM - 8:00 PM"}} onClose={()=>{}}/>);
+  expect(view.getByText("Friday, Dec 18, 6–8pm")).toBeVisible();
+  expect(view.getByRole("link", {name:"Google"}).getAttribute("href")).toContain("20261218T180000%2F20261218T200000");
 });

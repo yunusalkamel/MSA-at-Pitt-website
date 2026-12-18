@@ -1,8 +1,6 @@
 import { formatSiteCopy } from "@/lib/siteCopy";
-import { useEffect } from "react";
-import { createPortal } from "react-dom";
-import { motion } from "framer-motion";
-import { X, Clock, MapPin, ExternalLink, Tag } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { X, Clock, MapPin, Tag } from "lucide-react";
 import type { MSAEvent } from "@/data/events";
 import { resolveEventAction } from "./resolveEventAction";
 import { getEventTier, getTagChipClass } from "./calendar-utils";
@@ -16,17 +14,6 @@ interface Props {
 }
 
 const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
-  useEffect(() => {
-    const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    // Also prevent body scroll while panel is open
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onEscape);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onEscape);
-    };
-  }, [onClose]);
-
   const dateLabel = new Date(date + "T12:00:00").toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
@@ -51,33 +38,19 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
     window.location.assign(action.href);
   };
 
-  return createPortal(
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-6"
-      onClick={onClose}
-    >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-background/75 backdrop-blur-md" />
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.97, y: 12 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-        className="relative w-full max-w-2xl glass-card-strong rounded-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+  return (
+    <Dialog.Root open onOpenChange={open => { if (!open) onClose(); }}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-[60] bg-background/75 backdrop-blur-md" />
+        <Dialog.Content aria-describedby={undefined}
+          className="fixed left-1/2 top-1/2 z-[61] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 -translate-y-1/2 glass-card-strong rounded-2xl overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-border/40">
           <div>
             <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-0.5">
               Schedule
             </p>
-            <h4 className="font-display text-lg font-bold text-foreground">{dateLabel}</h4>
+            <Dialog.Title className="font-display text-lg font-bold text-foreground">{dateLabel}</Dialog.Title>
             {hijriLabel && (
               <p className="flex items-center gap-1.5 mt-1 text-[11px] font-semibold" style={{ color: hijriColor ?? undefined }}>
                 <span className="w-[10px] h-[3px] rounded-full inline-block" style={{ background: hijriColor ?? undefined }} />
@@ -87,7 +60,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
           </div>
           <button
             onClick={onClose}
-            className="glass-card w-8 h-8 flex items-center justify-center hover:border-primary/30 transition-colors rounded-full flex-shrink-0"
+            className="glass-card w-11 h-11 flex items-center justify-center hover:border-primary/30 transition-colors rounded-full flex-shrink-0"
             aria-label="Close"
           >
             <X size={15} className="text-foreground" />
@@ -127,20 +100,13 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
               >
                 <div className="flex items-start justify-between gap-3">
                   <h5 className={`font-semibold text-sm md:text-base leading-snug break-words
-                    ${isFeatured && !isPast ? "text-primary-foreground" : isPast ? "text-foreground/55" : "text-foreground"}`}>
+                    ${isFeatured && !isPast ? "text-primary-foreground" : isPast ? "text-foreground/85" : "text-foreground"}`}>
                     {event.title}
                   </h5>
-                  {link && (
-                    <ExternalLink
-                      size={13}
-                      className={`shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5
-                        ${isFeatured && !isPast ? "opacity-80" : isPast ? "text-muted-foreground/40" : "text-primary opacity-60"}`}
-                    />
-                  )}
                 </div>
 
                 <div className={`mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs
-                  ${isFeatured && !isPast ? "text-primary-foreground/85" : isPast ? "text-muted-foreground/60" : "text-muted-foreground"}`}>
+                  ${isFeatured && !isPast ? "text-primary-foreground/85" : isPast ? "text-muted-foreground/90" : "text-muted-foreground"}`}>
                   <span className="flex items-center gap-1.5">
                     <Clock size={12} className="shrink-0" />
                     {event.timeLabel}
@@ -193,9 +159,9 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
             Close
           </button>
         </div>
-      </motion.div>
-    </motion.div>,
-    document.body,
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 };
 

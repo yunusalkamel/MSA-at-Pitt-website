@@ -144,8 +144,28 @@
       "destination": "/board.html"
     },
     {
-      "source": "/((?!api/|_vercel).*)",
+      "source": "/admin/:path*",
       "destination": "/spa.html"
+    },
+    {
+      "source": "/owner/:path*",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/what-is-islam",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/resources/khutbah-guide",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/:path((?!api/|_vercel/|assets/|photos/)[^.]*)",
+      "destination": "/api/page?path=:path*"
     }
   ],
   "redirects": [
@@ -185,5 +205,13 @@
       "destination": "/resources/khutbah-guide",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "dist/{spa.html,album-titles.json}"
+    },
+    "api/share.js": {
+      "includeFiles": "dist/album-titles.json"
+    }
+  }
 }

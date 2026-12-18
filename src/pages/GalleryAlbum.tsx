@@ -99,7 +99,7 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
         <div className="relative z-10 max-w-5xl mx-auto px-4">
           <Link
             to="/gallery"
-            className="inline-flex items-center gap-2 text-white/50 hover:text-white/90 transition-colors font-body text-sm page-hero-kicker"
+            className="inline-flex items-center gap-2 text-white/90 hover:text-white/90 transition-colors font-body text-sm page-hero-kicker"
           >
             <ArrowLeft size={14} /><TextField id="GalleryAlbum_4">
             All Albums
@@ -114,18 +114,18 @@ const GalleryAlbum = ({ album, loading }: { album: AlbumData | null; loading: bo
               </h1>
               <div className="flex items-center gap-4 flex-wrap">
                 {formatDate(album?.eventDate) && (
-                  <span className="font-ui text-xs font-semibold tracking-widest uppercase text-white/40">
+                  <span className="font-ui text-xs font-semibold tracking-widest uppercase text-white/90">
                     {formatDate(album?.eventDate)}
                   </span>
                 )}
                 {total > 0 && (
-                  <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold tracking-widest uppercase text-white/40">
+                  <span className="inline-flex items-center gap-1.5 font-ui text-xs font-semibold tracking-widest uppercase text-white/90">
                     <Images size={12} />
                     {total}<TextField id="GalleryAlbum_6"> photo</TextField>{total !== 1 ? "s" : ""}
                   </span>
                 )}
                 {album?.audience && (
-                  <span className="font-ui text-xs font-semibold tracking-widest uppercase text-white/40">
+                  <span className="font-ui text-xs font-semibold tracking-widest uppercase text-white/90">
                     <TextField id="GalleryAlbum_7">{album.audience}</TextField>
                   </span>
                 )}
