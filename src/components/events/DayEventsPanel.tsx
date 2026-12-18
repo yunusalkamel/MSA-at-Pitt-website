@@ -80,7 +80,7 @@ const DayEventsPanel = ({ date, events, onClose, onEventSelect }: Props) => {
             const cardClass = isFeatured && !isPast
               ? "gold-gradient text-primary-foreground border-primary/40 shadow-lg"
               : isPast
-              ? "bg-card border-border hover:border-muted-foreground/55 hover:bg-muted/40"
+              ? "bg-muted/55 border-transparent hover:bg-muted"
               : tier === "recurring"
               ? "bg-blue-500/[0.07] border-blue-500/20 hover:border-blue-500/35 hover:bg-blue-500/[0.11]"
               : tier === "upcoming"

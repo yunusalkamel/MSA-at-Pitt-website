@@ -39,7 +39,6 @@ const FALLBACK = {
   heroBody: null,
   statEventsPerSemester: 50,
   statFoundedYear: 1997,
-  statMemberCount: 300,
   communityHeadline: "About MSA at Pitt",
   communityBody: null,
   communityPillars: [
@@ -68,15 +67,15 @@ function dateBadgeClass(event: { isSignature?: boolean; featured?: boolean; cate
   return "bg-jannah-mid/20 text-jannah-mid dark:text-jannah-light";
 }
 
-const StatItem = ({ value, numericValue, suffix, label, sub, bordered }: {
-  value?: string; numericValue?: number; suffix?: string; label: string; sub: string; bordered?: boolean;
+const StatItem = ({ value, numericValue, suffix, label, sub, bordered, fixedValue = false }: {
+  value?: string; numericValue?: number; suffix?: string; label: string; sub: string; bordered?: boolean; fixedValue?: boolean;
 }) => {
   const { count, ref } = useCountUp(numericValue ?? 0, 1600);
   const display = value ?? (numericValue !== undefined ? `${count}${suffix ?? ""}` : "");
   return (
     <div ref={ref} className={`text-center px-2 md:px-5 py-3.5 md:py-3 flex flex-col items-center gap-0.5 ${bordered ? "border-r border-border/30" : ""}`}>
       <p className="eyebrow text-ink/50 dark:text-white/40 mb-0.5"><TextField id="Index_1">{label}</TextField></p>
-      <p className="font-mono font-bold text-gradient-gold leading-none text-2xl md:text-4xl lg:text-5xl pb-1"><TextField id="Index_2">{display}</TextField></p>
+      <p className="font-mono font-bold text-gradient-gold leading-none text-2xl md:text-4xl lg:text-5xl pb-1">{fixedValue ? display : <TextField id="Index_2">{display}</TextField>}</p>
       <p className="font-body text-muted-foreground text-[10px] leading-tight mt-0.5"><TextField id="Index_3">{sub}</TextField></p>
     </div>
   );
@@ -297,7 +296,7 @@ const Index = () => {
         <motion.div className="glass mx-auto grid grid-cols-3 items-stretch overflow-hidden rounded-3xl">
           <ContentScope id="Index_15"><StatItem numericValue={d.statEventsPerSemester} suffix="+" label="Events per Semester" sub="halaqahs, socials, speakers & more" bordered /></ContentScope>
           <ContentScope id="Index_16"><StatItem value={String(d.statFoundedYear)} label="Founded at Pitt" sub="community since day one" bordered /></ContentScope>
-          <ContentScope id="Index_17"><StatItem numericValue={FALLBACK.statMemberCount} suffix="+" label="Community Members" sub="and growing every year" /></ContentScope>
+          <ContentScope id="Index_17"><StatItem value="300+" fixedValue label="Community Members" sub="and growing every year" /></ContentScope>
         </motion.div>
       </section>
 

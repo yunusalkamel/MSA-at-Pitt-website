@@ -24,7 +24,7 @@ const EventChip = ({
   const isPast = event.isPast;
   const tier = getEventTier(event);
   const chipStyle = isPast
-    ? "border border-muted-foreground/55 bg-card text-foreground hover:bg-muted"
+    ? "border border-transparent bg-muted text-foreground hover:border-border"
     : isSignature
       ? "gold-gradient text-primary-foreground"
       : tier === "recurring"
@@ -176,10 +176,6 @@ const MonthView = ({
               {label}
             </span>
           ))}
-          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="h-2 w-3.5 rounded-sm border border-muted-foreground/75" aria-hidden="true" />
-            Past events
-          </span>
         </div>
         <span className="flex items-center gap-1.5 text-[10px] text-muted-foreground/70 flex-shrink-0">
           <span className="w-5 h-3.5 rounded-[3px] flex-shrink-0 overflow-hidden"
@@ -304,7 +300,7 @@ const MobileMonthView = ({
                     const count = dayEvents.filter(e => getEventColor(e) === color).length;
                     return (
                       <div key={color} className="flex items-center gap-0.5">
-                        <span className={`h-1.5 rounded-full flex-1 ${isPastDate ? "border border-muted-foreground/75" : ""}`}
+                        <span className={`h-1.5 rounded-full flex-1 ${isPastDate ? "bg-muted-foreground/65" : ""}`}
                           style={isPastDate ? undefined : { background: color }} aria-hidden="true" />
                         {count > 1 && (
                           <span className="text-[9px] font-semibold leading-none shrink-0 text-foreground" aria-hidden="true">
@@ -335,10 +331,6 @@ const MobileMonthView = ({
               {label}
             </span>
           ))}
-          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="h-2 w-3.5 rounded-sm border border-muted-foreground/75" aria-hidden="true" />
-            Past events
-          </span>
         </div>
         <span className="flex items-center gap-1 text-[8px] text-muted-foreground/60 flex-shrink-0">
           <span className="w-4 h-3 rounded-[2px] flex-shrink-0 overflow-hidden"
