@@ -4,14 +4,15 @@ import { useDesign } from "@/design/useDesign";
 import { campusPrayerPhoto, communityPhoto, pillarPhotos } from "@/data/communityPhotos";
 import { nextGathering } from "@/lib/nextGathering";
 import { HeroPhotos, Moments } from "@/design/CommunityPhotos";
-import { WelcomePath,NextEvent } from "@/design/Welcome";
+import { Pittsburgh } from "@/design/Pittsburgh";
+import { WelcomePath } from "@/design/Welcome";
 import { DailyPrayers } from "@/design/DailyPrayers";
 import { LinkField, TextField, Picture, ContentScope, itemIdentity, CardCopies, usePlainTextField } from "@/editor/content";
-import { Link, useNavigate } from "react-router-dom";
-import { eventDetailsPath, resolveEventAction } from "@/components/events/resolveEventAction";
+import { Link } from "react-router-dom";
+import { HomeSchedule } from "@/design/HomeSchedule";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, MapPin, Heart, Users, Moon, HandHeart, Instagram, type LucideIcon } from "lucide-react";
-import { useMemo, useRef } from "react";
+import { ArrowRight, Heart, Users, Moon, HandHeart, type LucideIcon } from "lucide-react";
+import { useMemo } from "react";
 import Layout from "@/components/Layout";
 import { usePageMeta } from "@/lib/usePageMeta";
 import SectionHeading from "@/components/SectionHeading";
@@ -25,10 +26,9 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { useCalendarEvents } from "@/hooks/useCalendarEvents";
 import { useSanityData } from "@/hooks/useSanityData";
 import { QUERIES } from "@/lib/sanity";
-import patternImg from "@/assets/geometric-tile.svg";
 import { getUpcomingWindow } from "@/data/events";
 import { LINKS } from "@/config/links";
-import { getEventTier } from "@/components/events/calendar-utils";
+
 
 // ── Fallback content ─────────────────────────────────────────────
 const FALLBACK = {
@@ -55,18 +55,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Users, Heart, Moon, HandHeart,
 };
 
-function formatEventMonthDay(dateStr: string) {
-  const d = new Date(`${dateStr}T12:00:00`);
-  return { month: d.toLocaleString("en-US", { month: "short" }), day: d.getDate() };
-}
-
-function dateBadgeClass(event: { isSignature?: boolean; featured?: boolean; categories: string[] }): string {
-  const tier = getEventTier(event as Parameters<typeof getEventTier>[0]);
-  if (tier === "signature") return "gold-gradient text-primary-foreground";
-  if (tier === "recurring") return "bg-blue-500/20 text-blue-700 dark:text-blue-400";
-  return "bg-jannah-mid/20 text-jannah-mid dark:text-jannah-light";
-}
-
 const StatItem = ({ value, numericValue, suffix, label, sub, bordered, fixedValue = false }: {
   value?: string; numericValue?: number; suffix?: string; label: string; sub: string; bordered?: boolean; fixedValue?: boolean;
 }) => {
@@ -82,20 +70,17 @@ const StatItem = ({ value, numericValue, suffix, label, sub, bordered, fixedValu
 };
 
 const Index = () => {
-  const carousel = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
   usePageMeta({
     title: SITE_NAME,
     description: "Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome.",
   });
   const design = useDesign();
   const prefersReduced = useReducedMotion();
-  const yearsActive = new Date().getFullYear() - 1997;
   const { data: cms } = useSanityData<Partial<typeof FALLBACK> & { communityImage?: React.ComponentProps<typeof SanityImage>["source"] }>(QUERIES.homePage);
   const { events: remoteEvents, loading: eventsLoading, error: eventsError } = useCalendarEvents();
   const sourceEvents = remoteEvents;
-  const featuredOnPhone = nextGathering(remoteEvents);
-  const upcomingScrollEvents = useMemo(() => getUpcomingWindow(sourceEvents, 15, 3), [sourceEvents]);
+  const featuredEvent = nextGathering(remoteEvents);
+  const upcomingEvents = useMemo(() => getUpcomingWindow(sourceEvents, 15, 3), [sourceEvents]);
 
   // Merge CMS over fallback — only include Sanity values that aren't null/undefined
   const d = { ...FALLBACK, ...Object.fromEntries(Object.entries(cms ?? {}).filter(([, v]) => v != null)) };
@@ -108,7 +93,10 @@ const Index = () => {
     : d.heroEyebrow;
   const hasHeroEyebrow = Boolean(usePlainTextField("Index_7", heroEyebrow).trim());
 
+  const hasTagline = Boolean(usePlainTextField("Index_10", d.heroTagline === FALLBACK.heroTagline ? "" : d.heroTagline).trim());
   const phone = useIsMobile();
+  const riverHero = !["single","reel"].includes(design.hero) && design.framing !== "split"
+    && !["dense","sparse"].includes(design.density);
   const animateIntro = !phone && !prefersReduced;
 
   const storySection = (<section className="section-padding warm-surface relative overflow-hidden">
@@ -132,7 +120,7 @@ const Index = () => {
               </div>
             </motion.div>
             <motion.div initial={animateIntro && { opacity: 0, x: 24 }} whileInView={animateIntro ? { opacity: 1, x: 0 } : undefined} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
-              <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Our Story</TextField></p>
+              <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4"><TextField id="Index_19">Since 1997</TextField></p>
               <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight"><TextField id="Index_20">{d.communityHeadline}</TextField></h2>
               {d.communityBody ? (
                 <ContentScope id="Index_21"><PortableTextRenderer value={d.communityBody} className="mb-6" /></ContentScope>
@@ -152,105 +140,14 @@ const Index = () => {
           </div>
         </div>
       </section>);
-  const eventsSection = (<section className="section-padding warm-surface-deep relative overflow-hidden">
-
-        <div className="absolute inset-0 texture-dots" />
-        <div className="site-container relative z-10">
-          <ContentScope id="Index_26"><SectionHeading title="What's coming up" subtitle="Halaqahs, socials, sports, speakers, and more." /></ContentScope>
-          <NextEvent event={featuredOnPhone} />
-          {eventsError && sourceEvents.length === 0 && (
-            <div className="mb-4 rounded-xl border border-primary/20 bg-primary/[0.06] px-4 py-3 text-sm text-foreground/80"><TextField id="Index_27">
-              The calendar isn't loading right now. This week's events are on Instagram </TextField><a href={LINKS.instagram} className="inline-flex items-center gap-1"><Instagram size={13} aria-hidden="true" />@msa.at.pitt</a><TextField id="Index_events_status_suffix">.
-            </TextField></div>
-          )}
-          <div className="md:hidden flex flex-col gap-3">
-            {eventsLoading && !eventsError && upcomingScrollEvents.length === 0 ? (
-              <div className="glass-card p-6 flex items-center justify-center min-h-[120px]">
-                <div className="w-6 h-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-              </div>
-            ) : upcomingScrollEvents.filter(event => event.id !== featuredOnPhone?.id).slice(0, 3).map((event) => {
-              const { month, day } = formatEventMonthDay(event.startDate);
-              return (
-                <ContentScope key={event.id} id={"Index_28-" + itemIdentity(event, event.id)}><Link to={eventDetailsPath(event.id)} className="glass-card p-4 flex items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
-                  <div className={`${dateBadgeClass(event)} audit-home-date w-12 h-12 rounded-xl flex flex-col items-center justify-center flex-shrink-0`}>
-                    <span className="text-[9px] font-semibold uppercase tracking-wide opacity-80"><TextField id="Index_29">{month}</TextField></span>
-                    <span className="font-display text-xl font-bold leading-none"><TextField id="Index_30">{day}</TextField></span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-display font-bold text-base text-foreground leading-tight truncate">{event.title}</h3>
-                    <p className="font-satoshi text-muted-foreground text-xs mt-0.5">{event.timeLabel}</p>
-                    <p className="font-satoshi text-muted-foreground text-xs"><MapPin size={13} className="inline mr-1" aria-hidden="true"/>{event.location}</p>
-                  </div>
-                  <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-muted-foreground" />
-                </Link></ContentScope>
-              );
-            })}
-            <Link to="/events" className="btn-premium w-full justify-center mt-1"><TextField id="Index_34">View all events </TextField><ArrowRight size={14} /></Link>
-            <div className="flex justify-center gap-5 mt-1 audit-duplicate-calendar">
-              <LinkField fieldId="Index_destination_1" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_35"> Google Calendar</TextField></LinkField>
-              <LinkField fieldId="Index_destination_2" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_36"> Apple Calendar</TextField></LinkField>
-            </div>
-          </div>
-          <div className="hidden md:flex gap-4 items-stretch">
-            <div className="flex-1 min-w-0 audit-carousel" style={{ maskImage: "linear-gradient(to right, black 75%, transparent 100%)", WebkitMaskImage: "linear-gradient(to right, black 75%, transparent 100%)" }}>
-              <div className="flex gap-2 justify-end mb-2">
-                <button className="audit-carousel-arrow" type="button" aria-label="Previous events" onClick={()=>carousel.current?.scrollBy({left:-carousel.current.clientWidth,behavior:"smooth"})}>←</button>
-                <button className="audit-carousel-arrow" type="button" aria-label="Next events" onClick={()=>carousel.current?.scrollBy({left:carousel.current.clientWidth,behavior:"smooth"})}>→</button>
-              </div>
-              <div ref={carousel} className="overflow-x-auto pb-3 h-full audit-carousel-scroll" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(242,171,35,.25) transparent" }}>
-                <div className="flex gap-4 min-w-max pr-2 audit-carousel-track">
-                  {eventsLoading && !eventsError && upcomingScrollEvents.length === 0 ? (
-                    <div className="w-72 glass-card p-6 flex flex-col items-center justify-center min-h-[220px]">
-                      <div className="w-7 h-7 rounded-full border-2 border-primary border-t-transparent animate-spin mb-3" />
-                      <p className="text-muted-foreground text-sm"><TextField id="Index_37">Loading…</TextField></p>
-                    </div>
-                  ) : upcomingScrollEvents.length === 0 ? (
-                    <div className="w-72 glass-card p-6 flex flex-col items-center justify-center min-h-[220px] text-center">
-                      <p className="font-display font-semibold text-xl text-foreground mb-2"><TextField id="Index_38">No upcoming events yet</TextField></p>
-                      <p className="text-muted-foreground text-sm"><TextField id="Index_39">New events are added regularly. Check back soon.</TextField></p>
-                    </div>
-                  ) : upcomingScrollEvents.map((event) => {
-                    const { month, day } = formatEventMonthDay(event.startDate);
-                    const action = resolveEventAction(event);
-                    return (
-                      <ContentScope key={event.id} id={"Index_40-" + itemIdentity(event, event.id)}><div key={event.id} className="w-72 flex-shrink-0 glass-card p-6 flex flex-col audit-event-card">
-                        <div className="flex items-start gap-4 mb-4">
-                          <div className={`${dateBadgeClass(event)} audit-home-date w-14 h-14 rounded-xl flex flex-col items-center justify-center flex-shrink-0 shadow-md`}>
-                            <span className="text-[10px] font-semibold opacity-80 uppercase tracking-wide"><TextField id="Index_41">{month}</TextField></span>
-                            <span className="font-display text-2xl font-bold leading-none"><TextField id="Index_42">{day}</TextField></span>
-                          </div>
-                          <div>
-                            <h3 className="font-display font-bold text-lg text-foreground leading-tight">{event.title}</h3>
-                            <p className="font-satoshi text-muted-foreground text-sm mt-0.5">{event.timeLabel}</p>
-                          </div>
-                        </div>
-                        <p className="font-satoshi text-muted-foreground text-sm mb-1.5"><MapPin size={14} className="inline mr-1" aria-hidden="true"/>{event.location}</p>
-                        <p className="font-dm-sans text-muted-foreground text-sm leading-relaxed mb-5 flex-1">{event.shortBlurb}</p>
-                        <LinkField fieldId="Index_destination_3" fixedDestination href={action.href} target={action.external ? "_blank" : undefined} rel={action.external ? "noopener noreferrer" : undefined}
-                          onClick={click=>{if (!click.defaultPrevented && !action.external && action.href && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault();navigate(action.href);}}} className="btn-premium text-sm px-5 py-2 self-start"><TextField id="Index_47">{action.label} </TextField><ArrowRight size={13} /></LinkField>
-                      </div></ContentScope>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-            <div className="w-52 md:w-60 flex-shrink-0 liquid-glass-hover flex flex-col items-center justify-center p-5 md:p-6 text-center group min-h-[220px] rounded-[var(--radius)]">
-              <p className="font-display text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors"><TextField id="Index_48">See all events</TextField></p>
-              <p className="font-dm-sans text-muted-foreground text-xs mb-4 leading-relaxed"><TextField id="Index_49">Halaqahs, speakers, sisters' events, and more.</TextField></p>
-              <Link to="/events" className="btn-premium text-sm px-4 py-2 mb-3 w-full justify-center"><TextField id="Index_50">View All </TextField><ArrowRight size={13} /></Link>
-              <div className="flex gap-3 audit-duplicate-calendar">
-                <LinkField fieldId="Index_destination_4" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><GoogleCalendarIcon size={11} /><TextField id="Index_51"> Google</TextField></LinkField>
-                <span className="text-border">·</span>
-                <LinkField fieldId="Index_destination_5" fixedDestination href={LINKS.appleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"><AppleCalendarIcon size={11} /><TextField id="Index_52"> Apple</TextField></LinkField>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>);
+  const eventsSection = (
+    <HomeSchedule events={upcomingEvents} loading={eventsLoading}
+      error={!!eventsError && !sourceEvents.length} featured={featuredEvent} />
+  );
   return (
     <Layout names={["Hero", "Stats", "Upcoming Events", "Our story", "Life with MSA", "Calendar subscription", "Prayer at Pitt", "What drives us", "Partners", "New to MSA", "Get involved"]}>
       {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section data-photo-hero data-design-framing={design.framing} data-design-texture={design.texture} className="home-hero relative flex items-center justify-center overflow-hidden">
+      <section data-river={riverHero || undefined} data-photo-hero data-design-framing={design.framing} data-design-texture={design.texture} className="home-hero relative flex items-center justify-center overflow-hidden">
         <motion.div className="hero-words relative z-10 text-center px-4 max-w-4xl mx-auto" initial={animateIntro && { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
           <motion.div initial={animateIntro && { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: "easeOut" }} className="mb-8 flex flex-col items-center gap-3">
             <p className="font-arabic text-2xl md:text-3xl text-primary/80 tracking-wide" dir="rtl"><TextField id="Index_6">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</TextField></p>
@@ -269,14 +166,14 @@ const Index = () => {
               <TextField id="Index_9">{heroSubheadline}</TextField>
             </span>
           </motion.h1>
-          <motion.p initial={animateIntro && { opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow text-muted-foreground mb-5">
+          {(!riverHero || hasTagline) && <motion.p initial={animateIntro && { opacity: 0 }} animate={{ opacity: 1 }} className="eyebrow text-muted-foreground mb-5">
             <TextField id="Index_10">{d.heroTagline}</TextField>
-          </motion.p>
+          </motion.p>}
           <motion.div initial={animateIntro && { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="hero-details">
             <div className="hero-intro hidden md:block font-dm-sans font-medium leading-relaxed">
               {d.heroBody
                 ? <ContentScope id="Index_11"><PortableTextRenderer value={d.heroBody} /></ContentScope>
-                : <p><TextField id="Index_12">Connecting Muslim students at Pitt through faith, friendship, and service. Everyone is welcome, wherever you're starting from.</TextField></p>}
+                : <p><TextField id="Index_12">Join us for Friday prayer, a halaqah, or breakfast by the river. You don’t need to be a member to come.</TextField></p>}
             </div>
             <div className="hero-actions flex">
               <Link to="/events" className="btn-premium text-base"><TextField id="Index_14">See upcoming events</TextField><ArrowRight size={16} /></Link>
@@ -285,6 +182,7 @@ const Index = () => {
           </motion.div>
         </motion.div>
 
+        {riverHero && <Pittsburgh />}
         <HeroPhotos/>
         {!prefersReduced && <div className="hero-sparkles" aria-hidden="true">
           <span /><span /><span />
@@ -314,10 +212,10 @@ const Index = () => {
           <div className="polish-home-subscribe liquid-glass-strong rounded-3xl p-6 md:p-10 text-center ring-1 ring-jannah-mid/20 shadow-[0_4px_40px_rgba(20,128,102,0.12)]">
             <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-3 audit-calendar-eyebrow"><TextField id="Index_53">Never miss an event</TextField></p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-3"><TextField id="Index_54">
-              Subscribe once to </TextField><span className="font-semibold"><TextField id="Index_55">stay in sync.</TextField></span>
+              Add the MSA calendar</TextField><span className="font-semibold"><TextField id="Index_55"> to yours</TextField></span>
             </h2>
             <p className="font-dm-sans text-muted-foreground text-base leading-relaxed max-w-2xl mx-auto mb-7"><TextField id="Index_56">
-              Get every halaqah, Jummah, social, and iftar on your calendar automatically.
+              Dates and room changes will update automatically.
             </TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <LinkField fieldId="Index_destination_6" href={LINKS.googleCalendarSubscribe} target="_blank" rel="noopener noreferrer" className="btn-premium text-sm md:text-base px-7 py-3.5 w-full sm:w-auto justify-center">
@@ -395,8 +293,8 @@ const Index = () => {
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="eyebrow text-jannah-mid dark:text-msa-gold/70 mb-4 audit-cta-extra"><TextField id="Index_74">Get Involved</TextField></p>
-            <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight"><TextField id="Index_75">Ready to find</TextField>{" "}<TextField id="Index_76">your people?</TextField></h2>
-            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Show up to an event and get to know the MSA at Pitt. Everyone is welcome.</TextField></p>
+            <h2 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-tight"><TextField id="Index_75">See you</TextField>{" "}<TextField id="Index_76">on campus.</TextField></h2>
+            <p className="font-dm-sans text-muted-foreground text-base md:text-lg max-w-xl mx-auto mb-8 leading-[1.8] mt-3"><TextField id="Index_77">Coming on your own? Say salaam to a board member when you arrive. We’ll introduce you around.</TextField></p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <Link to="/events" className="btn-premium text-base px-8 py-3.5"><TextField id="Index_78">Find an event </TextField><ArrowRight size={16} /></Link>
               <LinkField fieldId="Index_destination_8" data-audit-cta-secondary="" href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className="btn-premium-secondary text-base px-8 py-3.5">

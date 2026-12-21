@@ -6,3 +6,4 @@ import "./design/review.css";
 import "./design/saved-design.css";
 
 createRoot(document.getElementById("root")!).render(<SiteErrorBoundary><App /></SiteErrorBoundary>);
+import "./design/river.css";

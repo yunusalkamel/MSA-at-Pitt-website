@@ -54,18 +54,27 @@ const pill = page => page.locator(".next-prayer-link");
 async function checkWall(page, columns) {
   const tiles = page.locator("[data-hero-tile] img:not(.wall-previous)");
   await page.waitForFunction(() => Array.from(document.querySelectorAll("[data-hero-tile] img")).every(img => img.complete && img.naturalWidth));
-  assert.equal(await tiles.count(), columns * 4);
-  assert.equal(await tiles.evaluateAll(images => new Set(images.map(img => img.currentSrc)).size), columns ** 2);
-  checkDistinct(await tileList(page));
+  const scrolling = await page.locator(".photo-arrangement[data-scroll]").count() > 0;
+  const count = columns === 2 ? 8 : 4;
+  assert.equal(await tiles.count(), scrolling ? count * 2 : count);
+  assert.equal(await tiles.evaluateAll(images => new Set(images.map(img => img.currentSrc)).size), count);
+  const ids = await tileList(page);
+  checkDistinct(ids.slice(0, count));
+  if (scrolling) assert.deepEqual(ids.slice(count), ids.slice(0, count));
   await page.getByRole("group", { name: "Photos from MSA at Pitt gatherings" }).waitFor();
   assert.equal(await page.locator(".photo-arrangement").getAttribute("aria-hidden"), "true");
   const frames = await tiles.evaluateAll(images => images.map(img => {
     const { width, height, x, y } = img.parentElement.getBoundingClientRect();
     return { width, height, x, y };
   }));
-  assert.equal(new Set(frames.map(frame => frame.x)).size, columns);
-  assert.equal(new Set(frames.map(frame => frame.y)).size, 4);
-  if (columns === 2) assert.ok(frames.every(frame => frame.width > frame.height));
+  if (columns === 2) {
+    assert.equal(new Set(frames.map(frame => frame.x)).size, 2);
+    if (!scrolling) assert.equal(new Set(frames.map(frame => frame.y)).size, 4);
+  } else {
+    assert.equal(new Set(frames.map(frame => frame.y)).size, 2);
+    assert.ok(frames[0].width > 3 * frames[1].width);
+    assert.ok(frames.slice(1).every(frame => frame.y >= frames[0].y + frames[0].height - 1));
+  }
 }
 
 async function capture(browser, width, height, theme, writeImages) {
@@ -86,7 +95,7 @@ async function capture(browser, width, height, theme, writeImages) {
         assert.deepEqual(await tileList(page), still);
       }
       if (theme === "dark" && width >= 768) {
-        assert.equal(await page.locator('[data-photo="fajr-bridge"]').getAttribute("data-hero-tile"), "7");
+        assert.equal(await page.locator('[data-photo="fajr-bridge"]').getAttribute("data-hero-tile"), "0");
       }
       await page.getByRole("button", { name: "Switch to " + (theme === "dark" ? "light" : "dark") + " mode" }).waitFor();
     } else {
@@ -243,6 +252,14 @@ async function motion(browser, width, height) {
   const paused = await tileList(page);
   await page.waitForTimeout(2100);
   assert.deepEqual(await tileList(page), paused);
+  if (columns === 2) {
+    const state = () => page.locator("[data-hero-tile]").first().evaluate(el => getComputedStyle(el).animationPlayState);
+    assert.equal(await state(), "paused");
+    await page.getByRole("button", { name: "Play photos" }).click();
+    await page.waitForFunction(() => getComputedStyle(document.querySelector("[data-hero-tile]")).animationPlayState === "running");
+    await context.close();
+    return;
+  }
   const changed = [];
   for (let i = 0; i < 4; i++) {
     const before = await tileList(page);
@@ -257,8 +274,8 @@ async function motion(browser, width, height) {
     const position = different[0];
     const previous = changed.at(-1);
     if (previous != null) assert.notEqual(position, previous);
-    if (previous != null && columns > 2) assert.ok(Math.max(Math.abs(position % columns - previous % columns),
-      Math.abs(Math.floor(position / columns) - Math.floor(previous / columns))) > 1);
+    assert.equal(position, 1 + i % 3);
+    assert.equal(after[0], paused[0]);
     changed.push(position);
     checkDistinct(after);
     assert.ok(await incoming.evaluate(el => {
@@ -319,14 +336,14 @@ async function calendarFallback(browser) {
   const id = "calendar-check";
   const startDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   await page.evaluate(({ id, startDate }) => {
-    localStorage.setItem("msa-calendar-events-v1", JSON.stringify({
+    localStorage.setItem("msa-calendar-events-v2", JSON.stringify({
       events: [{ id, startDate, title: "Calendar refresh check", shortBlurb: "", tags: ["Social"], categories: ["social"],
-        timeLabel: "6:00 PM", location: "Campus", audience: "general" }], syncedAt: Date.now(),
+        timeLabel: "6:00 PM", location: "Campus", audience: "general" }], syncedAt: Date.now(), cachedAt: Date.now(),
     }));
   }, { id, startDate });
   await visit(page, "/");
-  const featured = page.locator(".upcoming-invite");
-  await featured.getByRole("link", { name: "Event details" }).click();
+  const featured = page.locator(".home-schedule");
+  await featured.getByRole("link", { name: "Calendar refresh check" }).click();
   await page.waitForURL("**/events?event=" + id);
   await page.getByRole("dialog").getByText("Calendar refresh check", { exact: true }).waitFor();
   await page.keyboard.press("Escape");

@@ -31,8 +31,9 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   const fullPhoto = design.hero === "single" || design.hero === "reel";
   const still = design.hero === "single" || design.rotation === "still";
   const density = design.density === "dense" ? 5 : design.density === "sparse" ? 2 : 4;
+  const portrait = !phone && !fullPhoto && density === 4 && design.framing !== "split";
   const columns = fullPhoto ? 1 : phone ? 2 : density;
-  const rows = fullPhoto ? 1 : phone ? 4 : density;
+  const rows = portrait || fullPhoto ? 1 : phone ? 4 : density;
   const { fields } = useContext(Content);
   const collection = getCollection(fields,"hero");
   const managedPhotos = useMemo(() => {
@@ -46,15 +47,18 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   },[collection,night]);
   const library = useMemo(() => {
     const fallback = (night ? eveningWall : daylightWall) as readonly PhotoId[];
+    const lead: PhotoId[] = portrait
+      ? [night ? "fajr-bridge" : "riverside-friends", "tea", "river-talk", "campus-lawn"] : [];
     const urls = new Set([...managedPhotos.values()].map(photo=>photo.src));
     if (managedPhotos.size >= columns * rows) return [...managedPhotos.keys()];
-    return [...managedPhotos.keys(),...fallback.filter(id=>!urls.has(communityPhoto(id).src))];
-  },[managedPhotos,night,columns,rows]);
-  const reserveBridge = !fullPhoto && !phone && night && density === 4 && !managedPhotos.size ? 7 : -1;
+    const remaining = [...new Set([...lead, ...fallback])].filter(id => !urls.has(communityPhoto(id).src));
+    return [...managedPhotos.keys(), ...remaining];
+  },[managedPhotos,night,columns,rows,portrait]);
+  const reserveBridge = !portrait && !fullPhoto && !phone && night && density === 4 && !managedPhotos.size ? 7 : -1;
   const sources = useRef(fields);
   sources.current = fields;
   const reduced = useReducedMotion();
-  const parallax = useHeroParallax(38);
+  const parallax = useHeroParallax(portrait ? 16 : 38);
   const wall = useRef<HTMLDivElement>(null);
   const ready = useHeroReady(wall, [phone, night, fullPhoto].join("|"), phone && !fullPhoto ? 4 : undefined);
   useEffect(() => { if (ready) heroRevealed = true; }, [ready]);
@@ -78,7 +82,9 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(() => !document.hidden);
   const [paused, setPaused] = useState(false);
-  const sizes = `${Math.ceil(100 / columns)}vw`;
+  const sizes = (index: number) => portrait
+    ? (index === 0 ? "min(41vw, 550px)" : "min(14vw, 180px)")
+    : `${Math.ceil(100 / columns)}vw`;
   const fieldsReady = useRef(false);
 
   function source(id: WallPhoto, slot = -1) {
@@ -140,12 +146,12 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
       .map(element => element.getBoundingClientRect())
       .filter(box => box.width > 0 && box.height > 0);
     const indices = Array.from(wall.current.querySelectorAll("figure")).flatMap((element, index) => {
-      const reserved = index === reserveBridge || (index === 0 && sources.current["//Index_4"]?.kind === "image");
+      const reserved = (portrait && index === 0) || index === reserveBridge || (index === 0 && sources.current["//Index_4"]?.kind === "image");
       return reserved || (!fullPhoto && protectedBoxes.some(box => intersects(box, element.getBoundingClientRect()))) ? [] : [index];
     });
     // Move from the exposed upper right across successive diagonals.
     const diagonal = (i: number) => Math.floor(i / columns) + columns - 1 - i % columns;
-    indices.sort((a, b) => diagonal(a) - diagonal(b) || a - b);
+    if (!portrait) indices.sort((a, b) => diagonal(a) - diagonal(b) || a - b);
     if (!indices.length) return;
     const slot = indices[changes.current % indices.length];
     if (board.current[slot].previous) return;
@@ -155,7 +161,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
     const photo = alternatives[Math.floor(Math.random() * alternatives.length)];
     const next = source(photo, slot);
     const img = new Image();
-    img.sizes = sizes;
+    img.sizes = sizes(slot);
     if (next.srcSet) img.srcset = next.srcSet;
     img.src = next.src;
     busy.current = true;
@@ -176,10 +182,10 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   }
 
   useEffect(() => {
-    if (scrolling || still || paused || reduced || !visible || !tabVisible || !ready) return;
+    if (library.length <= tiles.length || scrolling || still || paused || reduced || !visible || !tabVisible || !ready) return;
     let timer: number;
     const schedule = () => {
-      const interval = fullPhoto ? 1800 : changes.current && changes.current % 6 === 0 ? 2200 : 550;
+      const interval = portrait ? (changes.current % 3 === 0 ? 4200 : 850) : fullPhoto ? 1800 : changes.current && changes.current % 6 === 0 ? 2200 : 550;
       const wait = interval * (design.rotation === "slow" || fullPhoto ? 2 : 1);
       timer = window.setTimeout(async () => {
         await advance();
@@ -189,7 +195,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
     const activeEpoch = ++epoch.current;
     schedule();
     return () => { epoch.current++; window.clearTimeout(timer); };
-  }, [scrolling, paused, reduced, visible, tabVisible, phone, still, design.rotation, fullPhoto, ready]);
+  }, [scrolling, paused, reduced, visible, tabVisible, phone, still, design.rotation, fullPhoto, ready, library.length, tiles.length, portrait]);
 
   const finish = (index: number, previous: WallPhoto, restore: boolean) => {
     if (board.current[index].previous !== previous) return;
@@ -198,12 +204,12 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
   };
 
   return (
-    <div className="community-media">
+    <div className="community-media" data-portrait={portrait || undefined}>
       {!ready && !heroRevealed && createPortal(<AppLoader />, document.body)}
       <motion.div className="photo-arrangement" ref={wall} data-ready={ready || undefined} data-scroll={scrolling || undefined}
         data-paused={paused || !visible || !tabVisible || !ready || undefined}
         style={{ y: phone ? undefined : parallax,
-        ...(columns !== (phone ? 2 : 4) || rows !== 4 ? {gridTemplateColumns:`repeat(${columns}, minmax(0,1fr))`,gridTemplateRows:`repeat(${rows}, minmax(0,1fr))`} : {})
+        ...(!portrait && (columns !== (phone ? 2 : 4) || rows !== 4) ? {gridTemplateColumns:`repeat(${columns}, minmax(0,1fr))`,gridTemplateRows:`repeat(${rows}, minmax(0,1fr))`} : {})
       }} aria-hidden="true">
         {(scrolling ? [...tiles, ...tiles] : tiles).map(({ photo, previous }, index) => {
           return (
@@ -212,7 +218,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
                 const outgoing = id === previous;
                 const incoming = !!previous && !outgoing;
                 return <Picture key={id} fieldId={prefix + id} fallbackFieldIds={index % tiles.length === 0 ? ["Index_4"] : undefined}
-                  {...source(id, index % tiles.length)} sizes={sizes} alt="" decoding="async" width={720} height={450}
+                  {...source(id, index % tiles.length)} sizes={sizes(index)} alt="" decoding="async" width={720} height={450}
                   {...(!previous ? {fetchpriority: index < (phone ? 4 : 1) ? "high" : "low"} : {})}
                   style={{ objectPosition: managedPhotos.has(id) ? "50% 38%" : communityPhoto(id as PhotoId).focus }}
                   className={outgoing ? "wall-previous" : incoming ? "wall-incoming" : undefined}
@@ -224,7 +230,7 @@ function Wall({ phone, night }: { phone: boolean; night: boolean }) {
           );
         })}
       </motion.div>
-      {!reduced && !still && <div className="wall-controls">
+      {!reduced && !still && (scrolling || library.length > tiles.length) && <div className="wall-controls">
         <button type="button" aria-label={paused ? "Play photos" : "Pause photos"} aria-pressed={paused}
           onClick={() => { epoch.current++; setPaused(!paused); }}>
           {paused ? <Play size={16} /> : <Pause size={16} />}
@@ -243,7 +249,7 @@ export function HeroPhotos() {
   const managed = getCollection(fields,"hero");
   const night = design.photography === "night" || (design.photography !== "day" && theme === "dark");
   return <div className="wall-region" role="group" aria-label="Photos from MSA at Pitt gatherings">
-    <Wall key={[phone,night,design.hero,design.density,managed?.map(item=>[item.id,item.image,item.role,item.hidden].join(",")).join(";")].join("|")} phone={phone} night={night} />
+    <Wall key={[phone,night,design.hero,design.density,design.framing,managed?.map(item=>[item.id,item.image,item.role,item.hidden].join(",")).join(";")].join("|")} phone={phone} night={night} />
   </div>;
 }
 
