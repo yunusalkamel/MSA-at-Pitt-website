@@ -169,7 +169,7 @@ const Navbar = () => {
                     className={`relative text-[14px] font-semibold font-body transition-colors duration-200 pb-0.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60 ${
                       isActive
                         ? "text-jannah-mid dark:text-msa-gold"
-                        : "text-ink-mid/70 dark:text-white/45 hover:text-ink dark:hover:text-white/80"
+                        : "text-ink-mid/85 dark:text-white/75 hover:text-ink dark:hover:text-white/80"
                     }`}
                   >
                     <TextField id="Navbar_4">{link.label}</TextField>
@@ -235,7 +235,7 @@ const Navbar = () => {
               <button
                 onClick={toggleTheme}
                 aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                className="p-2 rounded-xl text-ink-mid/55 dark:text-white/40 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
+                className="p-2 rounded-xl text-ink-mid/75 dark:text-white/75 hover:text-jannah-mid dark:hover:text-msa-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-msa-gold/60"
               >
                 {theme === "dark" ? <Sun size={16} strokeWidth={2} /> : <Moon size={16} strokeWidth={2} />}
               </button>

@@ -1,9 +1,7 @@
 import ExternalLinkMark from "@/components/ExternalLinkMark";
-import { resolveEventAction, attendanceInfo } from "@/components/events/resolveEventAction";
 import { Link } from "react-router-dom";
 import { LinkField, TextField } from "@/editor/content";
 import { LINKS } from "@/config/links";
-import type { MSAEvent } from "@/data/events";
 export function WelcomePath() {
   return (
     <section className="welcome-path">
@@ -33,49 +31,6 @@ export function WelcomePath() {
           <Link to="/join">Become a member →</Link>
         </article>
       </div>
-    </section>
-  );
-}
-export function NextEvent({ event }: { event?: MSAEvent }) {
-  if (!event) return null;
-  const action = resolveEventAction(event);
-  const signup = action.kind === "signup" ? action.href : undefined;
-  const attendance = attendanceInfo(event);
-  return (
-    <section className="upcoming-invite md:hidden">
-      <div>
-        <small>Featured gathering</small>
-        <h3>{event.title}</h3>
-        <p>
-          {[
-            new Date(event.startDate + "T12:00:00").toLocaleDateString(
-              "en-US",
-              { month: "long", day: "numeric" },
-            ),
-            event.timeLabel,
-            event.location,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-        {attendance === "open" && <p className="text-xs text-muted-foreground">No RSVP needed</p>}
-        {attendance === "pending" && <a href={LINKS.linktree} target="_blank" rel="noopener noreferrer" className="text-xs underline">Linktree <ExternalLinkMark /></a>}
-      </div>
-      {signup ? (
-        <LinkField
-          fieldId={"next-rsvp-" + event.id}
-          data-event-key={event.id}
-          data-analytics-action="rsvp_click"
-          fixedDestination href={signup}
-          target={action.external ? "_blank" : undefined}
-          rel={action.external ? "noopener noreferrer" : undefined}
-        >
-          RSVP {signup.startsWith("/") ? "→" : <ExternalLinkMark />}
-        </LinkField>
-      ) : (
-        <Link to={"/events?event=" + encodeURIComponent(event.id)}>Details →</Link>
-      )}
-      {signup && <Link to={"/events?event=" + encodeURIComponent(event.id)}>Details →</Link>}
     </section>
   );
 }

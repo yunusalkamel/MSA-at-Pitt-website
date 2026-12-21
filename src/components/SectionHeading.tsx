@@ -1,5 +1,5 @@
 import { TextField } from "@/editor/content";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionHeadingProps {
   label?: string;
@@ -10,12 +10,13 @@ interface SectionHeadingProps {
 }
 
 const SectionHeading = ({ label, title, subtitle, center = true, className = "" }: SectionHeadingProps) => {
+  const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={reduced ? false : { opacity: 0, y: 6 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.45 }}
+      transition={{ duration: 0.28 }}
       className={`section-heading mb-6 md:mb-8 ${center ? "text-center" : ""} ${className}`}
     >
       {label && (

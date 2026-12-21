@@ -5,7 +5,7 @@ import { clarityConsentKey, consentGiven, consentKey, getOptInRequirement, produ
 import { LinkField, ContentScope, Picture, TextField, Content } from "@/editor/content";
 import { Link } from "react-router-dom";
 import { Facebook, Linkedin } from "lucide-react";
-import KhatamOverlay from "@/components/KhatamOverlay";
+import { Pittsburgh } from "@/design/Pittsburgh";
 import BridgeBar from "@/components/BridgeBar";
 import { LINKS } from "@/config/links";
 
@@ -26,7 +26,7 @@ const Footer = () => {
       role="contentinfo"
     >
       <BridgeBar />
-      <KhatamOverlay variant="gold" size={60} opacity={0.14} />
+
 
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-10 lg:px-16 pt-12 pb-8">
@@ -109,14 +109,7 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* ── Divider ornament ── */}
-        <div className="relative h-px mb-8" style={{ backgroundColor: "rgba(242,171,35,.2)" }}>
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
-            <span className="w-2 h-2 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "rgba(242,171,35,.84)" }} />
-          </div>
-        </div>
+        <div className="footer-river"><Pittsburgh /></div>
 
         {/* ── Closing verse ── */}
         <div className="text-center mb-6">
